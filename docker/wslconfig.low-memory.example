@@ -1,0 +1,6 @@
+# Proposal only. Merge into %UserProfile%\.wslconfig after backing it up.
+# Global to ALL WSL2 distributions. Do not apply or restart WSL without approval.
+[wsl2]
+memory=4GB
+processors=2
+swap=1GB

@@ -1,0 +1,11 @@
+# Local adoption only: copy to compose.override.yaml AFTER the canonical import,
+# integrity verification, and database identity/authentication adoption succeed.
+# Keep the old isolated DB container stopped whenever the main DB uses this data.
+# Fresh checkouts use compose.yaml's normal fresh-volume startup instead.
+volumes:
+  postgres_data:
+    external: true
+    name: northstar-foundation-test_database_test_data
+  market_artifacts:
+    external: true
+    name: northstar-foundation-test_database_test_artifacts

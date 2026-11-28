@@ -1,0 +1,12 @@
+{
+  "contract_version": "northstar-table-attestation/v1.1",
+  "baseline_catalog_sha256": "c9063b308f1d2a940d409ceffcc07a7511e6f061725a965711eb43bb266c9ae7",
+  "asset_classes": ["cash", "deposit", "bond", "equity_fund", "equity", "REIT", "commodity", "crypto", "derivative", "private_product", "listed_real_estate", "equity_us", "equity_developed_ex_us"],
+  "identity_kinds": ["tradable_instrument_reference", "market_index", "research_universe", "return_proxy", "unspecified"],
+  "payload_roles": {"numerical": "prepared_observations", "spatial": "prepared_spatial", "reference": "prepared_reference", "relations": "prepared_relations"},
+  "instrument_columns": [
+    {"name": "identity_kind", "type": "varchar(40)", "nullable": false, "default": "'unspecified'", "pk": false, "fk": null, "unique": false, "description": "Source identity type, separate from preserved asset classification. A tradable reference records the vendor assertion; it is not suitability/fees verification."},
+    {"name": "source_tradable", "type": "boolean", "nullable": true, "default": "NONE", "pk": false, "fk": null, "unique": false, "description": "Explicit original source tradability flag; unknown remains NULL. French research universes are false."},
+    {"name": "usage_restriction", "type": "varchar(30)", "nullable": false, "default": "'research_only'", "pk": false, "fk": null, "unique": false, "description": "research_only or product_reference; never forward-return approval. All held history projections remain research_only."}
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://northstar.local/schemas/northstar-prepared-data-v1.schema.json",
+  "title": "Northstar prepared market-data manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "generated_at",
+    "datasets"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "northstar-prepared-data/v1"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dataset"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\.][^\\\\]*$",
+      "description": "Must also be canonicalized and sandboxed by importer; schema alone is insufficient"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "role"
+      ],
+      "properties": {
+        "relative_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "role": {
+          "enum": [
+            "source_input",
+            "prepared_observations",
+            "manifest",
+            "quality_report",
+            "geographic_reference"
+          ]
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "original_publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_code",
+        "dataset_code",
+        "scope_id",
+        "status",
+        "snapshot_type"
+      ],
+      "properties": {
+        "source_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_id": {
+          "enum": [
+            "northstar_local_v2",
+            "northstar_research_metros_v1",
+            "national_benchmarks_v1"
+          ]
+        },
+        "status": {
+          "enum": [
+            "validated",
+            "blocked",
+            "pending"
+          ]
+        },
+        "snapshot_type": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "preparation_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contract_schema": {
+          "const": "market-observations/v1"
+        },
+        "prepared_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prepared_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "quality_report": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quality_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "expected_observations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "source_published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "input_artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "geography_mapping_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geography_mapping_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "validated"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "preparation_version",
+              "contract_schema",
+              "prepared_file",
+              "prepared_sha256",
+              "quality_report",
+              "quality_sha256",
+              "expected_observations"
+            ],
+            "properties": {
+              "snapshot_type": {
+                "const": "complete"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

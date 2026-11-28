@@ -1,0 +1,200 @@
+# Local development: migrations -> canonical import -> API. No acquisition.
+x-runtime: &runtime
+  restart: "no"
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+services:
+  db:
+    <<: *runtime
+    stop_grace_period: 60s
+    mem_limit: 2048m
+    memswap_limit: 2304m
+    cpus: 1.5
+    pids_limit: 128
+    image: postgis/postgis:16-3.7@sha256:843518fb0afec6a685a700fa6df3ab02a7e433781cf74631b63fc690967087e4
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "work_mem=4MB", "-c", "hash_mem_multiplier=1", "-c", "maintenance_work_mem=128MB", "-c", "autovacuum_work_mem=64MB", "-c", "max_connections=20", "-c", "max_parallel_workers_per_gather=0", "-c", "max_parallel_maintenance_workers=0", "-c", "temp_file_limit=2GB", "-c", "max_wal_size=1GB"]
+    env_file: .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-northstar}
+      POSTGRES_USER: ${POSTGRES_USER:-northstar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Prepared table files only; mounting does not execute a database import.
+      - ./data/sql_ready:/imports/sql_ready:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+
+  migrate:
+    <<: *runtime
+    mem_limit: 384m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 64
+    image: northstar-backend:local
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    restart: "no"
+
+  api:
+    <<: *runtime
+    mem_limit: 384m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 64
+    image: northstar-backend:local
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      MARKET_ARTIFACT_ROOT: /var/lib/northstar/market
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      canonical-import:
+        condition: service_completed_successfully
+    volumes:
+      - ./backend:/app
+      - market_artifacts:/var/lib/northstar/market
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ready/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+
+  frontend:
+    <<: *runtime
+    mem_limit: 384m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:5173"
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/api/health/').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+
+  pgadmin:
+    <<: *runtime
+    profiles: ["admin"]
+    mem_limit: 256m
+    memswap_limit: 384m
+    cpus: 0.5
+    pids_limit: 128
+    image: dpage/pgadmin4:9.10@sha256:8c128407f45f1c582eda69e71da1a393237388469052e3cc1e6ae4a475e12b70
+    env_file: .env
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?PGADMIN_DEFAULT_EMAIL required}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?PGADMIN_DEFAULT_PASSWORD required}
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./docker/pgadmin-servers.json:/pgadmin4/servers.json:ro
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+    healthcheck:
+      test: ["CMD", "/venv/bin/python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1/misc/ping', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 30s
+    depends_on:
+      db:
+        condition: service_healthy
+
+  canonical-import:
+    <<: *runtime
+    mem_limit: 512m
+    memswap_limit: 640m
+    cpus: 1.0
+    pids_limit: 64
+    image: northstar-backend:local
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      MARKET_ARTIFACT_ROOT: /var/lib/northstar/market
+      NORTHSTAR_MIN_FREE_GIB: ${NORTHSTAR_MIN_FREE_GIB:-40}
+      NORTHSTAR_STORAGE_PATHS: /var/lib/northstar/market
+      NORTHSTAR_IMPORT_BATCH_ROWS: ${NORTHSTAR_IMPORT_BATCH_ROWS:-5000}
+      NORTHSTAR_IMPORT_WORK_MEM_MB: ${NORTHSTAR_IMPORT_WORK_MEM_MB:-8}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./data:/workspace/data:ro
+      - ./contracts:/workspace/contracts:ro
+      - ./docs/architecture/postgre:/workspace/docs/architecture/postgre:ro
+      - ./docs/database/FULL_FILE_VALIDATION.json:/workspace/docs/database/FULL_FILE_VALIDATION.json:ro
+      - market_artifacts:/var/lib/northstar/market
+    command: ["python", "manage.py", "market_import_tables", "--root", "/workspace"]
+    restart: "no"
+
+  market-sync:
+    <<: *runtime
+    mem_limit: 512m
+    memswap_limit: 640m
+    cpus: 1.0
+    pids_limit: 64
+    image: northstar-backend:local
+    profiles: ["ops"]
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      MARKET_IMPORT_ROOT: /imports
+      MARKET_ARTIFACT_ROOT: /var/lib/northstar/market
+    volumes:
+      - ${MARKET_IMPORT_DROP_DIR:-./market_import_drop}:/imports:ro
+      - market_artifacts:/var/lib/northstar/market
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "manage.py", "market_sync_prepared", "--root", "/imports", "--publish"]
+    restart: "no"
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+  market_artifacts:

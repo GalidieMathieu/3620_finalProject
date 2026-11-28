@@ -1,0 +1,1 @@
+Scripts here are only architectural references. Codex must install final operational scripts at the **actual** repository root in `scripts/` and adapt `cd` to that location (this reference lives nested). Compose execution and PowerShell error handling must be verified under real Docker Desktop/Windows as available. No production claims from these templates.

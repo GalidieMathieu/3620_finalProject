@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Northstar expansion v4 dataset descriptor",
+  "type": "object",
+  "required": [
+    "dataset_code",
+    "release_id",
+    "permanent_path",
+    "sha256",
+    "rows",
+    "columns",
+    "inputs",
+    "definition",
+    "grain",
+    "rights",
+    "status",
+    "readiness",
+    "primary_key",
+    "publication_approved"
+  ],
+  "properties": {
+    "dataset_code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]+$"
+    },
+    "release_id": {
+      "const": "v4-fa705c1c85f0ef84a1f24149"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "columns": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "nullable"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 63
+          },
+          "type": {
+            "enum": [
+              "text",
+              "numeric",
+              "integer",
+              "bigint",
+              "date",
+              "boolean",
+              "timestamptz",
+              "jsonb"
+            ]
+          },
+          "nullable": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "publication_approved": {
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}

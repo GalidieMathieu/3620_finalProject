@@ -1,0 +1,9 @@
+.env
+**/.env
+**/.venv
+**/node_modules
+**/__pycache__
+data_pipeline/Northstar_Market_Data/01_raw_data/
+data_pipeline/Northstar_Market_Data/02_prepared_data/
+data_pipeline/Northstar_Market_Data/03_quality_reports/
+market_import_drop/

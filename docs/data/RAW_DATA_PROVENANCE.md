@@ -1,0 +1,11 @@
+# Raw provenance and original-to-final mapping
+
+`DATA_RELOCATION_MANIFEST.csv` is the complete per-file ledger: original path, final destination, SHA256, size, original filename/format, filesystem mtime, recorded source/URL/acquisition date/status, classification and disposition. `CONSOLIDATION_INVENTORY_BEFORE.csv` predates moves. Exact bytes, not filenames, establish duplicates. Initial verified copy destinations are retained in `INITIAL_COPY_DESTINATIONS.csv`; redundant archive destinations now resolve to the same canonical bytes through `data/relocation_index.json`.
+
+Original downloads live under `data/raw/<actual-origin>/<hash-prefix>/<original-filename>`. Every origin has a README and source manifest with all prior aliases and timestamps. Different hashes retain distinct versions. Empty/error/restricted responses are labeled retained evidence, not successful measurement acquisition. Unknown origin, date or URL stays unknown. User/manual packages and ChatGPT/request packages are identified separately from official source downloads. Assembled GeoJSON and reformatted JSON retain representation notes and preserved HTTP bodies where originally available.
+
+Historical D1/D2/V4 manifests were not rewritten. The local pipeline read adapter resolves explicit historical aliases to verified current paths and rejects traversal. `market_import_drop/` stays byte-for-byte unchanged for B2. No backend path containment or importer policy was weakened.
+
+SQL lineage: `market_data_dataartifact` deduplicates by SHA256; `market_data_releaseartifact` relates source/prepared/receipt/quality/reference artifacts to exact dataset releases. Observations pin prepared SHA/physical rows in JSON; spatial/relation rows pin immutable layers/features/releases. Raw `source_manifest.json` files and retained descriptors/receipts preserve publisher URLs, rights, source periods and acquisition distinctions that do not belong in observation values. Acquisition dates are not invented from filesystem timestamps or consolidation time.
+
+All source URLs are LOCALLY_DOCUMENTED_NOT_LIVE_VERIFIED. No secrets were read into generated provenance. Public borrower/parcel/address details remain in protected source/table files and are not exposed in narrative reports. Raw/prepared/SQL/archive bytes are gitignored and excluded from Docker image inputs.

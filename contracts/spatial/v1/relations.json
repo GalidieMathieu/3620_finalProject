@@ -1,0 +1,10 @@
+{
+  "contract_version": "northstar-spatial-relations/v1",
+  "encoding": "UTF-8 CSV; identifiers remain strings, arrays are JSON, ratios are Decimal text",
+  "property_specific_use_approved": false,
+  "types": {
+    "address_parcel": ["address_record_id", "county_fips", "source_parcel_identifier", "spatial_candidate_record_ids_json", "classification", "property_specific_use_approved"],
+    "parcel_tax": ["source_id", "county_fips", "county_ordinal", "tax_district_source", "source_asof_vintage", "rate_year", "assessment_year_verified", "classification", "candidate_tax_area_keys_json", "parcel_features", "property_specific_use_approved"],
+    "hud_zip_county": ["year", "quarter", "direction", "postal_zip", "county_fips", "res_ratio", "bus_ratio", "oth_ratio", "tot_ratio", "ratio_origin_geography", "property_specific_use_approved"]
+  }
+}

@@ -1,0 +1,5 @@
+.env
+market_import_drop/
+*.sqlite3
+__pycache__/
+*.pyc

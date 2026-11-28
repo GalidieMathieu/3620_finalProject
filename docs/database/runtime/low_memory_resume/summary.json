@@ -1,0 +1,27 @@
+{
+  "schema_stage": "PASS",
+  "new_migrations": 17,
+  "all_applied_migrations": 38,
+  "full_suite_before_width_alignment": {
+    "tests": 112,
+    "seconds": 119.796,
+    "status": "PASS"
+  },
+  "post_alignment_foundation_COPY_migration_tests": {
+    "tests": 26,
+    "seconds": 37.871,
+    "status": "PASS"
+  },
+  "peak_sampled_container_mib": {
+    "northstar-smoke-db-1": 359.9,
+    "northstar-smoke-backend-run-d179f409d0d3": 78.95,
+    "northstar-smoke-backend-run-07f0002c32f5": 53.66,
+    "northstar-smoke-backend-run-d69b24cf195b": 53.23,
+    "northstar-smoke-backend-run-a93c19a5b6b4": 266.4
+  },
+  "peak_sampled_combined_mib": 625.3,
+  "min_sampled_host_free_gib": 30.543312072753906,
+  "peak_limit": "Samples every few seconds; not a continuous peak measurement and not representative of full import",
+  "retained_database_started": false,
+  "full_import_executed": false
+}

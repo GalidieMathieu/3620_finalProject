@@ -1,0 +1,19 @@
+{
+  "package_id": "northstar-backend-first-codex-implementation-handoff",
+  "package_revision": "2026-11-08-backend-first-consolidation-with-data",
+  "contract_version": "northstar-prepared-data/v1",
+  "record_schema": "market-observations/v1",
+  "original_architecture": "Northstar_Market_Data_Architecture_Revised/",
+  "data_source_zip_name": "Northstar_Phase1_Phase2_Verified.zip",
+  "data_source_zip_sha256": "361a0a0e5a87cbfbec039d3de6bd629e0d588995adeccca992f16eb100fef6ce",
+  "data_source_zip_included": false,
+  "actual_code_implemented_in_this_package": false,
+  "actual_docker_or_postgres_tests_executed": false,
+  "f0_prompt": "CODEX_PROMPTS/01_ROOT_FOUNDATION.md",
+  "verified_data_contents_included": true,
+  "data_source_extracted_root": "data_pipeline/Northstar_Market_Data/",
+  "data_source_zip_members": 136,
+  "source_pipeline_preserved_without_recollection": true,
+  "data_import_contract_ready": false,
+  "optional_export_bridge_prompt": "CODEX_PROMPTS/02A_OFFLINE_EXPORT_BRIDGE.md"
+}

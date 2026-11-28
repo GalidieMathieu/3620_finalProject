@@ -1,0 +1,1 @@
+source_code,dataset_code,series_key,metric_code,geography_namespace,geography_code,geography_name,geography_level,boundary_version,reference_date,period_start,period_end,value,unit,frequency,segment_code,seasonal_adjustment,methodology_code,observation_metadata_json

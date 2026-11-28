@@ -1,0 +1,10 @@
+{
+  "original_filename": "Northstar_Phase1_Phase2_Verified.zip",
+  "original_zip_sha256": "361a0a0e5a87cbfbec039d3de6bd629e0d588995adeccca992f16eb100fef6ce",
+  "original_zip_size_bytes": 213385699,
+  "original_member_count": 136,
+  "extracted_root": "data_pipeline/Northstar_Market_Data/",
+  "integrity": "Members are copied by decompression and recompression without altering their uncompressed bytes; original ZIP byte-stream is not separately bundled.",
+  "note": "The four incomplete hidden raw download fragments are preserved as received and must not be treated as complete source inputs.",
+  "state": "VERIFIED_PARTIAL_RESEARCH_NOT_IMPORT_READY"
+}

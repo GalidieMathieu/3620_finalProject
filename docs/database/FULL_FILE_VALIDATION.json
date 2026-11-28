@@ -1,0 +1,189 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "tables": [
+    {
+      "table": "public.market_data_dataartifact",
+      "records": 1404,
+      "sha256": "14faebd1642b9288901e514a3886f9654b5a4a72729662a68d5c16bfc61be3de",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_datasource",
+      "records": 18,
+      "sha256": "5323ad8b64750012366afc67059ff61d7df2727a9d1dc0c878215db4339b11b3",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_geography",
+      "records": 3633,
+      "sha256": "d11eb603977f00e5a6f4f0ccd7fbdb4e80c4a081e2b8cd2e8166f21c649433a7",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_marketmetric",
+      "records": 131,
+      "sha256": "11f9b1fe21784448d9c47a663897ece23c3537a61ad9aa04ef9417bce5f12b53",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_marketdataset",
+      "records": 123,
+      "sha256": "94f18eb2962ce84aff70da243464871ccc9f4448eedbc924347aa043866c1e1a",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_acquisition_event",
+      "records": 359,
+      "sha256": "af5dbb91cf9d9f069a3a6cc85f8c807e0888731e0fd890c9140c37df19cb7874",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_datasetrelease",
+      "records": 123,
+      "sha256": "81817001d5fd6e5bc17df6bd57f7fbfd3d87a4184b76865ce2168f26fc85a56d",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_instrument",
+      "records": 6,
+      "sha256": "0936c12c9ad2ced54f81497d96bd1524ec1272bfa9bed6aa0fc2e1e02788baae",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_marketseries",
+      "records": 56009,
+      "sha256": "404596b63209453264926ea3675f57f3d49868e52d5fc1762ff14640214704fb",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_coverage_policy",
+      "records": 2,
+      "sha256": "7e45a7e63eb25f12808dc013c0a634500a1d4acb78c679b0495a8a20a7e5e2ea",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_housing_segment",
+      "records": 1221,
+      "sha256": "0dc4bf2841e274603fd53ce527019401febb5dd806a1623423b422d7a3c93cb3",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_instrument_series",
+      "records": 8,
+      "sha256": "3106c303b43956f0ad873c39029df67d40569bf639515dd860fa8c874c965198",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_marketobservation",
+      "records": 209881,
+      "sha256": "6d610942405a4e28db64eff802c7bfea7a86eff8993637d7ae2790914ec5674b",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_releaseartifact",
+      "records": 1609,
+      "sha256": "86484b58594a780d81c7661fcb0a740f8720b30f4dc0497d9364ca1f19400e22",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_spatial_layer",
+      "records": 36,
+      "sha256": "3f1fea5fc7d3d5d64a126bacf2d570d8321759da877e3186eaaffe6f28fda079",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_tax_nomenclature",
+      "records": 1704,
+      "sha256": "8dcf92b0ad3143700599ddf31c465250b07fbc91dec505e02ec7645dc339e686",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_zip_county_crosswalk",
+      "records": 718,
+      "sha256": "1f808654fc1ef119857e4d235cd9bfabe33c9c1855f3ec2d5c96bdbdccd369ca",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_coverage_rule",
+      "records": 170,
+      "sha256": "9144a0d3c219003998ee842a2a61ad7ba6c01b29948df668e55fb420159a46ac",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_parcel_tax_group",
+      "records": 1009,
+      "sha256": "24d63a24a2c1d3e38f681110470ff5491bcd6d842f49a5448e6c98f514431db9",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_spatial_feature",
+      "records": 3519788,
+      "sha256": "10b5acb359ad05b4cace267a765c6b64950ab3303b8d2ba41639e962493ddbc6",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_address_parcel_match",
+      "records": 1056977,
+      "sha256": "91f3ab61078f8168dd5c6dcd488a5db084ee3e6e70d21f0f813b27aabb273401",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_geography_feature",
+      "records": 230,
+      "sha256": "10d3e5e9ee307c5a43d0819d7eb10ed5f3ff1526054b6b0a5ec93c9d4f88c0d8",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_parcel_tax_candidate_key",
+      "records": 872,
+      "sha256": "415a162f82d24e4c033dd985c26f39590d1ba1c0c51021dd224ce9739f9679e0",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    },
+    {
+      "table": "public.market_data_address_parcel_candidate",
+      "records": 1813850,
+      "sha256": "cb785a3a77942fdb7e17708781460b494bc2694b25c716afd2a752de875550d4",
+      "sha256_verified": true,
+      "full_row_contract_checked": true
+    }
+  ],
+  "cross_row_guards": {
+    "observation_release_series_same_dataset": 0,
+    "feature_layer_same_srid": 0,
+    "address_match_points_to_address_layer": 0,
+    "address_parcel_same_county": 0
+  },
+  "method": "All rows streamed for catalog columns, types, nullability, numeric precision, dates, JSON, enums, key/unique/FK checks in disposable private SQLite; EWKB SRID headers verified.",
+  "not_run": [
+    "PostgreSQL/PostGIS integration and trigger execution",
+    "Django migrations/import/publication",
+    "PostGIS ST_IsValid of every preserved native geometry; previous geometry flags retained",
+    "B2 runtime policy for new products; separate future adapter required"
+  ],
+  "geometry_validity_policy": "Native invalid/empty/missing flags retained; no geometry repair; analysis geometry remains NULL.",
+  "schema_catalog_sha256": "c9063b308f1d2a940d409ceffcc07a7511e6f061725a965711eb43bb266c9ae7"
+}

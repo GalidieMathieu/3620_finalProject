@@ -1,0 +1,18 @@
+{
+  "checkpoint": ".cache/database-foundation/checkpoints/20261116T025002Z.zip",
+  "sha256": "40f32f6e5d0ec351ad000316fc02be85b22b48f4cd7465d0019f2d56bd6669a5",
+  "files": 156,
+  "git_repository": false,
+  "database_state": "No target database exists yet; future database uses a new isolated Compose project. Existing databases are out of scope and untouched.",
+  "sealed_inputs": {
+    "data/sql_ready/v1/manifest.json": "4156623320e6bc9351e38f1ebf7cbf124c62dca2922f696e1deda8d710347800",
+    "docs/architecture/postgre/SCHEMA_CATALOG.json": "c9063b308f1d2a940d409ceffcc07a7511e6f061725a965711eb43bb266c9ae7",
+    "docs/database/FULL_FILE_VALIDATION.json": "68ef42fe86a87779875943ab964844bf639fdaf6605f8810291cc2fd0b48b57a"
+  },
+  "isolated_database_checkpoint": {
+    "file": ".cache/database-foundation/checkpoints/preimport-isolated.sql",
+    "sha256": "7a6dc26c7c4d2338ec99496258759a1b17f0650e559879bf547ae2dafc96e544",
+    "contains_customer_data": false,
+    "state": "Complete migration graph; canonical input tables empty; framework metadata only."
+  }
+}

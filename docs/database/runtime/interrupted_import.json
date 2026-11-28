@@ -1,0 +1,72 @@
+{
+  "status": "INTERRUPTED_TEST",
+  "tables": [
+    {
+      "table": "public.market_data_dataartifact",
+      "examined": 1404,
+      "inserted": 1404,
+      "reused": 0,
+      "updated": 0,
+      "rejected": 0,
+      "skipped": 0,
+      "key_value_reconciliation": "PASS",
+      "sha256": "14faebd1642b9288901e514a3886f9654b5a4a72729662a68d5c16bfc61be3de"
+    },
+    {
+      "table": "public.market_data_datasource",
+      "examined": 18,
+      "inserted": 18,
+      "reused": 0,
+      "updated": 0,
+      "rejected": 0,
+      "skipped": 0,
+      "key_value_reconciliation": "PASS",
+      "sha256": "5323ad8b64750012366afc67059ff61d7df2727a9d1dc0c878215db4339b11b3"
+    },
+    {
+      "table": "public.market_data_geography",
+      "examined": 3633,
+      "inserted": 3633,
+      "reused": 0,
+      "updated": 0,
+      "rejected": 0,
+      "skipped": 0,
+      "key_value_reconciliation": "PASS",
+      "sha256": "d11eb603977f00e5a6f4f0ccd7fbdb4e80c4a081e2b8cd2e8166f21c649433a7"
+    },
+    {
+      "table": "public.market_data_marketmetric",
+      "examined": 131,
+      "inserted": 131,
+      "reused": 0,
+      "updated": 0,
+      "rejected": 0,
+      "skipped": 0,
+      "key_value_reconciliation": "PASS",
+      "sha256": "11f9b1fe21784448d9c47a663897ece23c3537a61ad9aa04ef9417bce5f12b53"
+    },
+    {
+      "table": "public.market_data_marketdataset",
+      "examined": 123,
+      "inserted": 123,
+      "reused": 0,
+      "updated": 0,
+      "rejected": 0,
+      "skipped": 0,
+      "key_value_reconciliation": "PASS",
+      "sha256": "94f18eb2962ce84aff70da243464871ccc9f4448eedbc924347aa043866c1e1a"
+    },
+    {
+      "table": "public.market_data_acquisition_event",
+      "examined": 359,
+      "inserted": 359,
+      "reused": 0,
+      "updated": 0,
+      "rejected": 0,
+      "skipped": 0,
+      "key_value_reconciliation": "PASS",
+      "sha256": "af5dbb91cf9d9f069a3a6cc85f8c807e0888731e0fd890c9140c37df19cb7874"
+    }
+  ],
+  "finalized_releases": 0
+}

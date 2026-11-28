@@ -1,0 +1,375 @@
+{
+  "started_utc": "2026-11-16T06:30:42.948521+00:00",
+  "command": "docker compose -f compose.database-test.yaml -p northstar-foundation-test run --rm --no-deps --name northstar-canonical-resume -e PGAPPNAME=northstar-canonical-resume backend python manage.py market_import_tables --report /evidence/import_resume/completed_import.json",
+  "host_start_free": 64556519424,
+  "abort_host_reserve_gib": 10,
+  "samples": [
+    {
+      "elapsed_seconds": 0.0,
+      "host_free_bytes": 64556519424,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.98%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "5.09%",
+          "MemUsage": "78.22MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "55.5kB / 238kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "68.70%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "9.61%",
+          "MemUsage": "49.22MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "266B / 0B",
+          "PIDs": "1"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 10.7,
+      "host_free_bytes": 64556486656,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "6.75%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "12.43%",
+          "MemUsage": "63.65MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "10.1kB / 3.7kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "5.23%",
+          "MemUsage": "80.3MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "58.5kB / 248kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 21.3,
+      "host_free_bytes": 64556486656,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "1.93%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "12.42%",
+          "MemUsage": "63.6MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "10.2kB / 3.7kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "5.16%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "5.23%",
+          "MemUsage": "80.36MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "59.2kB / 248kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 32.0,
+      "host_free_bytes": 64554463232,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "6.36%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "12.44%",
+          "MemUsage": "63.67MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "10.3kB / 3.7kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "5.23%",
+          "MemUsage": "80.36MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "59.3kB / 248kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 41.7,
+      "host_free_bytes": 64554463232,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "6.11%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "12.48%",
+          "MemUsage": "63.88MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "10.3kB / 3.7kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "5.23%",
+          "MemUsage": "80.36MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "59.3kB / 248kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 52.4,
+      "host_free_bytes": 64553934848,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "1.15%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "12.48%",
+          "MemUsage": "63.89MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "10.3kB / 3.7kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.89%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "5.23%",
+          "MemUsage": "80.36MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "59.3kB / 248kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 63.1,
+      "host_free_bytes": 64555036672,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.77%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "12.49%",
+          "MemUsage": "63.97MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "10.3kB / 3.7kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "5.23%",
+          "MemUsage": "80.36MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "59.3kB / 248kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 73.7,
+      "host_free_bytes": 64554909696,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "12.64%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "13.10%",
+          "MemUsage": "67.07MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "31.1kB / 15.5MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "13.48%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "5.93%",
+          "MemUsage": "91.12MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "15.6MB / 268kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 83.4,
+      "host_free_bytes": 64320475136,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.06%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "25.26%",
+          "MemUsage": "129.3MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "158kB / 254MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "114.90%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "16.42%",
+          "MemUsage": "252.3MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "254MB / 396kB",
+          "PIDs": "10"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 94.1,
+      "host_free_bytes": 63854788608,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "85.34%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "25.86%",
+          "MemUsage": "132.4MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "487kB / 906MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "90.86%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "9.42%",
+          "MemUsage": "144.6MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "906MB / 724kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 104.0,
+      "host_free_bytes": 63385022464,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "90.32%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "26.04%",
+          "MemUsage": "133.3MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "794kB / 1.51GB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "103.74%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "10.44%",
+          "MemUsage": "160.4MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "1.53GB / 1.04MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 114.7,
+      "host_free_bytes": 62915108864,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "96.42%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "37.22%",
+          "MemUsage": "190.5MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "1.1MB / 2.11GB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "98.17%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "11.04%",
+          "MemUsage": "169.5MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "2.16GB / 1.37MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 125.5,
+      "host_free_bytes": 62210330624,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "93.17%",
+          "Container": "928d15ff89dd",
+          "ID": "928d15ff89dd",
+          "MemPerc": "37.22%",
+          "MemUsage": "190.5MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "1.42MB / 2.74GB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "98.63%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "11.17%",
+          "MemUsage": "171.5MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "2.8GB / 1.69MB",
+          "PIDs": "7"
+        }
+      ]
+    }
+  ],
+  "exit_code": 1,
+  "finished_utc": "2026-11-16T06:32:59.750149+00:00",
+  "host_end_free": 61975117824
+}

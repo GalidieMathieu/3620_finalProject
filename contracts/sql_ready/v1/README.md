@@ -1,0 +1,13 @@
+# Canonical PostgreSQL table-file contract
+
+This file-only contract targets the existing `docs/architecture/postgre/SCHEMA_CATALOG.json` and ERDs. It introduces no tables, migrations or database changes. `contracts/v1/` and `contracts/spatial/v1/` remain unchanged for their historical exporters/importers.
+
+`data/sql_ready/v1/manifest.json` pins the catalog SHA256, exact ordered columns, one gzip CSV per populated `public` table, file SHA256/bytes, record count, dependency sequence and conflict policy. Encoding is UTF-8, RFC4180 CSV, LF, header present; SQL NULL is the literal `\N`. Empty strings remain strings. Booleans are lowercase; dates ISO8601; timestamps include UTC offset; JSONB is finite JSON objects; decimals are exact and never rounded to fit. Native geometry uses PostGIS EWKB hex with embedded source SRID. Optional analysis geometry is NULL, with no implicit repair or transformation.
+
+Export-local bigint IDs are deterministic, not live database IDs. Load into isolated staging and reconcile canonical natural keys/FKs before any future merge into a nonempty application database. SHA-identical files are a NOOP. Never overwrite finalized releases, update active pointers implicitly, or generate fake accounts/scenarios/import runs/publication events. Release rows remain `pending`: file validation is not database finalization or publication.
+
+`python -B data_pipeline/consolidate.py validate` checks complete files against catalog columns/types/nulls, exact numeric precision, key/unique/FK constraints, relevant enums and cross-row guards using a disposable SQLite key store. It does not use the application database. Current and proposed table status is retained in the manifest; proposed tables/PostGIS/guards still need separate authorized migrations. Full native geometric validity and live PostgreSQL trigger behavior require isolated integration tests later.
+
+Daily/snapshot frequencies and exact values exceeding `numeric(34,18)` are blocked from numerical observations. Native microdata/loans/appraisals with no lossless existing fact table remain checksummed research artifacts. Keep asking/survey/policy rent, housing indexes, quoted yields and restricted return proxies distinct. Financial return-basis projections retain their research and adjustment limitations; no forecast approval follows from a type check.
+
+The canonical manifest must have `file_validation_status: PASS` and a matching `docs/data/SQL_READY_VALIDATION.json` before retiring old copies or handing files to the next database stage. This is a new table-file format, **not** a B2 `northstar-prepared-data/v1` bundle. Do not point current startup synchronization at it.

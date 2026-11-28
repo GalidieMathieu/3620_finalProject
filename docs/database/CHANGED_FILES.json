@@ -1,0 +1,521 @@
+{
+  "comparison": "Original pre-foundation checkpoint, not a Git diff; data and secrets excluded",
+  "checkpoint": ".cache/database-foundation/checkpoints/20261116T025002Z.zip",
+  "files": [
+    {
+      "file": ".dockerignore",
+      "status": "ADDED",
+      "sha256": "236b55e4c112c4d1a24f7e2474a9e0d7ccfeeb088edf46c75b27dcdad9fef28c"
+    },
+    {
+      "file": ".env.example",
+      "status": "ADDED",
+      "sha256": "f88c37934e63663f6a19eac5ab92bdb002c9fb7a2cdcca8313f2f20675e39e5b"
+    },
+    {
+      "file": ".gitignore",
+      "status": "ADDED",
+      "sha256": "01954eb5a7dbde984370cc09a59e2d74a8ffd3dd3c11b541b5c3ee5bf6843a8c"
+    },
+    {
+      "file": "backend/apps/customer/migrations/0001_initial.py",
+      "status": "ADDED",
+      "sha256": "99f95b88dbcf41dea407c04c24a4905d72e9e1a9c070f2a4bab8783c3a4d7c35"
+    },
+    {
+      "file": "backend/apps/customer/migrations/0002_alter_accountbalance_account_alter_budget_owner_user_and_more.py",
+      "status": "ADDED",
+      "sha256": "d85be90d2c22a1211149fd6965c72a70b7d6dead95c94b4a94c0c7f66100b7b0"
+    },
+    {
+      "file": "backend/apps/customer/migrations/0003_alter_productquote_contract_terms_and_more.py",
+      "status": "ADDED",
+      "sha256": "4ce0916e027ace08ad0d8320b6557308427caa0971bb41543375ba53ac979bb7"
+    },
+    {
+      "file": "backend/apps/customer/migrations/0004_alter_budget_created_at_and_more.py",
+      "status": "ADDED",
+      "sha256": "b17a2c5203399839f2167b0b9fec1cf47a22c78a683ccda3305df636fdb007d2"
+    },
+    {
+      "file": "backend/apps/customer/migrations/__init__.py",
+      "status": "ADDED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/apps/customer/models.py",
+      "status": "ADDED",
+      "sha256": "76399845b5cce0614831e56d8a8fed13fcfef9ffaf2ae3f02f42ee25c53451df"
+    },
+    {
+      "file": "backend/apps/foundation_fields.py",
+      "status": "ADDED",
+      "sha256": "8281c04123eb42248920c8bf57dd9a684327233c2ad08a0ce4fccef902a17bf8"
+    },
+    {
+      "file": "backend/apps/market_data/foundation_models.py",
+      "status": "ADDED",
+      "sha256": "95558df915b098e03e1aac3c3e280dd008d0799cdea403eebfe6e784a3eada5b"
+    },
+    {
+      "file": "backend/apps/market_data/management/commands/market_import_tables.py",
+      "status": "ADDED",
+      "sha256": "1e5f55ef01a56af2a9fba88cd1eedf4f8368a9ba88bff64ff2c5f55d5895495f"
+    },
+    {
+      "file": "backend/apps/market_data/management/commands/market_verify_tables.py",
+      "status": "ADDED",
+      "sha256": "34825b3d3cbf7751259529993f498a980deeae01201cfc049998891dc219d76d"
+    },
+    {
+      "file": "backend/apps/market_data/migrations/0004_postgis_extension.py",
+      "status": "ADDED",
+      "sha256": "c6a15fb259126535df306e53230bf3e8ecb0f1054cb53d2acc4e8cd60ac5181f"
+    },
+    {
+      "file": "backend/apps/market_data/migrations/0005_acquisitionevent_addressparcelcandidate_and_more.py",
+      "status": "ADDED",
+      "sha256": "f62f4157f57bc0fa75e3790bf980901a91e48de81dc5b3639a92b12f6eab2e17"
+    },
+    {
+      "file": "backend/apps/market_data/migrations/0006_alter_acquisitionevent_dataset_and_more.py",
+      "status": "ADDED",
+      "sha256": "96c602ebdef13e2ee9082bac73f53345d2a734577ea13e5f681101d768c63da9"
+    },
+    {
+      "file": "backend/apps/market_data/migrations/0007_foundation_guards.py",
+      "status": "ADDED",
+      "sha256": "16de1f95ebd72da2a251f92eb00c74b8b8bbab419abf50c877088a025f99aecb"
+    },
+    {
+      "file": "backend/apps/market_data/migrations/0008_attestation_integrity_and_partial_gist.py",
+      "status": "ADDED",
+      "sha256": "c9aff116c9352236270996d664ead3cbe9dfcc88d65322e2daec701c21440ffd"
+    },
+    {
+      "file": "backend/apps/market_data/migrations/0009_alter_acquisitionevent_receipt_metadata_and_more.py",
+      "status": "ADDED",
+      "sha256": "9e8c4794c3bcd29be5739d617806b6a7568dfcbb401114a1a393022938996613"
+    },
+    {
+      "file": "backend/apps/market_data/migrations/0010_declared_bounds_and_bedroom_semantics.py",
+      "status": "ADDED",
+      "sha256": "c1a4bf1c0b098aa2a3b99725f24129d3923b2f400f9c9fc47e84dd72d11637ea"
+    },
+    {
+      "file": "backend/apps/market_data/migrations/0011_alter_acquisitionevent_receipt_metadata_and_more.py",
+      "status": "ADDED",
+      "sha256": "bb034aebccefc46ea26fbb73c814cd6c49cff1246db5146f65b722f1ae113be2"
+    },
+    {
+      "file": "backend/apps/market_data/migrations/0012_align_payload_kind_width.py",
+      "status": "ADDED",
+      "sha256": "7c30525921ad3c7b77ce598b22b51e43b64c8a0e9595f09bdf0216f4270d6133"
+    },
+    {
+      "file": "backend/apps/market_data/models.py",
+      "status": "MODIFIED",
+      "sha256": "847eee7aa93aff1103f046750c73efb177c1af2481714996a91b445865c560f9"
+    },
+    {
+      "file": "backend/apps/market_data/table_files/__init__.py",
+      "status": "ADDED",
+      "sha256": "356ab491d461b851c245fda928bfd2a200e3888f5a80dfaead24fa2223eb338d"
+    },
+    {
+      "file": "backend/apps/market_data/table_files/attestation.py",
+      "status": "ADDED",
+      "sha256": "1fb0f5e55916f9a05ce7346db5515b92d266719cca2d6adf1bf81d27f072690e"
+    },
+    {
+      "file": "backend/apps/market_data/table_files/contracts.py",
+      "status": "ADDED",
+      "sha256": "eada364bba8f32d921c2ea61822b2b2fce87d38ce1be6655abc894be7e19eaac"
+    },
+    {
+      "file": "backend/apps/market_data/table_files/importer.py",
+      "status": "ADDED",
+      "sha256": "27f0dea964019613b341326150280a7449710ce26495f2dc3e998e52d74e3b79"
+    },
+    {
+      "file": "backend/apps/market_data/tests/test_foundation.py",
+      "status": "ADDED",
+      "sha256": "34285d1f01bde95ee6605417a8520684e7287e3e144d5280df576d475af4e668"
+    },
+    {
+      "file": "backend/apps/market_data/tests/test_importer_transactions.py",
+      "status": "MODIFIED",
+      "sha256": "1a4618d01b9d1e953e01e33bcdcdad5ab3db2edcb6421e36ecdbe12b53b6cb26"
+    },
+    {
+      "file": "backend/apps/market_data/tests/test_models.py",
+      "status": "MODIFIED",
+      "sha256": "731cef4d96c459ea2574f8428ef50a61d3d255df19cf77cd11da926874717155"
+    },
+    {
+      "file": "backend/apps/market_data/tests/test_postgres.py",
+      "status": "MODIFIED",
+      "sha256": "180a8d4ac54e1f6efe450212f819cdbc516f20cee5e4eb4e6c7894c4d0e19e90"
+    },
+    {
+      "file": "backend/apps/market_data/tests/test_table_importer.py",
+      "status": "ADDED",
+      "sha256": "95c3093e3fda6f3c78e39efc2fdf81a585710b9dee3f4e32ac7b610fd9cfa730"
+    },
+    {
+      "file": "backend/apps/simulation/migrations/0001_initial.py",
+      "status": "ADDED",
+      "sha256": "df11cee0148be37120f141b344e8dd84462d338ce0cdda01e68632e795949fa5"
+    },
+    {
+      "file": "backend/apps/simulation/migrations/0002_alter_comparisonitem_comparison_and_more.py",
+      "status": "ADDED",
+      "sha256": "246d1dbca1e73e502873d41c7c50e8c33ce84297cfb5e62cf34dda7eb8d13fdf"
+    },
+    {
+      "file": "backend/apps/simulation/migrations/0003_alter_comparison_compatibility_summary_and_more.py",
+      "status": "ADDED",
+      "sha256": "b87402255c7c8a7ee3f6cc6f895be88d2733f9dd92d21164dffe140c03f2f46c"
+    },
+    {
+      "file": "backend/apps/simulation/migrations/0004_alter_comparison_compatibility_summary_and_more.py",
+      "status": "ADDED",
+      "sha256": "a1d1785aa2d03ce4eabdd1a135375cadc1983a2ec6457a05911ffd53d3b00a85"
+    },
+    {
+      "file": "backend/apps/simulation/migrations/__init__.py",
+      "status": "ADDED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "backend/apps/simulation/models.py",
+      "status": "ADDED",
+      "sha256": "f1a8a85e4ee8cb104cd102e84628bb454dc8e9d89f772323041d8c8f7c5548d4"
+    },
+    {
+      "file": "backend/config/settings.py",
+      "status": "MODIFIED",
+      "sha256": "82bcc7c629a2b6c7d024285cffadfac49bfc0b0354d126d9769e0a749ae4977b"
+    },
+    {
+      "file": "compose.database-smoke.yaml",
+      "status": "ADDED",
+      "sha256": "8a502bac8e16d805bfe66bc14869d74a97150094c672adf8cc6bc32f771d27e5"
+    },
+    {
+      "file": "compose.database-test.yaml",
+      "status": "ADDED",
+      "sha256": "91ad00120dc145acb13ed4a84684e59bedb81dabfabdcb79aa5a353021da3e36"
+    },
+    {
+      "file": "compose.yaml",
+      "status": "MODIFIED",
+      "sha256": "fe3b881f5fb35a5539ff5ef5958cbeb1126ea92c5539471bed98fe6309e39eeb"
+    },
+    {
+      "file": "contracts/sql_ready/v1_1/framework_schema_alignment.json",
+      "status": "ADDED",
+      "sha256": "c2542304301960c96be4ef081d5ffe443cac624463e17e2463e27a6de31ee9a5"
+    },
+    {
+      "file": "contracts/sql_ready/v1_1/README.md",
+      "status": "ADDED",
+      "sha256": "ad0819e3f6c716553ac50cbdd03a85379168418eabbd60dfd73dd8d836c48aa1"
+    },
+    {
+      "file": "contracts/sql_ready/v1_1/schema_amendment.json",
+      "status": "ADDED",
+      "sha256": "766e5c679d597b76354b23a133c5555ea2cf7059584d76f11e7190f5e6421941"
+    },
+    {
+      "file": "docker/backend.Dockerfile",
+      "status": "MODIFIED",
+      "sha256": "61bf88e4815c4893d9079345f2676793e10414e1eb9f6f3b3dd41bee6ab5ad2d"
+    },
+    {
+      "file": "docker/wslconfig.low-memory.example",
+      "status": "ADDED",
+      "sha256": "85bf1669a42a93c589e06132ccb31192c1a04e45afbe88a3041b89214d2e6ffa"
+    },
+    {
+      "file": "docs/architecture/postgre/01_accounts_and_authentication.md",
+      "status": "MODIFIED",
+      "sha256": "9a9cfbc71b7ff3917e55e5cd8e81e535872b82a428dc6a3cfbf0db8e7505a6c0"
+    },
+    {
+      "file": "docs/architecture/postgre/08_financial_investments.md",
+      "status": "MODIFIED",
+      "sha256": "963a2a88f1e1fd60d0c48307cc50151fdf4deebe1aafe38e54329f7cd025b606"
+    },
+    {
+      "file": "docs/architecture/postgre/ARCHITECTURE_AUDIT.md",
+      "status": "MODIFIED",
+      "sha256": "fbb561c59b2d177fe4c57776877bfd74fda7676d305387128347f93ea58055e9"
+    },
+    {
+      "file": "docs/architecture/postgre/DATASET_TO_TABLE_MAPPING.md",
+      "status": "MODIFIED",
+      "sha256": "9058c42c8691a2a1fc7f3aa314ddfa15b9012a41d4a5ec6ca6e745aea0942c3e"
+    },
+    {
+      "file": "docs/architecture/postgre/GLOBAL_ERD.md",
+      "status": "MODIFIED",
+      "sha256": "21314d6500e9be84a4bf5180f5b46a860d43499d35bbb5bde78db5f673a4b2d3"
+    },
+    {
+      "file": "docs/architecture/postgre/README.md",
+      "status": "MODIFIED",
+      "sha256": "97bd9eb262b2740a54588222d13ebc01cff2f412e565ec76f47a31721902d015"
+    },
+    {
+      "file": "docs/architecture/postgre/SCHEMA_CHANGELOG.md",
+      "status": "MODIFIED",
+      "sha256": "89f77b7767e340ddd840340954e2d3f2eef51dd94dd93d1a919802ca7ad9dbee"
+    },
+    {
+      "file": "docs/architecture/postgre/TABLE_REGISTRY.md",
+      "status": "MODIFIED",
+      "sha256": "96d968840d3579a869bba6786d85ea3fe2c0c115430e5d20c0ef51bb7c959ebc"
+    },
+    {
+      "file": "docs/database/ARCHITECTURE_RECONCILIATION.md",
+      "status": "MODIFIED",
+      "sha256": "e496d56e3230b9e841bf79a2b4135f1742dbd53732b19d89e9f6a95c1454133b"
+    },
+    {
+      "file": "docs/database/CONTRACT_RECONCILIATION.json",
+      "status": "ADDED",
+      "sha256": "557dc18dcb1acaa6ef4b193a693892a948440f7d9f0cf0c5808bc3d0792cd8b7"
+    },
+    {
+      "file": "docs/database/DATABASE_INTEGRITY_REPORT.md",
+      "status": "MODIFIED",
+      "sha256": "775f365edb38e39f40fa40411f2fc5abe3bae579a71176b73b15138503361f6e"
+    },
+    {
+      "file": "docs/database/DATABASE_REPRODUCTION_GUIDE.md",
+      "status": "MODIFIED",
+      "sha256": "65d2b27b5e9d97052094512f30760362dbadef71c9763985a80eaa95a1effc5d"
+    },
+    {
+      "file": "docs/database/DJANGO_MODEL_IMPLEMENTATION.md",
+      "status": "MODIFIED",
+      "sha256": "514e4582e82bdbf13b068aa9afa1b4a10a768bc11f964d5b186d68ce16676327"
+    },
+    {
+      "file": "docs/database/DJANGO_ORM_VERIFICATION.md",
+      "status": "MODIFIED",
+      "sha256": "67ebf549cb50e1d882b2de9334ce7355ef9cd27bc7cf6ffd06869a37b771ed0e"
+    },
+    {
+      "file": "docs/database/EXECUTION_STATUS.json",
+      "status": "ADDED",
+      "sha256": "ffddbdd3cc4c4e23790d7a97b130121938dcfb348ff2dbf3ea40d0128ba5cf66"
+    },
+    {
+      "file": "docs/database/FINAL_DATABASE_HANDOFF.md",
+      "status": "MODIFIED",
+      "sha256": "5863cdfa2a933da0677ff7313075327f8d37a76d5ddcacb04ada62ec60d00f45"
+    },
+    {
+      "file": "docs/database/IDEMPOTENCY_AND_RECOVERY.md",
+      "status": "MODIFIED",
+      "sha256": "ab8e59e76748e7aeb1dcb0a3d15fa0b24e721e49464d95ecdca856561935738c"
+    },
+    {
+      "file": "docs/database/IMPORT_EXECUTION_PLAN.md",
+      "status": "MODIFIED",
+      "sha256": "2e73d5a18dce70f987d7e5b9c88b5b750826fbcc2f24e5931c4e5aeda9f1b963"
+    },
+    {
+      "file": "docs/database/IMPORT_RESULTS.md",
+      "status": "MODIFIED",
+      "sha256": "cc3c526748bdcd224f524720753935498017d04281376c487e85a15b4e38f68d"
+    },
+    {
+      "file": "docs/database/INSTALLED_DJANGO_AUDIT.json",
+      "status": "MODIFIED",
+      "sha256": "157ed5bb0603d7ff33caa5da6dbcc1f9c41f1ff7aa1f85925d8175b79282a48a"
+    },
+    {
+      "file": "docs/database/MIGRATION_VALIDATION.md",
+      "status": "MODIFIED",
+      "sha256": "c736a3d58ba5c52c40cff1fdec3aac134b8aac6dd88c5d421cc6b45208727942"
+    },
+    {
+      "file": "docs/database/RECOVERABLE_CHECKPOINT.json",
+      "status": "ADDED",
+      "sha256": "579c9c93e8f660ae321df96b572467645625628050aa466db8294c8a3e98f777"
+    },
+    {
+      "file": "docs/database/runtime/interrupted_import.json",
+      "status": "ADDED",
+      "sha256": "d6d643ce0c4b0a62e231fe9cfef06aa4f1383816c12cafe6d403bbd135b05db8"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/alignment_migrate.log",
+      "status": "ADDED",
+      "sha256": "08e1940fa98ab6ea849b476e8a30c1f090eb1fafd2b1be09446b8d155ace1c9a"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/alignment_model_drift.log",
+      "status": "ADDED",
+      "sha256": "93e6e2d5be3c054add80c0f19101608803f7ca8a7df1fa41f76bbb9a1f570f4a"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/alignment_schema.log",
+      "status": "ADDED",
+      "sha256": "379edc1bc7a5fa3f3a644714f2123528edb9d34f884eb68481718eaa4d334ed8"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/applied_schema.json",
+      "status": "ADDED",
+      "sha256": "3b8c17e911aa797fc2ce920b72ac1149c60c9f6ba349e8a7e39212f299ead05c"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/execution.json",
+      "status": "ADDED",
+      "sha256": "266a75f5f8f96c7c6d6898fe388791c85dd83cf1ad00728ec8f0702230d1a559"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/market_suite.log",
+      "status": "ADDED",
+      "sha256": "d8546fec0b75f3c82aa53fcbedc6df783ff22554f53c3127565d259186547a95"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/migrate.log",
+      "status": "ADDED",
+      "sha256": "331c215496255697f21506fe9001bf51b30c5c47c02e58bf37374cf4b6fa6c27"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/model_drift.log",
+      "status": "ADDED",
+      "sha256": "a2bfa7b376c38062f77ce2b1e703876aaa04662f96355cdf5dc9d0d075302b05"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/post_alignment_tests.log",
+      "status": "ADDED",
+      "sha256": "427c4aa31ef2134cae343160396c1ead27b9347c5002486f8904b72bbdf70c92"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/repeat_migrate.log",
+      "status": "ADDED",
+      "sha256": "254248ccf3701e7ca1359b5c036fe4f1631f877e380a48ad4d90c8d49b863b64"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/schema_execution.log",
+      "status": "ADDED",
+      "sha256": "74ec613ad27806b61442a7de7532e14d091c5c4621945f6c0b6f9779ba338cb7"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/stage1_audit.json",
+      "status": "ADDED",
+      "sha256": "55074837d6db3685d50e90ad5ea22314f60fb5f88608c3cf2195052876a4b2af"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/summary.json",
+      "status": "ADDED",
+      "sha256": "4ec4c1e23bc32201b65b11382d6407b6b1378bbfcb89b53ea982e1cb3f0c76e9"
+    },
+    {
+      "file": "docs/database/runtime/low_memory_resume/system_check.log",
+      "status": "ADDED",
+      "sha256": "1e3e63f221bde88816c4a4ef7367691607b20cc1d194028a02ec9ae0586cf9b1"
+    },
+    {
+      "file": "docs/database/STAGE1_AUDIT.json",
+      "status": "MODIFIED",
+      "sha256": "d77194862f1aa32a96de520ce6df11a8426cc39d2eaed00e7885c106220898ba"
+    },
+    {
+      "file": "docs/database/VALIDATION_EXECUTION.md",
+      "status": "MODIFIED",
+      "sha256": "1ac053db49fa7108bd3d7fc5d9f36f4f32c2609e8e684e06ff5e20904b99a851"
+    },
+    {
+      "file": "docs/development/DOCKER_CLEANUP_CANDIDATES.csv",
+      "status": "ADDED",
+      "sha256": "782be29b6f371ff91bef393135a9579d426a06c37b836251bd97ce09b15f1b85"
+    },
+    {
+      "file": "docs/development/DOCKER_OPTIMIZATION.md",
+      "status": "ADDED",
+      "sha256": "4955cfddd031a676f308370d8bd7432d7987376ee27f7bdcc3d88c53acd668bd"
+    },
+    {
+      "file": "docs/development/DOCKER_RESOURCE_AUDIT.md",
+      "status": "ADDED",
+      "sha256": "5f180a0988f362d2d68abfd613d25a3e9a95972473282f3d9de265327da57977"
+    },
+    {
+      "file": "docs/development/DOCKER_STORAGE_INVENTORY.md",
+      "status": "ADDED",
+      "sha256": "60293f682e8f0a5d2c630a181087303c943b41d72ed676e549a42891ebb6bebe"
+    },
+    {
+      "file": "docs/development/LOW_MEMORY_DEVELOPMENT.md",
+      "status": "ADDED",
+      "sha256": "574cc95ba5dad1ad8607f3bccac72876b4c459becf61452404a5f34bd27a1826"
+    },
+    {
+      "file": "README.md",
+      "status": "MODIFIED",
+      "sha256": "b85048d7ee223d9eb4a60b4d8f0f4d94c17aaa4bcb677adec3af7f8f7155cc05"
+    },
+    {
+      "file": "scripts/audit_database_foundation.py",
+      "status": "MODIFIED",
+      "sha256": "3f17ab0bb1caf11ea03181df5f9b6c37e8e3399244fe00e8d6eca06b9727d3de"
+    },
+    {
+      "file": "scripts/docker_resources.py",
+      "status": "ADDED",
+      "sha256": "3a054d7997ec406bb63368d4a4b392d6c8a01a57be00b12b0b23e451257112a3"
+    },
+    {
+      "file": "scripts/foundation_guard_functions.sql",
+      "status": "ADDED",
+      "sha256": "5945eaff192a9d41ee99809c31c987f42cb2decfd4c0720eca442554a6201c3d"
+    },
+    {
+      "file": "scripts/generate_foundation_guards.py",
+      "status": "ADDED",
+      "sha256": "305f4d7b2606788446cca38b4985725216c77a6d98f0cfc6ec4d9489c03fc1a2"
+    },
+    {
+      "file": "scripts/generate_foundation_models.py",
+      "status": "ADDED",
+      "sha256": "4ffcc73bbfb127d6c78c3662af20046e2eb44a074c95d0f51792c43a62082058"
+    },
+    {
+      "file": "scripts/inspect_applied_schema.py",
+      "status": "ADDED",
+      "sha256": "944236a7b78ad452c7fc67f602d6cd77c36d076761b151211faa366642387672"
+    },
+    {
+      "file": "scripts/inspect_database_models.py",
+      "status": "MODIFIED",
+      "sha256": "bd914c83dc6322b9227fb849e4ef116c595ac9ebfb4606862de494fd468427b2"
+    },
+    {
+      "file": "scripts/reconcile_database_contracts.py",
+      "status": "ADDED",
+      "sha256": "7bf84ef33685ace8008cb9f6e173bccb738a95f2ea34a3ecd0e03169fecd5415"
+    },
+    {
+      "file": "scripts/start.ps1",
+      "status": "MODIFIED",
+      "sha256": "c652eef72ff0e95d81d81899ffa5e62ebda28fdeda51e0ff01dd2615e43000a0"
+    },
+    {
+      "file": "scripts/start.sh",
+      "status": "MODIFIED",
+      "sha256": "822991c77d7fa4cee2e61fded55ce53106d770925f385b77e3785c52ceb78e2f"
+    },
+    {
+      "file": "scripts/test_table_file_contracts.py",
+      "status": "ADDED",
+      "sha256": "7e3fd8204ecfe6a9d999b25c6e4f0fa3d2b070928649c0d80a51d30567535002"
+    }
+  ]
+}

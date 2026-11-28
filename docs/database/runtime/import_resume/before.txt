@@ -1,0 +1,25 @@
+   current_database    | pg_database_size 
+-----------------------+------------------
+ northstar_integration |       5178080279
+(1 row)
+
+ migrations_before 
+-------------------
+                30
+(1 row)
+
+ scalar_rows 
+-------------
+      209881
+(1 row)
+
+ spatial_rows 
+--------------
+            0
+(1 row)
+
+ validation_state | count 
+------------------+-------
+ pending          |   123
+(1 row)
+

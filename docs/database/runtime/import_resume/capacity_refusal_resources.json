@@ -1,0 +1,67 @@
+{
+  "started_utc": "2026-11-16T06:25:22.101216+00:00",
+  "command": "docker compose -f compose.database-test.yaml -p northstar-foundation-test run --rm --no-deps --name northstar-canonical-resume -e PGAPPNAME=northstar-canonical-resume backend python manage.py market_import_tables --report /evidence/import_resume/completed_import.json",
+  "host_start_free": 40310128640,
+  "abort_host_reserve_gib": 10,
+  "samples": [
+    {
+      "elapsed_seconds": 0.0,
+      "host_free_bytes": 40310128640,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.02%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "4.44%",
+          "MemUsage": "68.22MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "40.9kB / 61.9kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "71.80%",
+          "Container": "61b310ca6a2b",
+          "ID": "61b310ca6a2b",
+          "MemPerc": "9.52%",
+          "MemUsage": "48.73MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "426B / 0B",
+          "PIDs": "1"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 10.7,
+      "host_free_bytes": 40310120448,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "95.44%",
+          "Container": "61b310ca6a2b",
+          "ID": "61b310ca6a2b",
+          "MemPerc": "12.11%",
+          "MemUsage": "62.03MiB / 512MiB",
+          "Name": "northstar-canonical-resume",
+          "NetIO": "9.87kB / 3.04kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.23%",
+          "Container": "a6b26a10f19f",
+          "ID": "a6b26a10f19f",
+          "MemPerc": "4.58%",
+          "MemUsage": "70.4MiB / 1.5GiB",
+          "Name": "northstar-foundation-test-db-1",
+          "NetIO": "43.9kB / 71.1kB",
+          "PIDs": "7"
+        }
+      ]
+    }
+  ],
+  "exit_code": 1,
+  "finished_utc": "2026-11-16T06:25:42.450239+00:00",
+  "host_end_free": 40310173696
+}

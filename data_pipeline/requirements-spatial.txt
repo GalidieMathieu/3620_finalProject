@@ -1,0 +1,8 @@
+# Optional offline D2 preparation environment; never installed in Django images.
+-r requirements.txt
+geopandas==1.2.0
+pyogrio==0.13.0
+pyproj==3.8.0
+pypdf==7.0.1
+pypdfium2==5.15.2
+openpyxl==3.1.5

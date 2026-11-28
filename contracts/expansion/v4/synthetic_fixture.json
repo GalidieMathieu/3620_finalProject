@@ -1,0 +1,47 @@
+{
+  "dataset_code": "synthetic_contract_example",
+  "release_id": "v4-fa705c1c85f0ef84a1f24149",
+  "permanent_path": "SYNTHETIC_NOT_OBSERVED.csv.gz",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "rows": 1,
+  "columns": [
+    {
+      "name": "ns_release_id",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "ns_artifact_id",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "ns_source_member",
+      "type": "text",
+      "nullable": false
+    },
+    {
+      "name": "ns_source_row",
+      "type": "bigint",
+      "nullable": false
+    },
+    {
+      "name": "example_value",
+      "type": "numeric",
+      "nullable": true
+    }
+  ],
+  "inputs": [],
+  "definition": "Synthetic contract fixture; not an observed financial measurement",
+  "grain": "synthetic row",
+  "rights": "SYNTHETIC",
+  "status": "RESEARCH_ONLY",
+  "readiness": "RESEARCH_DATA_READY_RESTRICTED",
+  "primary_key": [
+    "ns_release_id",
+    "ns_artifact_id",
+    "ns_source_member",
+    "ns_source_row"
+  ],
+  "publication_approved": false
+}

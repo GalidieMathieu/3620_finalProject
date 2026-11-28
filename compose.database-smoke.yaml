@@ -1,0 +1,48 @@
+# Small schema/importer tests only. No persistent database volume or host ports.
+# The retained northstar-foundation-test project must remain stopped.
+services:
+  db:
+    image: postgis/postgis:16-3.7@sha256:843518fb0afec6a685a700fa6df3ab02a7e433781cf74631b63fc690967087e4
+    mem_limit: 1536m
+    memswap_limit: 1792m
+    cpus: 1.5
+    pids_limit: 128
+    restart: "no"
+    tmpfs:
+      - /var/lib/postgresql/data:size=536870912,mode=0700
+    environment:
+      POSTGRES_DB: northstar_smoke
+      POSTGRES_USER: northstar_smoke
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "work_mem=4MB", "-c", "hash_mem_multiplier=1", "-c", "maintenance_work_mem=128MB", "-c", "autovacuum_work_mem=64MB", "-c", "max_connections=20", "-c", "max_parallel_workers_per_gather=0", "-c", "max_parallel_maintenance_workers=0", "-c", "temp_file_limit=128MB", "-c", "max_wal_size=128MB", "-c", "min_wal_size=32MB"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U northstar_smoke -d northstar_smoke"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    logging: &logging
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+  backend:
+    image: northstar-foundation-backend:local
+    mem_limit: 512m
+    memswap_limit: 640m
+    cpus: 1
+    pids_limit: 64
+    restart: "no"
+    logging: *logging
+    environment:
+      DJANGO_SECRET_KEY: disposable-smoke-only-no-user-data
+      POSTGRES_DB: northstar_smoke
+      POSTGRES_USER: northstar_smoke
+      POSTGRES_PASSWORD: unused-trust-isolated-network
+      POSTGRES_HOST: db
+      MARKET_ARTIFACT_ROOT: /tmp/northstar-artifacts
+      NORTHSTAR_IMPORT_BATCH_ROWS: "5000"
+      NORTHSTAR_IMPORT_WORK_MEM_MB: "8"
+    volumes:
+      - ./backend:/app:ro
+      - ./:/workspace:ro
+    depends_on:
+      db: {condition: service_healthy}
+    profiles: ["tools"]

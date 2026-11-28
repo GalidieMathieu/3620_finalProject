@@ -1,0 +1,9 @@
+{
+  "baseline_catalog_sha256": "c9063b308f1d2a940d409ceffcc07a7511e6f061725a965711eb43bb266c9ae7",
+  "scope": "Framework-only physical schema reconciliation; no imported table or attestation changes",
+  "column_types": {
+    "auth_user_groups.id": "bigint",
+    "auth_user_user_permissions.id": "bigint",
+    "auth_group_permissions.id": "bigint"
+  }
+}

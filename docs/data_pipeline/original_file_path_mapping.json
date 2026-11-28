@@ -1,0 +1,989 @@
+{
+  "source": "Northstar_Phase1_Phase2_Verified.zip",
+  "original_zip_sha256": "361a0a0e5a87cbfbec039d3de6bd629e0d588995adeccca992f16eb100fef6ce",
+  "transformation": "relocation_only_for_data_files; path-aware adaptation_for_python_source",
+  "entries": [
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/.zhvi_city.csv.1zgf3Z",
+      "original_sha256": "0fae4aa1641cb4157d32492cc327cafcd0e4960b1ef6d26c4311b39d1400fbe0",
+      "size_bytes": 85458944,
+      "new_path": null,
+      "action": "excluded_incomplete_download_fragment"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/.zhvi_city.csv.1zgf3Z.K6ppAY",
+      "original_sha256": "3bddbcb89b13992b3e868c7661cd9efe73f89bef3d16e23ff6839a3892a1aa18",
+      "size_bytes": 19922944,
+      "new_path": null,
+      "action": "excluded_incomplete_download_fragment"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/.zhvi_zip.csv.XvkN5u",
+      "original_sha256": "3b37e73ec127f6a9efea5ca5af5f38555467eac3d4f4afe3c60a6a21d0de7a6c",
+      "size_bytes": 40632320,
+      "new_path": null,
+      "action": "excluded_incomplete_download_fragment"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/.zhvi_zip.csv.XvkN5u.1uWbUd",
+      "original_sha256": "9580c34a0bc2b0e5aa805bb8f98cc1d9cd14beb1615f90ef1d101c4436337190",
+      "size_bytes": 10223616,
+      "new_path": null,
+      "action": "excluded_incomplete_download_fragment"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/acs_2024_counties.json",
+      "original_sha256": "3c1fe508d173dafd7a5f9faec74dc35b259531d6eb9765fbc1ff1ec94a3395e9",
+      "size_bytes": 6032,
+      "new_path": "data/raw/acs_2024_counties.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/acs_2024_places.json",
+      "original_sha256": "50670f8194081a5aca2dc0add86c0716de2b26b77c022f7909abe779e6471b98",
+      "size_bytes": 68729,
+      "new_path": "data/raw/acs_2024_places.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/browser_transcribed_Morgan_excerpt_2025.txt",
+      "original_sha256": "57c14aaab6d804e6267ff652b5902aab0e88a5e151355cdf986a2f70b466921c",
+      "size_bytes": 1184,
+      "new_path": "data/raw/browser_transcribed_Morgan_excerpt_2025.txt",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/fhfa_metro.csv",
+      "original_sha256": "07e3e98998806df830fd1ec141dbf234e66d66675258ecd705078028aafedee0",
+      "size_bytes": 4186906,
+      "new_path": "data/raw/fhfa_metro.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/fhfa_state.csv",
+      "original_sha256": "b6bf3687c230c2ad008657fdb0c2b7489b5f99b6d1193f72c46c68d88df83d90",
+      "size_bytes": 187977,
+      "new_path": "data/raw/fhfa_state.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/fred_cpiaucsl.csv",
+      "original_sha256": "8556b710094027fa4724641d48be620cc37c04abfa15a0c496378cf1146c1549",
+      "size_bytes": 17763,
+      "new_path": "data/raw/fred_cpiaucsl.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/fred_mortgage30us.csv",
+      "original_sha256": "ad70dc8ffe5ac59efc5c597b34edeb0c644a378c5734c0923a9a512c27c6b2b7",
+      "size_bytes": 47027,
+      "new_path": "data/raw/fred_mortgage30us.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/gis_counties.geojson",
+      "original_sha256": "9a2c3a03392ebb8ae9985689940344e0857f377e1ec8860d1e557d83170963f7",
+      "size_bytes": 5732212,
+      "new_path": "data/raw/gis_counties.geojson",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/gis_municipal.geojson",
+      "original_sha256": "730f8592dc07a0ce048d30df3cc6f50132704c17cf2418ea968729ce29165712",
+      "size_bytes": 3580168,
+      "new_path": "data/raw/gis_municipal.geojson",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/gis_zips.geojson",
+      "original_sha256": "524eb8f5db2913874c55f2eeae9fb55fcd41680cb59e4792eb10d5d8a543f443",
+      "size_bytes": 15259330,
+      "new_path": "data/raw/gis_zips.geojson",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/0dbe6e403f4886db4c65004182834ad3fa54259abd7e18e6403cebe71fbb705f.json",
+      "original_sha256": "0dbe6e403f4886db4c65004182834ad3fa54259abd7e18e6403cebe71fbb705f",
+      "size_bytes": 1783778,
+      "new_path": "data/raw/http_responses/0dbe6e403f4886db4c65004182834ad3fa54259abd7e18e6403cebe71fbb705f.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/150ad0905be04cf65c8011996882a0d4cb385ca1b50130bc5fb0fddd2b75dfa9.json",
+      "original_sha256": "150ad0905be04cf65c8011996882a0d4cb385ca1b50130bc5fb0fddd2b75dfa9",
+      "size_bytes": 3630,
+      "new_path": "data/raw/http_responses/150ad0905be04cf65c8011996882a0d4cb385ca1b50130bc5fb0fddd2b75dfa9.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/47109337bd33af6332249a514b70156fd6ed4565b200ac7e9306388f9aa3a1bf.json",
+      "original_sha256": "47109337bd33af6332249a514b70156fd6ed4565b200ac7e9306388f9aa3a1bf",
+      "size_bytes": 5732289,
+      "new_path": "data/raw/http_responses/47109337bd33af6332249a514b70156fd6ed4565b200ac7e9306388f9aa3a1bf.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/5963e258b6d7785bcb3dc51193e00885f8cd269ffb7e0131427cbf638856a314.json",
+      "original_sha256": "5963e258b6d7785bcb3dc51193e00885f8cd269ffb7e0131427cbf638856a314",
+      "size_bytes": 41927,
+      "new_path": "data/raw/http_responses/5963e258b6d7785bcb3dc51193e00885f8cd269ffb7e0131427cbf638856a314.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/8af85a4b3fa2c7f7433266a2033412e4d15e5d83aa129064959919c92c469e0e.json",
+      "original_sha256": "8af85a4b3fa2c7f7433266a2033412e4d15e5d83aa129064959919c92c469e0e",
+      "size_bytes": 982,
+      "new_path": "data/raw/http_responses/8af85a4b3fa2c7f7433266a2033412e4d15e5d83aa129064959919c92c469e0e.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/8b5e896f55d8913d0c67cdbbe8d911c36d55262b0e0319c6e9dfef8faf125035.json",
+      "original_sha256": "8b5e896f55d8913d0c67cdbbe8d911c36d55262b0e0319c6e9dfef8faf125035",
+      "size_bytes": 1311227,
+      "new_path": "data/raw/http_responses/8b5e896f55d8913d0c67cdbbe8d911c36d55262b0e0319c6e9dfef8faf125035.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/a7fbd331911df8a0fe13e70fe820daa2d23e8c72a366d3db4b3848b2460a6705.json",
+      "original_sha256": "a7fbd331911df8a0fe13e70fe820daa2d23e8c72a366d3db4b3848b2460a6705",
+      "size_bytes": 1146,
+      "new_path": "data/raw/http_responses/a7fbd331911df8a0fe13e70fe820daa2d23e8c72a366d3db4b3848b2460a6705.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/aa64e8e46e59dce33b2f07df9dcef40a19b1369a2f37c4f7c9499550c174a5b4.json",
+      "original_sha256": "aa64e8e46e59dce33b2f07df9dcef40a19b1369a2f37c4f7c9499550c174a5b4",
+      "size_bytes": 9498777,
+      "new_path": "data/raw/http_responses/aa64e8e46e59dce33b2f07df9dcef40a19b1369a2f37c4f7c9499550c174a5b4.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/b38564c89e933c0480e7d5d3ce050976e4806cc08a25d7c9f3ef05a052db5287.json",
+      "original_sha256": "b38564c89e933c0480e7d5d3ce050976e4806cc08a25d7c9f3ef05a052db5287",
+      "size_bytes": 479618,
+      "new_path": "data/raw/http_responses/b38564c89e933c0480e7d5d3ce050976e4806cc08a25d7c9f3ef05a052db5287.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/b6493bc4edd6d5b4363fc84ba19f063280031f07c575ec62e6ceee04ecf43f3a.json",
+      "original_sha256": "b6493bc4edd6d5b4363fc84ba19f063280031f07c575ec62e6ceee04ecf43f3a",
+      "size_bytes": 124,
+      "new_path": "data/raw/http_responses/b6493bc4edd6d5b4363fc84ba19f063280031f07c575ec62e6ceee04ecf43f3a.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/c67fb7b33cebc360c1770e081f33d1c13c48d05c2c970f6cb0a777c9f2caae54.json",
+      "original_sha256": "c67fb7b33cebc360c1770e081f33d1c13c48d05c2c970f6cb0a777c9f2caae54",
+      "size_bytes": 3787850,
+      "new_path": "data/raw/http_responses/c67fb7b33cebc360c1770e081f33d1c13c48d05c2c970f6cb0a777c9f2caae54.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/df570409ad6bc27ee4bdb725a1c02f9a3c1e330265597b0c9045d7acb5d23dbb.json",
+      "original_sha256": "df570409ad6bc27ee4bdb725a1c02f9a3c1e330265597b0c9045d7acb5d23dbb",
+      "size_bytes": 661976,
+      "new_path": "data/raw/http_responses/df570409ad6bc27ee4bdb725a1c02f9a3c1e330265597b0c9045d7acb5d23dbb.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/http_responses/f00d728ca5274601d00462bf6996146d41fcceeaa78ed02643b0e512a850aed6.json",
+      "original_sha256": "f00d728ca5274601d00462bf6996146d41fcceeaa78ed02643b0e512a850aed6",
+      "size_bytes": 1317151,
+      "new_path": "data/raw/http_responses/f00d728ca5274601d00462bf6996146d41fcceeaa78ed02643b0e512a850aed6.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/acs_DP03.json",
+      "original_sha256": "350eb72402657d1a340848231f881e3cdc8d2831f1c6e8034c3f81607359fb79",
+      "size_bytes": 365094,
+      "new_path": "data/raw/source_documentation/acs_DP03.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/acs_DP04.json",
+      "original_sha256": "0e306930c40e4faa425efc36473223d0b8d79b72b1edf4258a4ab3236afeb891",
+      "size_bytes": 343590,
+      "new_path": "data/raw/source_documentation/acs_DP04.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/fhfa_faq.html",
+      "original_sha256": "64e8823a51c0b70aa5bcaebc7ecf52453a98ab796987607d2839cb9c69b4a3c4",
+      "size_bytes": 133809,
+      "new_path": "data/raw/source_documentation/fhfa_faq.html",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/fhfa_specifications.xlsx",
+      "original_sha256": "ba61d2a56f72b32fa54cc13202aa0b45c20055b0ee3eb7194316ccbb2c6be0db",
+      "size_bytes": 26607,
+      "new_path": "data/raw/source_documentation/fhfa_specifications.xlsx",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/fred_cpi_definition.html",
+      "original_sha256": "99fd489aebce96c4aef4dea721269481e81d9f38a7126348d383ed94ec3885f1",
+      "size_bytes": 91987,
+      "new_path": "data/raw/source_documentation/fred_cpi_definition.html",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/fred_mortgage_definition.html",
+      "original_sha256": "624aeced93fb510c11c0aa80560dff9ec2564c7fc6a4a3466fde9b39803e5698",
+      "size_bytes": 81753,
+      "new_path": "data/raw/source_documentation/fred_mortgage_definition.html",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/gis_counties_metadata.json",
+      "original_sha256": "d637138ab34c202f2a44ac9d08b3af165002fefa2a17cc53f395a60fb7b45db4",
+      "size_bytes": 15027,
+      "new_path": "data/raw/source_documentation/gis_counties_metadata.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/gis_municipal_metadata.json",
+      "original_sha256": "6a1e33869a93e68d48b4adb4479fbee8c95b33a83e85cc2bc9ea4f392eb9ca05",
+      "size_bytes": 16994,
+      "new_path": "data/raw/source_documentation/gis_municipal_metadata.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/gis_zips_metadata.json",
+      "original_sha256": "d6f01b8dc686a7b57e665cb41d334b9e9212f95b9095d35d81f3489fdc010fb3",
+      "size_bytes": 12675,
+      "new_path": "data/raw/source_documentation/gis_zips_metadata.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/tax_area_landing.html",
+      "original_sha256": "425d7fc577e58f0110d91d052f2a509478bd8ea00c2ebf5fca2d613d43455877",
+      "size_bytes": 120011,
+      "new_path": "data/raw/source_documentation/tax_area_landing.html",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/tax_crosswalk_landing.html",
+      "original_sha256": "571e303f033a3e298ad3251baf995205f441e32687b3a88bff624c4873ee9c0e",
+      "size_bytes": 126978,
+      "new_path": "data/raw/source_documentation/tax_crosswalk_landing.html",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/zillow_data_definitions.html",
+      "original_sha256": "39588b83b6c35fed3b286018a9c3f0ca59c80cdb428b9da586e8d1a4ea87af25",
+      "size_bytes": 360532,
+      "new_path": "data/raw/source_documentation/zillow_data_definitions.html",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/zillow_metrics_terms.html",
+      "original_sha256": "eb26f67a3bdf013919ecab688d9431c247c99dda378b12c1187139fe3ea4c1e7",
+      "size_bytes": 59355,
+      "new_path": "data/raw/source_documentation/zillow_metrics_terms.html",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/source_documentation/zillow_terms.html",
+      "original_sha256": "cc4230a4b3af041e8038f5c8a36b629cf80d42f8b1741a9512d818ede113aac4",
+      "size_bytes": 585006,
+      "new_path": "data/raw/source_documentation/zillow_terms.html",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/zhvi_city.csv",
+      "original_sha256": "26287807c5391663ee8477363e11cc8505d4a88f841f33cac92ef0107818b9af",
+      "size_bytes": 94300972,
+      "new_path": "data/raw/zhvi_city.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/zhvi_metro.csv",
+      "original_sha256": "f921b1a98ae8b14a58c50a8be28c2dbe1bc141af8b6afcf88acb5f0ebff3b8e7",
+      "size_bytes": 4491441,
+      "new_path": "data/raw/zhvi_metro.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/zhvi_zip.csv",
+      "original_sha256": "7aa96670b013ea0ca57efd7da300faa0a2fca914f7c9bf3bc517649635167d0a",
+      "size_bytes": 124025024,
+      "new_path": "data/raw/zhvi_zip.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/zori_city.csv",
+      "original_sha256": "7842d83fc2871717b64a3f5c3b98ddb6310b516448c9da822e3d3260aa917e73",
+      "size_bytes": 4883290,
+      "new_path": "data/raw/zori_city.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/zori_metro.csv",
+      "original_sha256": "1397d89685ad547c94771e6527fb58c5ff057e1c6c3c57b4637ff98de1f45c5a",
+      "size_bytes": 1075563,
+      "new_path": "data/raw/zori_metro.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/zori_zip.csv",
+      "original_sha256": "dbfa71e2fa1e96daf0310bb035d75cfa7968ab489c75ea593eb374eb08e96337",
+      "size_bytes": 10111605,
+      "new_path": "data/raw/zori_zip.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/acs_2024_counties.csv",
+      "original_sha256": "effd3831fcd85946e498528674553b8a3b8be50de3474a0e0ef0709ab3d2c377",
+      "size_bytes": 8050,
+      "new_path": "data/prepared/acs_2024_counties.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/acs_2024_places.csv",
+      "original_sha256": "d80b94240cfaacc964bfea66b547c3cba28a1774802d59c64168fef54b24a043",
+      "size_bytes": 120472,
+      "new_path": "data/prepared/acs_2024_places.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/approved_municipalities.csv",
+      "original_sha256": "9a81da1ee3e4dd97130d7ad82bf16fb0d51ccf102154f45ea540985fdf15c2b8",
+      "size_bytes": 6254,
+      "new_path": "data/prepared/approved_municipalities.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/approved_zip_candidates.csv",
+      "original_sha256": "68af105c2e0e4078c9cde26216686dcfbaf407c66ff178d2a084ba0566eacb18",
+      "size_bytes": 8516,
+      "new_path": "data/prepared/approved_zip_candidates.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/customer_coverage.geojson",
+      "original_sha256": "47f2780cc0ed758f251bd601bb9e3de0b07de621f6d6c7d86d9e922ffc60515d",
+      "size_bytes": 824402,
+      "new_path": "data/prepared/customer_coverage.geojson",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/fhfa_metro.csv",
+      "original_sha256": "e3fe9e0909ccc9c72669de42c14807bc1c5b7845bd9f7a5303acfef46fb81f0d",
+      "size_bytes": 206098,
+      "new_path": "data/prepared/fhfa_metro.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/fhfa_state.csv",
+      "original_sha256": "cfbdfae9db108cb81ec923e24243c8d9ea2ed06f0b0a9c02d5514face662feba",
+      "size_bytes": 43385,
+      "new_path": "data/prepared/fhfa_state.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/fred_cpiaucsl.csv",
+      "original_sha256": "e0f6db138ff2008b26b50ad23babb836284df7bf5b4d411b3da241d6f1abe49e",
+      "size_bytes": 183191,
+      "new_path": "data/prepared/fred_cpiaucsl.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/fred_mortgage30us.csv",
+      "original_sha256": "f01f1eafd08a75c027c5f710c9d3bfb651ba7ac8e0fdbaac9507b763e1630180",
+      "size_bytes": 511163,
+      "new_path": "data/prepared/fred_mortgage30us.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/tax_area_2025_Morgan_BROWSER_EXCERPT_ONLY.csv",
+      "original_sha256": "5603e5b5e743870557567e63475030ed37618d138fa9315baf64b4bbbb880c53",
+      "size_bytes": 510,
+      "new_path": "data/prepared/tax_area_2025_Morgan_BROWSER_EXCERPT_ONLY.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/zhvi_city.csv",
+      "original_sha256": "97e723e3b30d461c1349a094587385d95cba460af78db636892a63b9df414890",
+      "size_bytes": 5586265,
+      "new_path": "data/prepared/zhvi_city.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/zhvi_metro.csv",
+      "original_sha256": "c1d936120aedce634c84542aa5f6f8db043d65d8633afc752781bc028e1af90d",
+      "size_bytes": 304198,
+      "new_path": "data/prepared/zhvi_metro.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/zhvi_zip.csv",
+      "original_sha256": "d5fdb9fdfb3fe830cfb5f841ee2574aebded090146c2fbf8f3205491787e7a87",
+      "size_bytes": 7623000,
+      "new_path": "data/prepared/zhvi_zip.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/zori_city.csv",
+      "original_sha256": "f425158464cfa8a7ccc7e6ae786a919e0a31a7123ab81d46b5bd3a815eeffe78",
+      "size_bytes": 1672443,
+      "new_path": "data/prepared/zori_city.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/zori_metro.csv",
+      "original_sha256": "b09ffe4bc2a6402a75451a645c0af3b504e99fd23dc3ed70b1d9f4c66f2ec9dc",
+      "size_bytes": 126108,
+      "new_path": "data/prepared/zori_metro.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/02_prepared_data/zori_zip.csv",
+      "original_sha256": "12f2196a6ee2987f6a28143542baacdbb6b19be3bfc54e2a68a1ac2ec31b8a10",
+      "size_bytes": 2528130,
+      "new_path": "data/prepared/zori_zip.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/acs_2024_counties_quality.json",
+      "original_sha256": "e0480e5f530d47ba9d81558aee59fdd1f21b7e6e80a9a5ec6273e0222a4d1f0e",
+      "size_bytes": 1256,
+      "new_path": "data/reports/acs_2024_counties_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/acs_2024_places_quality.json",
+      "original_sha256": "e67d1b442a609014dc094f07bc05bf55798073b075e3719ed0e15f028458051b",
+      "size_bytes": 1308,
+      "new_path": "data/reports/acs_2024_places_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/collector_execution.txt",
+      "original_sha256": "358e7e124f7a299013b8eb463d179a87e62f1df95f5a47ab5e5c24ecdf99c246",
+      "size_bytes": 540,
+      "new_path": "data/reports/collector_execution.txt",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/documentation_provenance.json",
+      "original_sha256": "e7d98c194c462692a3510dfb7d0bd7755d34d62273e26ccdda581d61c2279e75",
+      "size_bytes": 6165,
+      "new_path": "data/reports/documentation_provenance.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/fhfa_metro_quality.json",
+      "original_sha256": "784b6381164c54e461ed6f2f343a79f8682791e91755a04c6fae6ee4e2b327ec",
+      "size_bytes": 1094,
+      "new_path": "data/reports/fhfa_metro_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/fhfa_state_quality.json",
+      "original_sha256": "e264e9ef2467f48e74b94ec4fc56f9c415d779b7557ad583d6277c00f914152e",
+      "size_bytes": 918,
+      "new_path": "data/reports/fhfa_state_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/fred_cpiaucsl_quality.json",
+      "original_sha256": "06bca726968f89343b18a04b49a7ffbddde5bdf716d963d878b03bf9fc5c956f",
+      "size_bytes": 893,
+      "new_path": "data/reports/fred_cpiaucsl_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/fred_mortgage30us_quality.json",
+      "original_sha256": "3603759bae93884b6696826a8834f9e02dd8064f23256c4b6b14acb80145c902",
+      "size_bytes": 882,
+      "new_path": "data/reports/fred_mortgage30us_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/history/incoming_archive_verification.json",
+      "original_sha256": "af11a60ae6c265d68fef52d30db23d577324cfa3cd5fe2dd2637f8f5d9145e77",
+      "size_bytes": 1185,
+      "new_path": "data/reports/history/incoming_archive_verification.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/http_response_provenance.json",
+      "original_sha256": "dae7bcf6350d35e318e407d76850303fa112c19396fa39eeacc897c4194d20b8",
+      "size_bytes": 11283,
+      "new_path": "data/reports/http_response_provenance.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/independent_live_validation.json",
+      "original_sha256": "7431145e9b4bb56921eea69897a8cc0f462c548e7d207107e20b8c1690b5c81c",
+      "size_bytes": 3941,
+      "new_path": "data/reports/independent_live_validation.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/live_data_summary.csv",
+      "original_sha256": "376ccaffcfe67d5ecc460c6283627a03d00452da1d66f49b362df98c866e22e7",
+      "size_bytes": 1471,
+      "new_path": "data/reports/live_data_summary.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/maps/boundary_cities.png",
+      "original_sha256": "9341e65e72fb166bf295341c86dc7b2feecd4de550b04509abe17c4487632bd1",
+      "size_bytes": 323843,
+      "new_path": "data/reports/maps/boundary_cities.png",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/maps/county_coverage.png",
+      "original_sha256": "9fbad2093e26d4edf3d054ff45aa16ecad23ada3fb3ab6bf6c59da3c54ac44cf",
+      "size_bytes": 154562,
+      "new_path": "data/reports/maps/county_coverage.png",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/maps/zip_candidates.png",
+      "original_sha256": "13da7e691064e76dc45f12052dad4067c0f28cb5df72a2227b78c16b5c8c0aa9",
+      "size_bytes": 291852,
+      "new_path": "data/reports/maps/zip_candidates.png",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/municipal_boundary_review.csv",
+      "original_sha256": "befaccbe0add49a1471b901dff60b5ada7790bc3251ec44bd15a65c08e4d9a6a",
+      "size_bytes": 5135,
+      "new_path": "data/reports/municipal_boundary_review.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/prepackage_validation.json",
+      "original_sha256": "dcd6e937fdd3390517dd581a2eb7c930ef1c04c7df156a23a9a6dda56f44e2ec",
+      "size_bytes": 289,
+      "new_path": "data/reports/prepackage_validation.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/run_status.json",
+      "original_sha256": "344fe8fab6727c4184679b6114dd3c74ffce663ee21c6e5f59e30c1cea973fea",
+      "size_bytes": 11663,
+      "new_path": "data/reports/run_status.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/series_coverage.csv",
+      "original_sha256": "f11f2cc8f531fcc939de4d974a9726200681f94691810260f26926616e126bfa",
+      "size_bytes": 95135,
+      "new_path": "data/reports/series_coverage.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/source_completion.csv",
+      "original_sha256": "200a12c53b949e7e474683bd045c9d0449aa7ea059cbafa28240a5ec483bea9a",
+      "size_bytes": 5255,
+      "new_path": "data/reports/source_completion.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/source_provenance.json",
+      "original_sha256": "7a1ac289c479d72d88523defc32671a11d20a60951a5f0bc61881c0b7079dcfa",
+      "size_bytes": 7945,
+      "new_path": "data/reports/source_provenance.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/tax_area_2025_browser_excerpt_quality.json",
+      "original_sha256": "47e7951459646cc0b8e531fa147b9e425769d38a395c4a8a808cab6780ace628",
+      "size_bytes": 653,
+      "new_path": "data/reports/tax_area_2025_browser_excerpt_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/tax_original_access_review.json",
+      "original_sha256": "ecc31717a4f8af15a726e3745dc1e69fd4e5a2032650992969bbaf01ed87220c",
+      "size_bytes": 646,
+      "new_path": "data/reports/tax_original_access_review.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/test_environment.json",
+      "original_sha256": "26eb01f5a31810175a6ef7bb01c2dfb94fa69c2995b810bcfd212cb932434db9",
+      "size_bytes": 417,
+      "new_path": "data/reports/test_environment.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/test_results.txt",
+      "original_sha256": "bb294b4d32e63f115319fbe0b65d83e7e9ca886b52ea4f95d30573b381b39d9e",
+      "size_bytes": 99,
+      "new_path": "data/reports/test_results.txt",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/verified_geographic_scope_quality.json",
+      "original_sha256": "65603f9db2d3f7f794b42361add169b38e6c3a7fe44c107df9ff745097b2dba3",
+      "size_bytes": 541,
+      "new_path": "data/reports/verified_geographic_scope_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/zhvi_city_quality.json",
+      "original_sha256": "c85af6b3dfbb456cdfa737a03fec3c35acc7ecc45bd3262fb601f82a1c8c81ef",
+      "size_bytes": 1511,
+      "new_path": "data/reports/zhvi_city_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/zhvi_metro_quality.json",
+      "original_sha256": "ee5dbd5a25c222d6b51a3ac540f3f572d99d8ad3d5cc6b7d36c645dbbb67df43",
+      "size_bytes": 1587,
+      "new_path": "data/reports/zhvi_metro_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/zhvi_zip_quality.json",
+      "original_sha256": "b1e67faa250e563a3b948e54e2b3fc7ec87fffb557cb09d2552b5aceb6c41563",
+      "size_bytes": 1505,
+      "new_path": "data/reports/zhvi_zip_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/zori_city_quality.json",
+      "original_sha256": "501e51f8ab2c3fc2c49cf8db7cce54131f416f31941420d57619f212e9523d8f",
+      "size_bytes": 1511,
+      "new_path": "data/reports/zori_city_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/zori_metro_quality.json",
+      "original_sha256": "df032a51d468cf4c58bb47e4d1cfe49a9a797262d99cc13731b120c2510c829b",
+      "size_bytes": 1586,
+      "new_path": "data/reports/zori_metro_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/03_quality_reports/zori_zip_quality.json",
+      "original_sha256": "fb0ad086a6c379d53d10b9ad3a37d3bf8bb72ff72213afd0e1c15f91b035dce1",
+      "size_bytes": 1504,
+      "new_path": "data/reports/zori_zip_quality.json",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/.env.example",
+      "original_sha256": "8065c434cfe5f09c03ddc1ec4b54f9a316c9267a63c19b80a08b7df1d5559abc",
+      "size_bytes": 192,
+      "new_path": "data_pipeline/.env.example",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/.gitignore",
+      "original_sha256": "3d7a75cdc69800f5b077282c85ba58a77e34d5e7804b4c7d944048cefd1d3d57",
+      "size_bytes": 64,
+      "new_path": "data_pipeline/.gitignore",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/audit_live_data.py",
+      "original_sha256": "90c3bcbfecd51c6c1ee76af14868e0d0c9ad59ef8ce99e90353155ab2744089a",
+      "size_bytes": 9303,
+      "new_path": "data_pipeline/audit_live_data.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/build_series_coverage.py",
+      "original_sha256": "668e19f68761effdb80749216b8181efd3b600d3db51b12740e1e15412a17e2e",
+      "size_bytes": 1108,
+      "new_path": "data_pipeline/build_series_coverage.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/collect_with_evidence.py",
+      "original_sha256": "c0c1de5607fc036eab90d7090ffbb07ff53f3aabbda78feb7bb1f23a0c30789d",
+      "size_bytes": 2140,
+      "new_path": "data_pipeline/collect_with_evidence.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/create_archive.py",
+      "original_sha256": "876a2874899939945217f5fcc90e660d644c8fc0558dbc769999c0bb647b8de2",
+      "size_bytes": 3196,
+      "new_path": "data_pipeline/create_archive.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/download_supporting_evidence.py",
+      "original_sha256": "8d422044aa055ab96382baa2ba082d4096b0fea03e370bda763bfe079879ae80",
+      "size_bytes": 2135,
+      "new_path": "data_pipeline/download_supporting_evidence.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/finalize_report.py",
+      "original_sha256": "89aabeb7fa24966fa944d0794e6426b1ce1ed963318bc4843139ca52a9cca022",
+      "size_bytes": 19630,
+      "new_path": "data_pipeline/finalize_report.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/northstar_data/__init__.py",
+      "original_sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+      "size_bytes": 22,
+      "new_path": "data_pipeline/northstar_data/__init__.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/northstar_data/acquire.py",
+      "original_sha256": "3327ded33013a35437b1879f9d049c3774cd961a8604d5a4ee1f39ff9cd6514e",
+      "size_bytes": 8980,
+      "new_path": "data_pipeline/northstar_data/acquire.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/northstar_data/cli.py",
+      "original_sha256": "4c1e7bf892ff39eba36a7d719cc1cfaebe261602116b668407e5e29344bbf8a1",
+      "size_bytes": 16423,
+      "new_path": "data_pipeline/northstar_data/cli.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/northstar_data/config.py",
+      "original_sha256": "0db4f9194d186cc53da23596fd6fda4e811129093f299e4eb11ebfb519c68e55",
+      "size_bytes": 2870,
+      "new_path": "data_pipeline/northstar_data/config.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/northstar_data/geography.py",
+      "original_sha256": "a49eb7439c8a63816f7a6cd09781a0f323d62492a014a6834e765816870e4282",
+      "size_bytes": 6715,
+      "new_path": "data_pipeline/northstar_data/geography.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/northstar_data/normalize.py",
+      "original_sha256": "ac896fbdb8079f4ec773829f496760adeaccaabf0799a47c5e1eec17dc2ca673",
+      "size_bytes": 14298,
+      "new_path": "data_pipeline/northstar_data/normalize.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/northstar_data/quality.py",
+      "original_sha256": "2da6917c4fe04df991c84cc3be41f8e5a627eb7518b350dd98af75df5e4b5f2a",
+      "size_bytes": 7942,
+      "new_path": "data_pipeline/northstar_data/quality.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/northstar_data/tax_rates.py",
+      "original_sha256": "69b29dc29f4150627be92cef99d47b3cbeff29f858705d7336b33f9a0b91aca1",
+      "size_bytes": 2264,
+      "new_path": "data_pipeline/northstar_data/tax_rates.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/render_geographic_review.py",
+      "original_sha256": "c9809f7b8a6a20d7434dad788178c754bf435288a1251aeb07eb91aeac990d36",
+      "size_bytes": 4390,
+      "new_path": "data_pipeline/render_geographic_review.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/requirements.txt",
+      "original_sha256": "231da497b9056c04ef4cb7505f7477dbdc18b69f8b4a33fa5bbae275976923dd",
+      "size_bytes": 288,
+      "new_path": "data_pipeline/requirements.txt",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/run_local.sh",
+      "original_sha256": "4b762e30b24dc89c1e99911b15ce2bf1f2a930d267b63b0d8a58d0a0e2b54cd5",
+      "size_bytes": 183,
+      "new_path": "data_pipeline/run_local.sh",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/tests/test_hardening.py",
+      "original_sha256": "61ceee3ba77f8119f99516123dc5750893e2a5a262373cccc47171bc5878247e",
+      "size_bytes": 19084,
+      "new_path": "data_pipeline/tests/test_hardening.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/tests/test_live_formats.py",
+      "original_sha256": "373acfdccbf32adeccd0ffd93d41ab335a9029238c00e66b02dbfed1aaf3576e",
+      "size_bytes": 1067,
+      "new_path": "data_pipeline/tests/test_live_formats.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/tests/test_sources.py",
+      "original_sha256": "2ea8833992f0381ff3a702279bad571b72a662d988203c92c5cab01df5d7a60f",
+      "size_bytes": 5635,
+      "new_path": "data_pipeline/tests/test_sources.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/04_python_pipeline/verify_package.py",
+      "original_sha256": "591d1cf0e13364b34c4a85def149eab7d5c7dfc8830a5b53a56ad4198fd006a9",
+      "size_bytes": 5684,
+      "new_path": "data_pipeline/verify_package.py",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/05_documentation/ENGINEERING_CHANGELOG.md",
+      "original_sha256": "455c2e362e142efb7a3b5394243110beb6c9c017cd3a745575656c950bab692e",
+      "size_bytes": 3855,
+      "new_path": "docs/data_pipeline/research/ENGINEERING_CHANGELOG.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/05_documentation/FINAL_SOURCE_REPORT.md",
+      "original_sha256": "b5b8f1dca638fc975f633e84d604d3dfecca4047ca296e088f4dfca87e5a0e68",
+      "size_bytes": 14979,
+      "new_path": "docs/data_pipeline/research/FINAL_SOURCE_REPORT.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/05_documentation/README.md",
+      "original_sha256": "241ab381180ec40f5f4e05236c0f254ec94e55c43ff8545440a5e05bbcdba7b1",
+      "size_bytes": 4998,
+      "new_path": "docs/data_pipeline/research/README.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/05_documentation/SOURCE_SCHEMA_CONTRACTS.md",
+      "original_sha256": "0c8dff08e7f8ec24a3b25a2f91c79c57a332c10096a55406d9fa9cf1281e060b",
+      "size_bytes": 3374,
+      "new_path": "docs/data_pipeline/research/SOURCE_SCHEMA_CONTRACTS.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/05_documentation/data_dictionary.md",
+      "original_sha256": "f7907b003da2cb6329d2f01aca017698ed2d062bdbeea2d669e580add86516e3",
+      "size_bytes": 4436,
+      "new_path": "docs/data_pipeline/research/data_dictionary.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/05_documentation/geographic_coverage.md",
+      "original_sha256": "7eb5fd8eb3d96e4910ccd1e970380c71c88f550bd4fe459502d9cc54dad80d3e",
+      "size_bytes": 2508,
+      "new_path": "docs/data_pipeline/research/geographic_coverage.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/05_documentation/quality_summary.md",
+      "original_sha256": "2d0eaa183fdba34d31c781b9f0cebc78817f72882200477934884d53b75221a4",
+      "size_bytes": 3275,
+      "new_path": "docs/data_pipeline/research/quality_summary.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/05_documentation/source_access_audit.csv",
+      "original_sha256": "e54fa2dd0710046b93372a300bc49e45d7feb2f93bd8a18a08fa31bd5ea60d9b",
+      "size_bytes": 4966,
+      "new_path": "docs/data_pipeline/research/source_access_audit.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/05_documentation/source_provenance.md",
+      "original_sha256": "0701c6c29552f1a36fd943df202fd587c0a478d6c9b547a394c91678b234ea6a",
+      "size_bytes": 4228,
+      "new_path": "docs/data_pipeline/research/source_provenance.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/06_work_handoff/ACCEPTANCE_RESULTS.md",
+      "original_sha256": "73e23e8ce97e9fa4a4efa91cc608e200d94eda9b6def1a91e45486e92a1bfeae",
+      "size_bytes": 1031,
+      "new_path": "docs/data_pipeline/original_handoff/ACCEPTANCE_RESULTS.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/06_work_handoff/ASTRA_EXECUTION_CHECKLIST.md",
+      "original_sha256": "5c918f3175e3fda839b08fc32007d86ce3077afb24b014528dae7ec8fe7e5646",
+      "size_bytes": 4434,
+      "new_path": "docs/data_pipeline/original_handoff/ASTRA_EXECUTION_CHECKLIST.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/06_work_handoff/WORK_CONTINUATION_PROMPT.md",
+      "original_sha256": "4e5df14537282afa9ed8a035c91649bf3c31c2f5479f63977d6efc7f376d3850",
+      "size_bytes": 2346,
+      "new_path": "docs/data_pipeline/original_handoff/WORK_CONTINUATION_PROMPT.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/06_work_handoff/WORK_HANDOFF.md",
+      "original_sha256": "44cef374f0c612a798a48e07efd1c3968ef97e4698089f78992ad3d37bdb5662",
+      "size_bytes": 7406,
+      "new_path": "docs/data_pipeline/original_handoff/WORK_HANDOFF.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/06_work_handoff/pending_actions.md",
+      "original_sha256": "64aca1dccbcf148b0645a15adb1704f994273e14ed7f80f5f29d404fdd333bc1",
+      "size_bytes": 1690,
+      "new_path": "docs/data_pipeline/original_handoff/pending_actions.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/06_work_handoff/pending_sources.csv",
+      "original_sha256": "92df6748e5f813de81a4a52ec0836d1477ff02582b00c5151eb653e164cf2632",
+      "size_bytes": 298,
+      "new_path": "docs/data_pipeline/original_handoff/pending_sources.csv",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/06_work_handoff/verification_checklist.md",
+      "original_sha256": "6992c17aa44239bb96a97dd4b3ff988bc7cd7d9b66034a894a25165a9dd68407",
+      "size_bytes": 2473,
+      "new_path": "docs/data_pipeline/original_handoff/verification_checklist.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/README.md",
+      "original_sha256": "6c685aaefbf5b74995eda76c3798aab1506e909bd8611eedc294d797b6d7307a",
+      "size_bytes": 517,
+      "new_path": "docs/data_pipeline/verified_source_README.md",
+      "action": "moved_bytes_unchanged"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/manifest.json",
+      "original_sha256": "188b878cb8453d27a3a857ed93d0c17797c8427e62f77039e85c403ae3a1814d",
+      "size_bytes": 24985,
+      "new_path": "docs/data_pipeline/original_research_manifest.json",
+      "action": "moved_bytes_unchanged"
+    }
+  ],
+  "excluded_incomplete_fragments": [
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/.zhvi_city.csv.1zgf3Z",
+      "original_sha256": "0fae4aa1641cb4157d32492cc327cafcd0e4960b1ef6d26c4311b39d1400fbe0",
+      "size_bytes": 85458944,
+      "new_path": null,
+      "action": "excluded_incomplete_download_fragment"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/.zhvi_city.csv.1zgf3Z.K6ppAY",
+      "original_sha256": "3bddbcb89b13992b3e868c7661cd9efe73f89bef3d16e23ff6839a3892a1aa18",
+      "size_bytes": 19922944,
+      "new_path": null,
+      "action": "excluded_incomplete_download_fragment"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/.zhvi_zip.csv.XvkN5u",
+      "original_sha256": "3b37e73ec127f6a9efea5ca5af5f38555467eac3d4f4afe3c60a6a21d0de7a6c",
+      "size_bytes": 40632320,
+      "new_path": null,
+      "action": "excluded_incomplete_download_fragment"
+    },
+    {
+      "original_path": "data_pipeline/Northstar_Market_Data/01_raw_data/.zhvi_zip.csv.XvkN5u.1uWbUd",
+      "original_sha256": "9580c34a0bc2b0e5aa805bb8f98cc1d9cd14beb1615f90ef1d101c4436337190",
+      "size_bytes": 10223616,
+      "new_path": null,
+      "action": "excluded_incomplete_download_fragment"
+    }
+  ]
+}

@@ -1,0 +1,1418 @@
+{
+  "counts_are_input_file_counts": true,
+  "database_import_executed": false,
+  "sources": [
+    {
+      "id": "89581999260394923",
+      "code": "census",
+      "name": "US Census Bureau",
+      "homepage_url": "https://www.census.gov/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "368245953935944189",
+      "code": "fhfa",
+      "name": "Federal Housing Finance Agency",
+      "homepage_url": "https://www.fhfa.gov/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "287552283310105525",
+      "code": "fred",
+      "name": "Federal Reserve Bank of St. Louis / underlying series publishers",
+      "homepage_url": "https://fred.stlouisfed.org/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "981409910864932180",
+      "code": "zillow",
+      "name": "Zillow Research",
+      "homepage_url": "https://www.zillow.com/research/data/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "888393159040645374",
+      "code": "redfin",
+      "name": "Redfin Data Center",
+      "homepage_url": "https://www.redfin.com/news/data-center/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "1111213557292558726",
+      "code": "hud",
+      "name": "US Department of Housing and Urban Development",
+      "homepage_url": "https://www.huduser.gov/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "1146738712750834342",
+      "code": "unknown-origin",
+      "name": "Unknown; provenance not established locally",
+      "homepage_url": "",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "1149884577152816539",
+      "code": "utah-insurance",
+      "name": "utah-insurance",
+      "homepage_url": "",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "868343032879370449",
+      "code": "alpha-vantage",
+      "name": "Alpha Vantage",
+      "homepage_url": "https://www.alphavantage.co/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "1152743245965194798",
+      "code": "bls",
+      "name": "US Bureau of Labor Statistics",
+      "homepage_url": "https://www.bls.gov/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "430813085870285120",
+      "code": "budget-leases",
+      "name": "Budget Leases",
+      "homepage_url": "https://budgetleases.com/data",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "1065457230164713319",
+      "code": "fema",
+      "name": "Federal Emergency Management Agency",
+      "homepage_url": "https://www.fema.gov/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "1089215326034640865",
+      "code": "kenneth-french",
+      "name": "Kenneth R. French Data Library",
+      "homepage_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "819811986928592939",
+      "code": "treasury",
+      "name": "US Department of the Treasury",
+      "homepage_url": "https://home.treasury.gov/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "565542707504984964",
+      "code": "sba",
+      "name": "US Small Business Administration",
+      "homepage_url": "https://www.sba.gov/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "509086735230871226",
+      "code": "utah-tax",
+      "name": "Utah State Tax Commission",
+      "homepage_url": "https://tax.utah.gov/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "499012589750546629",
+      "code": "manual-37-city-package",
+      "name": "User-supplied/manual transcription package; NOT original publisher downloads",
+      "homepage_url": "",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    },
+    {
+      "id": "1104106202281708532",
+      "code": "utah-gis",
+      "name": "Utah Geospatial Resource Center / identified county services",
+      "homepage_url": "https://gis.utah.gov/",
+      "documentation_url": "\\N",
+      "terms_url": "\\N",
+      "access_method": "local",
+      "created_at": "2026-11-14T07:30:41.000803+00:00"
+    }
+  ],
+  "releases": [
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_5year_four_full_counties",
+      "payload_kind": "numerical",
+      "export_release_id": "27075757420091882",
+      "release_fingerprint": "dc830872d0a0287b065152e6dc0358bc90c769d8361c4d5212d52dc8a52d2979",
+      "validation_state": "pending",
+      "scalar_file_rows": 24,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_5year_northstar_places",
+      "payload_kind": "numerical",
+      "export_release_id": "45915417503739230",
+      "release_fingerprint": "926a095974b42ff8f9fc06bfdbe7b65c6aeb7f5072838e76a2793d8e5149d8aa",
+      "validation_state": "pending",
+      "scalar_file_rows": 403,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "fhfa",
+      "dataset_code": "fhfa_all_transactions_metro_nsa_1995q1_100",
+      "payload_kind": "numerical",
+      "export_release_id": "109531562110297690",
+      "release_fingerprint": "6d1194b79942989416a96fe37b6e4f1fc6d97ed04d12abd59e3e4a496fee014e",
+      "validation_state": "pending",
+      "scalar_file_rows": 728,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "fred",
+      "dataset_code": "fred_cpiaucsl",
+      "payload_kind": "numerical",
+      "export_release_id": "95982263275383681",
+      "release_fingerprint": "2ded8bd9944c6c7b7cdbe04af6eaa85fac48068f7ed7b6823fe1be2770cb1839",
+      "validation_state": "pending",
+      "scalar_file_rows": 956,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "fred",
+      "dataset_code": "fred_mortgage30us",
+      "payload_kind": "numerical",
+      "export_release_id": "222303797369018586",
+      "release_fingerprint": "6b80c0762b943e1feedf8e5604e37f9aa451639bc0a603f2fb08bce95da88111",
+      "validation_state": "pending",
+      "scalar_file_rows": 2902,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "zillow",
+      "dataset_code": "zillow_zhvi_city_uc_sfrcondo_tier_0_33_0_67_sm_sa_month",
+      "payload_kind": "numerical",
+      "export_release_id": "466732390913979215",
+      "release_fingerprint": "36ef124073d7aba22e77a9ff4b42fe571c31e48376023c9f8643f89427548b51",
+      "validation_state": "pending",
+      "scalar_file_rows": 18895,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "zillow",
+      "dataset_code": "zillow_zhvi_metro_uc_sfrcondo_tier_0_33_0_67_sm_sa_month",
+      "payload_kind": "numerical",
+      "export_release_id": "1093073551466968234",
+      "release_fingerprint": "e208cdefae7950b8ed81e083f018a3c5944455d5e9a5371ca75444a644bfdc50",
+      "validation_state": "pending",
+      "scalar_file_rows": 1219,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "zillow",
+      "dataset_code": "zillow_zhvi_zip_uc_sfrcondo_tier_0_33_0_67_sm_sa_month",
+      "payload_kind": "numerical",
+      "export_release_id": "1126280206213564811",
+      "release_fingerprint": "962072192f29cd1e342d6da2696fbb3675327db13311a19fce95beb133a7f372",
+      "validation_state": "pending",
+      "scalar_file_rows": 25304,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "zillow",
+      "dataset_code": "zillow_zori_city_uc_sfrcondomfr_sm_month",
+      "payload_kind": "numerical",
+      "export_release_id": "700530028061687196",
+      "release_fingerprint": "265ba0b5891d972e93afa9e538ca442eafbfa91cec48ec27565620c4a8c5b992",
+      "validation_state": "pending",
+      "scalar_file_rows": 2498,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "zillow",
+      "dataset_code": "zillow_zori_metro_uc_sfrcondomfr_sm_month",
+      "payload_kind": "numerical",
+      "export_release_id": "836127480945740479",
+      "release_fingerprint": "119e926b2df77538a9deadc19cdb87444c25638e6ac110c7e326cefa78aebe3d",
+      "validation_state": "pending",
+      "scalar_file_rows": 479,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "zillow",
+      "dataset_code": "zillow_zori_zip_uc_sfrcondomfr_sm_month",
+      "payload_kind": "numerical",
+      "export_release_id": "1075233185630947731",
+      "release_fingerprint": "4467ae619d66a8b01dffe941adfdf242ebba83dcb0673fdc009d16a72b8ab1bc",
+      "validation_state": "pending",
+      "scalar_file_rows": 3561,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "redfin",
+      "dataset_code": "redfin_county_monthly",
+      "payload_kind": "numerical",
+      "export_release_id": "692987172867488774",
+      "release_fingerprint": "b89771f361311c371f7629296e751a6abf28c7c8bda7ea764c7c28aef003ba29",
+      "validation_state": "pending",
+      "scalar_file_rows": 60070,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "redfin",
+      "dataset_code": "redfin_metro_monthly",
+      "payload_kind": "numerical",
+      "export_release_id": "578456581664969972",
+      "release_fingerprint": "670c63ab62e10079e7c20eb6a6dbb743abad6e2598ac7a05dc81d8eeca9a1a43",
+      "validation_state": "pending",
+      "scalar_file_rows": 23106,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "redfin",
+      "dataset_code": "redfin_price_drops_county_monthly",
+      "payload_kind": "numerical",
+      "export_release_id": "896909372529784485",
+      "release_fingerprint": "e0e8210aaa69d37ab32c2901263a2a80b5eff15ae0e94681057c9b1579ba1597",
+      "validation_state": "pending",
+      "scalar_file_rows": 9988,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "hud",
+      "dataset_code": "hud_fmr_fy2027",
+      "payload_kind": "numerical",
+      "export_release_id": "861916744190398467",
+      "release_fingerprint": "e5fa50983299d9033e3af34e76dc9d4234d8aafda48ddf7704e9e9d6e289bddb",
+      "validation_state": "pending",
+      "scalar_file_rows": 65,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "hud",
+      "dataset_code": "hud_income_limits_fy2026",
+      "payload_kind": "numerical",
+      "export_release_id": "630567275745950672",
+      "release_fingerprint": "2dbd9742d0316a009fa3d2b7782a864aedf0c3c019d863ed4ecc4c1397ff2108",
+      "validation_state": "pending",
+      "scalar_file_rows": 325,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "utah_tax_area_rates_2025",
+      "payload_kind": "numerical",
+      "export_release_id": "946608495472772755",
+      "release_fingerprint": "e39f2f182704ae81d967edff7ffa0ff548235de87b74520414bb69c1f089553d",
+      "validation_state": "pending",
+      "scalar_file_rows": 5178,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "utah_tax_components_2025",
+      "payload_kind": "numerical",
+      "export_release_id": "567070610744969171",
+      "release_fingerprint": "40239d50d825ecde74519f5cb569f52c5b9a162073f96d3dcab87ff96270d9c4",
+      "validation_state": "pending",
+      "scalar_file_rows": 45023,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-insurance",
+      "dataset_code": "insurance_hypothetical_2025",
+      "payload_kind": "numerical",
+      "export_release_id": "950505272272053107",
+      "release_fingerprint": "b48ac6311c8fac1f6f8cf27a91db493d8387768ba70cf0e75874d8574da1f470",
+      "validation_state": "pending",
+      "scalar_file_rows": 228,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_1year_b25142",
+      "payload_kind": "numerical",
+      "export_release_id": "263157059767897295",
+      "release_fingerprint": "7050df517a1774c3746365b123f0e20be3ee0371342b226319845d797fac1d2e",
+      "validation_state": "pending",
+      "scalar_file_rows": 160,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_1year_b25143",
+      "payload_kind": "numerical",
+      "export_release_id": "810477838018519285",
+      "release_fingerprint": "daa6acbed3612a49e5c7ff03ba787863250263e4ec6fd0c788ec063cc8506170",
+      "validation_state": "pending",
+      "scalar_file_rows": 45,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_1year_geography",
+      "payload_kind": "numerical",
+      "export_release_id": "629547407048405824",
+      "release_fingerprint": "1dc2e0a76af163a30bf2161d77fb8c44adb71f330fb7004294347de63df3afd7",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_1year_table_dictionary",
+      "payload_kind": "numerical",
+      "export_release_id": "694000392810064390",
+      "release_fingerprint": "c07ecdd1f14c894c10e8a62366dd8ebcd9d5d52348a8d4909ab0b9cd973bed67",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_5year_b25002",
+      "payload_kind": "numerical",
+      "export_release_id": "734199417042240680",
+      "release_fingerprint": "c71edd3f6f2670774653f00c164d115e5da82c87c49f82ffe92b939e9959591d",
+      "validation_state": "pending",
+      "scalar_file_rows": 222,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_5year_b25004",
+      "payload_kind": "numerical",
+      "export_release_id": "703587902530533282",
+      "release_fingerprint": "29b145cb2e6140e25f4252f5125aa9e29198f00a3f74b22bf6bd361fdee05c0a",
+      "validation_state": "pending",
+      "scalar_file_rows": 592,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_5year_b25031",
+      "payload_kind": "numerical",
+      "export_release_id": "1029417386605586864",
+      "release_fingerprint": "38a273c0479ea7243d38ac760debdb049ac68785c050cc1a46d0dae83b576b45",
+      "validation_state": "pending",
+      "scalar_file_rows": 366,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_5year_b25141",
+      "payload_kind": "numerical",
+      "export_release_id": "1105591492765135256",
+      "release_fingerprint": "e667eef77e5a930e18d61f8b3aaf338ed419468e3089f5ac90d281e15b2d4060",
+      "validation_state": "pending",
+      "scalar_file_rows": 1998,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_5year_geography",
+      "payload_kind": "numerical",
+      "export_release_id": "202124701288248916",
+      "release_fingerprint": "447a129e368ff6a032eb1cbb35e6a13e90439770c13a346ebf2b4a58880e6fb4",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_2024_5year_table_dictionary",
+      "payload_kind": "numerical",
+      "export_release_id": "499980968207344945",
+      "release_fingerprint": "566b60d238a826dd34a428164dfe62ba0a658593daa258624aedef8ab6480850",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "acs_pums_utah_2020_2024_5year",
+      "payload_kind": "numerical",
+      "export_release_id": "432120308717723294",
+      "release_fingerprint": "2501af35d9853ef6c2b263a827f429b43a5fcc1c5010f8b99c57e966bc720ace",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "alpha-vantage",
+      "dataset_code": "alpha_monthly_adjusted_return_proxies",
+      "payload_kind": "numerical",
+      "export_release_id": "1108715989400245620",
+      "release_fingerprint": "0bfdbe0ec3665ca920ac36aa5cdc961f17ea51489deb065160a908f247f85f93",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "alpha-vantage",
+      "dataset_code": "alpha_monthly_instrument_observations",
+      "payload_kind": "numerical",
+      "export_release_id": "919624072630274050",
+      "release_fingerprint": "193f9ad66b0d5c92c270393e3b90385652038811440ed2fa576b2374fdb57bdb",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "approved_municipality_reference",
+      "payload_kind": "numerical",
+      "export_release_id": "167789201697068860",
+      "release_fingerprint": "2159931ee54a3af71c6585707322353b87241a3ef6833fc801d4da5ee9e1319a",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "bls",
+      "dataset_code": "bls_qcew_utah_2025_annual",
+      "payload_kind": "numerical",
+      "export_release_id": "456495668794672199",
+      "release_fingerprint": "eb5bbd209ebbac25beb9a3d83af9c6f24dcea566764c1e5d27c526d85a03f5e4",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "bls",
+      "dataset_code": "bls_state_county_unemployment",
+      "payload_kind": "numerical",
+      "export_release_id": "729282667497678039",
+      "release_fingerprint": "5979f2ac07501532ef1ee265b296ddb0a7108ed701d401c3408e57820f2c4f33",
+      "validation_state": "pending",
+      "scalar_file_rows": 1188,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "budget-leases",
+      "dataset_code": "budgetleases_city_rent_snapshot_20261111",
+      "payload_kind": "numerical",
+      "export_release_id": "528601672270489948",
+      "release_fingerprint": "7d5ccf9638f7c66fecc7e4b0f61dd47b8b546df7ab3b8fe870d2819773a43502",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "budget-leases",
+      "dataset_code": "budgetleases_state_rent_snapshot_20261111",
+      "payload_kind": "numerical",
+      "export_release_id": "834277531249732210",
+      "release_fingerprint": "3a605ae3e0a809ab38010b8af3ae58b2cbb060657c033ea8fda2d94bf3c257bf",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "census_building_permits_county_2025",
+      "payload_kind": "numerical",
+      "export_release_id": "987232583599771384",
+      "release_fingerprint": "558c5d3cf52c0480233218e5542b96bd4c3b625f5490d6498b92776324a84d27",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "census_native_geography_links",
+      "payload_kind": "numerical",
+      "export_release_id": "1127077376020826684",
+      "release_fingerprint": "5e4d5aca3ff407c9f2a946a7a9d06bb5fd1d8b450f77118ce97fe014c28f68b2",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "fema",
+      "dataset_code": "fema_utah_county_risk_reference",
+      "payload_kind": "reference",
+      "export_release_id": "695041970708711849",
+      "release_fingerprint": "1c610ee823e42f488d823d1bef8c4456b011fe4a780799e175c2ec1e47a5020c",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "fhfa",
+      "dataset_code": "fhfa_appraisal_puf_2013_2022",
+      "payload_kind": "numerical",
+      "export_release_id": "728677044386890216",
+      "release_fingerprint": "3eca71e346a421142b0f27555486fbff7c43e938ab2c01f7b4ae8ffcaccbf5d1",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "fhfa",
+      "dataset_code": "fhfa_uad_county_aggregates",
+      "payload_kind": "numerical",
+      "export_release_id": "68619484034077644",
+      "release_fingerprint": "4d13d8b97cf6bfc8f38d61f684da89f6b751ef53fe8686e616088452a96213f7",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "fhfa",
+      "dataset_code": "fhfa_uad_state_aggregates",
+      "payload_kind": "numerical",
+      "export_release_id": "1054088452193444356",
+      "release_fingerprint": "d5511945aef63957f9f74f2b41b8cff0d4f121164aa2d7d151503238c8bc8c6a",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "fred",
+      "dataset_code": "fred_macro_reference_observations",
+      "payload_kind": "numerical",
+      "export_release_id": "144778820667654972",
+      "release_fingerprint": "65f6b0965e326ab7047472e62880540304c86306523a48115627997c2f517c65",
+      "validation_state": "pending",
+      "scalar_file_rows": 2063,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "historical_drawdown_episodes",
+      "payload_kind": "numerical",
+      "export_release_id": "439429896962897934",
+      "release_fingerprint": "395be31671d804037c56c3ca2534c6a453e57d901522214788ab4d27d5ba3bb8",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "historical_matched_annual_returns",
+      "payload_kind": "numerical",
+      "export_release_id": "530622900204603463",
+      "release_fingerprint": "24a5aaeae233103a1452049fa1841f12719ec2bd01c234c43e63d725fd280e99",
+      "validation_state": "pending",
+      "scalar_file_rows": 105,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "historical_matched_risk_statistics",
+      "payload_kind": "numerical",
+      "export_release_id": "66106168562447417",
+      "release_fingerprint": "04d9ff942314fe48608af427da21565f6f5ee3afd5151314278b061ca9d64d30",
+      "validation_state": "pending",
+      "scalar_file_rows": 36,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "historical_matched_rolling_returns",
+      "payload_kind": "numerical",
+      "export_release_id": "641944173505573086",
+      "release_fingerprint": "e022b12a4c981366ceef953a29dd3f18d3e220899ae98f8f9e164868ad6dc8f2",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "historical_negative_months",
+      "payload_kind": "numerical",
+      "export_release_id": "736549401109254553",
+      "release_fingerprint": "70a1802fe4ea35df399023f454ab586abd65b0afa11d067730fedaf78cd6bfb7",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "hud",
+      "dataset_code": "hud_fmr_area_fy2027_backlog",
+      "payload_kind": "numerical",
+      "export_release_id": "997519562146982178",
+      "release_fingerprint": "5574e6d0f4ce67931d88c190e8345c72e504e7013fa77c76ec56aa19a82533b6",
+      "validation_state": "pending",
+      "scalar_file_rows": 20,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "investment_instrument_reference",
+      "payload_kind": "numerical",
+      "export_release_id": "997541224900108761",
+      "release_fingerprint": "210c45b4c87fba233137806060c4bddaf82f119d01cfb3f210a65619b251565e",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "nonresidential_advertised_offer_reference",
+      "payload_kind": "numerical",
+      "export_release_id": "307691590739308069",
+      "release_fingerprint": "6a0e6c9241f7c0920c690a9011e740f9b18ade91da711f4924238bac5f1c61f6",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "pilot_acs_2024_puma_structure_bedroom_summary",
+      "payload_kind": "numerical",
+      "export_release_id": "830062300739737055",
+      "release_fingerprint": "f8e9a9da5194f036fd0968a63a1df093441a7b4b141afa1ac61a89577c122044",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "pilot_acs_2024_utah_housing_microdata",
+      "payload_kind": "numerical",
+      "export_release_id": "941567624476984788",
+      "release_fingerprint": "71c3fc76406bfa13c97916d3496d82e0d51023d8e130f6fa5f118e5459425646",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "pilot_acs_2024_utah_paying_renters",
+      "payload_kind": "numerical",
+      "export_release_id": "511061404990962643",
+      "release_fingerprint": "c9596b3f597a999af2113f367dd9de69fc21c1552d1a8eeb2dcc3aa524651dda",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "census",
+      "dataset_code": "pilot_bds_2023_state_context",
+      "payload_kind": "numerical",
+      "export_release_id": "141664265594623390",
+      "release_fingerprint": "26260963b9307c82f463617882ec2edcdd9210892720709ccdb281f853c17db3",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "kenneth-french",
+      "dataset_code": "pilot_french_ex_us_factors_monthly",
+      "payload_kind": "numerical",
+      "export_release_id": "872864172407881313",
+      "release_fingerprint": "bf188d7281dc480e7db27e384d4bb9f98145ee03b84739461c507bda9c156761",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "kenneth-french",
+      "dataset_code": "pilot_french_ex_us_market_annual",
+      "payload_kind": "numerical",
+      "export_release_id": "434293503025170846",
+      "release_fingerprint": "aa850ab5a3bc4f2d42a70df5f38fe5b2b6070a0f93d86c2b2efa3144ceeaf599",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "kenneth-french",
+      "dataset_code": "pilot_french_ex_us_market_monthly",
+      "payload_kind": "numerical",
+      "export_release_id": "742168168859905381",
+      "release_fingerprint": "cff8aa29dfbc4dde1ac677a5db6ecbef15c25e679e32df35ac7600248669fe36",
+      "validation_state": "pending",
+      "scalar_file_rows": 435,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "kenneth-french",
+      "dataset_code": "pilot_french_ex_us_publisher_annual_factors",
+      "payload_kind": "numerical",
+      "export_release_id": "879688699779890799",
+      "release_fingerprint": "8955989414ae5c81488013f7233954b3d4920594600b5ab87e52e1495e55350d",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "kenneth-french",
+      "dataset_code": "pilot_french_us_factors_monthly",
+      "payload_kind": "numerical",
+      "export_release_id": "1005938793640035886",
+      "release_fingerprint": "c1118c3a63f37f2a8b1d2297622a9f8542bb7392f347870549fb9946bf68e63a",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "kenneth-french",
+      "dataset_code": "pilot_french_us_market_annual",
+      "payload_kind": "numerical",
+      "export_release_id": "849266422512630379",
+      "release_fingerprint": "7f9f8f4b49132d550580a7c3cc1874c2f7c5af77ccbb5c204c383c8c9db3ad09",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "kenneth-french",
+      "dataset_code": "pilot_french_us_market_monthly",
+      "payload_kind": "numerical",
+      "export_release_id": "459311808633823453",
+      "release_fingerprint": "9ca11da7a859756b7ac7289f6d6f8b42fdade6bddeb314dc0922b0bb8a350236",
+      "validation_state": "pending",
+      "scalar_file_rows": 1203,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "kenneth-french",
+      "dataset_code": "pilot_french_us_publisher_annual_factors",
+      "payload_kind": "numerical",
+      "export_release_id": "27595500220624344",
+      "release_fingerprint": "ded657cf7f41440a4db4d9fbb88ef0a1817dde6584f7e6be30c09d10b3a5db58",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "treasury",
+      "dataset_code": "pilot_treasury_daily_par_yields_2025",
+      "payload_kind": "numerical",
+      "export_release_id": "101551331815450388",
+      "release_fingerprint": "42d1d4d342f97b000a2a12ddd293cdc4df8e2a9fc251f1a3ebe822ea33f29e78",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "rental_advertised_listing_snapshot",
+      "payload_kind": "numerical",
+      "export_release_id": "552931536132109395",
+      "release_fingerprint": "015840ac82b50bef1634f38e01b988502e0a8b291d5ff382afd61289b6d22f20",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "rental_excluded_source_records",
+      "payload_kind": "numerical",
+      "export_release_id": "318782303569202746",
+      "release_fingerprint": "197362575fde664c5b87239a58f783f6d91b31dca15c675a383ef184f5cc236c",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "rental_municipality_point_diagnostics",
+      "payload_kind": "numerical",
+      "export_release_id": "815819256740343894",
+      "release_fingerprint": "8fc954c9c26698fd34dc7794166d532b579833a341c7c613d2a92b2dd21bc6e0",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "rental_sample_asking_benchmarks",
+      "payload_kind": "numerical",
+      "export_release_id": "863681545835239897",
+      "release_fingerprint": "7ef6c6a1e00f4dbc8ea980ce8262727d12eb908dbaac0151fccccd836d185a60",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "sba",
+      "dataset_code": "sba_foia_504_fy1991_fy2009_asof_260930",
+      "payload_kind": "numerical",
+      "export_release_id": "307928796113379077",
+      "release_fingerprint": "6e30a6189525d5858412148903217a736c522574f6649c1e873bbed118447358",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "sba",
+      "dataset_code": "sba_foia_504_fy2010_present_asof_260930",
+      "payload_kind": "numerical",
+      "export_release_id": "801565851994994142",
+      "release_fingerprint": "5d063a30154ee5facc81d700aa49d05344ee2105729d2f9d22efc40af01d26e5",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "sba",
+      "dataset_code": "sba_foia_7a_fy1991_fy1999_asof_260930",
+      "payload_kind": "numerical",
+      "export_release_id": "218724497533003962",
+      "release_fingerprint": "4aa7c4d16d1984f74814f42f3b3c51f1742eaa4a3082d8dd96bdb25626da4254",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "sba",
+      "dataset_code": "sba_foia_7a_fy2000_fy2009_asof_260930",
+      "payload_kind": "numerical",
+      "export_release_id": "381706293764875619",
+      "release_fingerprint": "6b06950b3aa869c6493fafb1eb5571fbf26bc0ab74f34a4d8311ce7223b94338",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "sba",
+      "dataset_code": "sba_foia_7a_fy2010_fy2019_asof_260930",
+      "payload_kind": "numerical",
+      "export_release_id": "688409578504928242",
+      "release_fingerprint": "1b19a9a9f004d1de9c5e965d306bc01130f94e54e49cf0a1a321f0fdf21050bc",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "sba",
+      "dataset_code": "sba_foia_7a_fy2020_present_asof_260930",
+      "payload_kind": "numerical",
+      "export_release_id": "1075408899641470086",
+      "release_fingerprint": "cc3c477334fbafcc09adb003c574983d879962ab08ab1bd3f891cc1494d61e46",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "treasury",
+      "dataset_code": "treasury_historical_quoted_rates",
+      "payload_kind": "numerical",
+      "export_release_id": "992912213031996805",
+      "release_fingerprint": "d7c1ad770020a65ae5ed7c349cf30519d2d9389797e2aef69a557b568e51077c",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-tax",
+      "dataset_code": "utah_lodging_tax_reference_cells",
+      "payload_kind": "numerical",
+      "export_release_id": "917694644931964413",
+      "release_fingerprint": "ba92105d6f8dcf0c492459f04a3e90a188c4c320fe9dd55b598e4834335cd2ff",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "manual-37-city-package",
+      "dataset_code": "manual_research_only_historical_rentometer_percentiles",
+      "payload_kind": "numerical",
+      "export_release_id": "1058002659038379031",
+      "release_fingerprint": "e23159164af07c08a7ebc120d21662afe6ac486ac6553794a72636bdd2aa69f2",
+      "validation_state": "pending",
+      "scalar_file_rows": 144,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "manual-37-city-package",
+      "dataset_code": "manual_zumper_city_source_snapshots",
+      "payload_kind": "numerical",
+      "export_release_id": "514420850912532344",
+      "release_fingerprint": "5add89f91157f3e21fc95e512c970773011078c43cd5ecf97b0dc343286465d6",
+      "validation_state": "pending",
+      "scalar_file_rows": 27,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "manual-37-city-package",
+      "dataset_code": "manual_zumper_37_cities_by_property_type",
+      "payload_kind": "numerical",
+      "export_release_id": "44346238759642296",
+      "release_fingerprint": "0a2d6724fce6be385e1a267ece4b87d3eaf6b94fdba5dcc983381c51690a2981",
+      "validation_state": "pending",
+      "scalar_file_rows": 144,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "manual-37-city-package",
+      "dataset_code": "manual_zumper_37_cities_by_exact_bedroom",
+      "payload_kind": "numerical",
+      "export_release_id": "1066845380231190645",
+      "release_fingerprint": "8f09129f8043555dfe6d9f6716dcd8dbbcd452c1201901fb9372fbe4df5c2112",
+      "validation_state": "pending",
+      "scalar_file_rows": 181,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_box_elder",
+      "payload_kind": "spatial",
+      "export_release_id": "378894988820736668",
+      "release_fingerprint": "611cf4222ba8bafe099dd65577151b9fb9ce6b119cd19c3ab4c9f41e08bcfaa7",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_cache",
+      "payload_kind": "spatial",
+      "export_release_id": "175520938855290435",
+      "release_fingerprint": "de165b97a9d0144e74d95a3a5e831b6d7cd045c727d4f91cb5d63696764f99e6",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_davis",
+      "payload_kind": "spatial",
+      "export_release_id": "81906350244992228",
+      "release_fingerprint": "44aa1f49fa060f0b836581199638f7e228e2809ff881eff52444dd74731f0ab8",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_juab",
+      "payload_kind": "spatial",
+      "export_release_id": "916773018513480219",
+      "release_fingerprint": "9b1eb8889d4e4a4227d2556dda9fa0b464faa4da362d7a7febddc051e1e89af4",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_millard",
+      "payload_kind": "spatial",
+      "export_release_id": "237916626140448750",
+      "release_fingerprint": "b4eeb813223eea011f34f5f94205adf908be3431ef08c01482877735bea27eb3",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_morgan",
+      "payload_kind": "spatial",
+      "export_release_id": "733793750932993360",
+      "release_fingerprint": "9b17870f6c08df1388f6ee0ed5b198e305f289a24dc5ba6a8377efb09050b4db",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_rich",
+      "payload_kind": "spatial",
+      "export_release_id": "34626722492916862",
+      "release_fingerprint": "2db345cccb4d2bbdd7bdd7f504f9cfb78298a98bf1b6d0aef43d54b967b5e626",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_salt_lake",
+      "payload_kind": "spatial",
+      "export_release_id": "464605177880377146",
+      "release_fingerprint": "cc7c64f35240f4af3520079c88008659a68ec12650521854ca711500df83b490",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_sanpete",
+      "payload_kind": "spatial",
+      "export_release_id": "264698859715564371",
+      "release_fingerprint": "34a7b10052ecf1a5824d260a0f77c9f4e30068e54a46d1deddd0e04d458b7f00",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_summit",
+      "payload_kind": "spatial",
+      "export_release_id": "717197851945186124",
+      "release_fingerprint": "47a0b350794b9ad91ec61b3fa6a8e08acc72e9ff9850634815bd5956cebafbb2",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_utah",
+      "payload_kind": "spatial",
+      "export_release_id": "283607497633491844",
+      "release_fingerprint": "8c2c3808c860eaaf4b23b237829b41d02daea1e8b3fcb9332fdea329a753ffd1",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_wasatch",
+      "payload_kind": "spatial",
+      "export_release_id": "582666118542134615",
+      "release_fingerprint": "d1ae729e6c676cc7974d3e8cdcd7733ebe79dd397a721938017116c6d27903eb",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_basic_weber",
+      "payload_kind": "spatial",
+      "export_release_id": "380551921903711376",
+      "release_fingerprint": "150f6c0da978a3c232db15e9c8b2c9bba00e3c9a4804ce108325296ffdd1b686",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_box_elder",
+      "payload_kind": "spatial",
+      "export_release_id": "300402841926247976",
+      "release_fingerprint": "f6c4e7f6dca8289ef5af54f791f629d8fa43768c5b09a1d47078638cf970619a",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_cache",
+      "payload_kind": "spatial",
+      "export_release_id": "1115163170353725896",
+      "release_fingerprint": "cee809eb1d282de9bf4a8ff512621d56fe1703d8bb5db6cbafc94cd67e82af08",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_davis",
+      "payload_kind": "spatial",
+      "export_release_id": "58317012395235603",
+      "release_fingerprint": "08d2b0c649632b67d80ec9a58978b36e6b070b0bad1bb5b194618b0c26ea261b",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_juab",
+      "payload_kind": "spatial",
+      "export_release_id": "48555397097153860",
+      "release_fingerprint": "6810a448e9ea2a5fc8420b2cf626fc1be9290d394f65df7e59c8536e8b09211c",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_millard",
+      "payload_kind": "spatial",
+      "export_release_id": "530890957589018231",
+      "release_fingerprint": "0b93a43c34d78abf0991c8ef9e3864725bbd22ad255b2f3af8fa2fd1aead83e5",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_morgan",
+      "payload_kind": "spatial",
+      "export_release_id": "136382347033918951",
+      "release_fingerprint": "4289366ed86cdf609835028fc1f87223fc0d2b04c4eb700073812b3849075036",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_rich",
+      "payload_kind": "spatial",
+      "export_release_id": "1020993824859765979",
+      "release_fingerprint": "4af87f02691bf8c87cf0ef28c1299e49d4897c7aad4655c17684ce497671ba94",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_salt_lake",
+      "payload_kind": "spatial",
+      "export_release_id": "970016294912967055",
+      "release_fingerprint": "bd6ffa516f33d782d6999cc1da75509ca82d7ee5b7f565f08953f467bd24ba57",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_sanpete",
+      "payload_kind": "spatial",
+      "export_release_id": "1102499977633885251",
+      "release_fingerprint": "7d71dfb22d00f9e5ac47c101131946273517c41826f95da048e895c8949df6df",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_summit",
+      "payload_kind": "spatial",
+      "export_release_id": "118034921191552298",
+      "release_fingerprint": "17395469bc80ee5514f45186b4c0757e17f5b77e20a4143b2083dea81f3b6cbd",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_utah",
+      "payload_kind": "spatial",
+      "export_release_id": "720427591962781999",
+      "release_fingerprint": "e7cce3582cc3552fc75d336f892883e6a00b6300b7faa123cd6b4076e491f0b3",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_wasatch",
+      "payload_kind": "spatial",
+      "export_release_id": "890314441037724301",
+      "release_fingerprint": "f47fb667995d3202b5c705c7e7d8f70564d0575692091837176a490aa7e2eb0c",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "parcels_lir_weber",
+      "payload_kind": "spatial",
+      "export_release_id": "727444727625293260",
+      "release_fingerprint": "3e8795f5b67b20ada02c20c5a41ca556bac40d80a7de68876c6a5c28bcff07b2",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "address_49057",
+      "payload_kind": "spatial",
+      "export_release_id": "821724529464371526",
+      "release_fingerprint": "a34d1177555a04123996d9fbd709f91b0e875d3ca55de5a0850b8456629d3695",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "address_49011",
+      "payload_kind": "spatial",
+      "export_release_id": "373379904406010764",
+      "release_fingerprint": "10c6d7ce5cf53b20d5cfa0934124fcb29dc51991aaaac422f62aab9d5b97d6cb",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "address_49035",
+      "payload_kind": "spatial",
+      "export_release_id": "886277185470917040",
+      "release_fingerprint": "4e567c578ec7e4cc02a504279f895afe47d576d73764699aacd16c539db5a70e",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "address_49029",
+      "payload_kind": "spatial",
+      "export_release_id": "614358734526759449",
+      "release_fingerprint": "01ddc352548d8cc74430bee88d2bd7a0640064ec3ce5004ebfb41c08c647ec45",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "address_49049",
+      "payload_kind": "spatial",
+      "export_release_id": "120072010406161765",
+      "release_fingerprint": "475578b5a41df16ee4c6cfc773b581ec7cbf21e730380943945edb6af1319252",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "utah_tax_areas_2025",
+      "payload_kind": "spatial",
+      "export_release_id": "1118547192326446258",
+      "release_fingerprint": "a6e6fc0de7f378836660a12bbfdd42353d978dc649646a57895c2bb3dc583446",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "d2_relation_address_parcel_matches",
+      "payload_kind": "relations",
+      "export_release_id": "806052117781310785",
+      "release_fingerprint": "3c771371692d17b55f470c4568d5be78a7ff6bd5a6e0fb0e5420c79078772536",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "d2_relation_parcel_tax_candidates",
+      "payload_kind": "relations",
+      "export_release_id": "472696425355330722",
+      "release_fingerprint": "4ead62ff2a02910008f2d514921aa64f798756eecfd624635c1bd974b167f77d",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "d2_relation_zip_to_county",
+      "payload_kind": "relations",
+      "export_release_id": "635805709433905175",
+      "release_fingerprint": "9056796a7b33f531cd433f2000d90f730b797ebd9aa7ca548d8da9e6a4eeed61",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "d2_relation_county_to_zip",
+      "payload_kind": "relations",
+      "export_release_id": "625704745422204233",
+      "release_fingerprint": "c2663fc1b13dcdb897ed637d4b98ed71fbdfe559e3fb54279a45f9fb866d1635",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "unknown-origin",
+      "dataset_code": "d2_relation_tax_nomenclature",
+      "payload_kind": "relations",
+      "export_release_id": "808675290267287615",
+      "release_fingerprint": "910ad2730889c040e9b63a6a5bbbb15587381065da10e77f66553c125243c8fd",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "northstar_municipal_display_reference",
+      "payload_kind": "reference",
+      "export_release_id": "45866727688461679",
+      "release_fingerprint": "34b210a007d696973913a55c0862c2728e6653502b3249b0735c6368b2760fdc",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "northstar_postal_zip_display_reference",
+      "payload_kind": "reference",
+      "export_release_id": "193696485688602406",
+      "release_fingerprint": "cc732f975793994e74c02801d73a966ca43396d7765da459903b3ed1dbd682bd",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "ugrc_county_boundary_reference",
+      "payload_kind": "reference",
+      "export_release_id": "281330820846026625",
+      "release_fingerprint": "921522c85d9432f1dc35b0471ac1ba34c05c2b9ee885462c4264e8d768ee2748",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "ugrc_municipal_boundary_reference",
+      "payload_kind": "reference",
+      "export_release_id": "3063527093126602",
+      "release_fingerprint": "9f241c799250070042e9f2f281cdc43a3f789feabfab77a4b740824c12fa061e",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    },
+    {
+      "source_code": "utah-gis",
+      "dataset_code": "ugrc_postal_zip_boundary_reference",
+      "payload_kind": "reference",
+      "export_release_id": "490170087207240511",
+      "release_fingerprint": "016aa53586559360ee9a308cf4fe530a9e70e307e747774b81f8ea681cba3559",
+      "validation_state": "pending",
+      "scalar_file_rows": 0,
+      "database_rows_imported": 0
+    }
+  ]
+}

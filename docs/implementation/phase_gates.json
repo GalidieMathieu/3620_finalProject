@@ -1,0 +1,143 @@
+{
+  "schema_version": "northstar-implementation-gates/v1",
+  "verified_in_this_package": false,
+  "phases": [
+    {
+      "id": "F0",
+      "name": "Root and Docker foundation",
+      "requires": [
+        "architecture and current repository inventory"
+      ],
+      "stop_after": true,
+      "acceptance": [
+        "actual Docker config and build",
+        "PostgreSQL healthy/persistent",
+        "Django migrations and API health",
+        "React/Vite build and API proxy",
+        "pgAdmin can reach db",
+        "no-data startup",
+        "safe environment secrets"
+      ]
+    },
+    {
+      "id": "B1",
+      "name": "Market-data ORM",
+      "requires": [
+        "F0"
+      ],
+      "stop_after": true,
+      "acceptance": [
+        "13 entities",
+        "PostgreSQL migrations and constraints",
+        "no importer/ETL duplication"
+      ]
+    },
+    {
+      "id": "B1.5",
+      "name": "Optional non-destructive offline v1 export bridge",
+      "requires": [
+        "B1",
+        "bundled verified Phase 1\u20132 research files"
+      ],
+      "stop_after": true,
+      "acceptance": [
+        "original research file bytes unchanged",
+        "v1 manifest and exact 19 columns",
+        "nonmissing finite numerical records only",
+        "QA reconciliation and hashes",
+        "geography display/address distinction",
+        "tax data blocked",
+        "rental history readiness",
+        "no source redownload"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Prepared-data importer",
+      "requires": [
+        "B1",
+        "v1 contract"
+      ],
+      "stop_after": true,
+      "acceptance": [
+        "manifest/19-column validation",
+        "file security and checksums",
+        "atomic publish",
+        "idempotency",
+        "non-blocking sync",
+        "test fixtures"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "Market-data read APIs",
+      "requires": [
+        "B2"
+      ],
+      "stop_after": true,
+      "acceptance": [
+        "published-only reads",
+        "provenance/fallback",
+        "coverage/readiness and permissions tests"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "Customer backend",
+      "requires": [
+        "F0"
+      ],
+      "stop_after": true,
+      "acceptance": [
+        "authentication/authorization",
+        "onboarding/goals/finances",
+        "user-isolation tests"
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "Simulation backend",
+      "requires": [
+        "B3",
+        "B4"
+      ],
+      "stop_after": true,
+      "acceptance": [
+        "deterministic validated calculations",
+        "user scenarios",
+        "tax caveat",
+        "financial tests"
+      ]
+    },
+    {
+      "id": "B6",
+      "name": "Real prepared-data end-to-end",
+      "requires": [
+        "B2",
+        "valid v1 exports from offline bridge or later corrected package"
+      ],
+      "stop_after": true,
+      "acceptance": [
+        "live manifest and hashes verified",
+        "PostgreSQL import verified",
+        "twice-start NOOP",
+        "failed candidate keeps active",
+        "backup/restore"
+      ]
+    },
+    {
+      "id": "U1",
+      "name": "Frontend product features",
+      "requires": [
+        "B4",
+        "B5"
+      ],
+      "stop_after": true,
+      "acceptance": [
+        "API-driven screens",
+        "no mock data presented as real",
+        "UI integration tests"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1033 @@
+{
+  "design_date_local": "2026-11-13",
+  "counts": {
+    "feature_areas": 17,
+    "individual_scenario_views": 32,
+    "feature_views_total": 49,
+    "unique_tables": 69,
+    "existing_market_tables": 13,
+    "framework_tables_expected": 10,
+    "proposed_tables": 46,
+    "shared_tables_in_multiple_views": 46,
+    "created_files": 60
+  },
+  "checks": [
+    {
+      "check": "one_canonical_definition_per_table",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "tables": 69,
+        "fully_qualified_schema": "public"
+      }
+    },
+    {
+      "check": "all_columns_types_null_defaults_and_pk_defined",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "columns": 615,
+        "single_column_primary_keys": 69
+      }
+    },
+    {
+      "check": "all_foreign_key_targets_and_types",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "simple_foreign_keys": 135,
+        "additional_composite_guards": 35
+      }
+    },
+    {
+      "check": "private_owner_isolation_and_parent_equality",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "private_tables": 30,
+        "auth_owner_key_type": "integer",
+        "owner_source": "authenticated server context; immutable",
+        "erasure": "planned reverse dependency order; no runtime authorization tested"
+      }
+    },
+    {
+      "check": "preserve_existing_b2_columns_types_and_nullability",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "tables": [
+          "market_data_datasource",
+          "market_data_marketdataset",
+          "market_data_geography",
+          "market_data_marketmetric",
+          "market_data_marketseries",
+          "market_data_dataartifact",
+          "market_data_datasetrelease",
+          "market_data_releaseartifact",
+          "market_data_marketobservation",
+          "market_data_importrun",
+          "market_data_validationissue",
+          "market_data_datasetpublication",
+          "market_data_publicationevent"
+        ],
+        "only_target_column_addition": "MarketDataset.payload_kind explicitlyPROPOSED; role/guard/globalenum changes separately documented",
+        "execution": "AST/text only; no Django import or migration"
+      }
+    },
+    {
+      "check": "generated_mermaid_subset_grammar_and_complete_canonical_fk_edges",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "diagrams": 50,
+        "method": "Strict local erDiagram entity/attribute/PK-FK-UK/cardinality grammar and canonical-field/edge checks",
+        "limitations": "Not the official Mermaidparser; actual rendering NOT RUN because no mmdc/mermaid package/tool available."
+      }
+    },
+    {
+      "check": "shared_diagram_columns_and_cardinalities_consistent",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "shared_tables": 46,
+        "tables_in_featureviews": 69,
+        "distinct_rendered_column_signatures": 398
+      }
+    },
+    {
+      "check": "complete_canonical_registry_all_tables_and_columns",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "tables": 69,
+        "columns": 615
+      }
+    },
+    {
+      "check": "feature_scope_and_required_sections",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "area_documents": 17,
+        "individual_scenario_documents": 32,
+        "scenario_ids": "F01-F32",
+        "required_sections": "A-Hperdocument",
+        "new_features_not_in_sources": "NONE"
+      }
+    },
+    {
+      "check": "all_prepared_product_mappings_and_eligibility",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "primary_products": 52,
+        "structured_target_entries": 73,
+        "current_v1_supported": 11,
+        "D2pendingnumerical": 8,
+        "futurespatial": 32,
+        "futureprocessedrelations": 6,
+        "sourcechecks": 51,
+        "sourcechecklevel": "19numericalhashes+32read-onlyGeoPackagecounts/layers; no liveDBorimports"
+      }
+    },
+    {
+      "check": "import_fk_dependency_graph_acyclic",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "levels": 7,
+        "tables": 69
+      }
+    },
+    {
+      "check": "all_document_navigation_links_resolve",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "relative_links": 1570
+      }
+    },
+    {
+      "check": "existing_project_preservation",
+      "result": "PASS",
+      "execution_level": "STATIC_DOCUMENTATION",
+      "details": {
+        "scoped_existing_files_stat_checked": 5343,
+        "protected_selected_content_hashes": 6,
+        "changed_existing": [],
+        "changed_protected_hashes": [],
+        "exclusions": ".venv,node_modules,.cache,__pycache__,.git,.aws,.codex,.agents; outputpostgre excluded",
+        "database_access": "NoPostgreSQLserver connection; sourceSQLiteopened mode=ro&immutable=1 only"
+      }
+    },
+    {
+      "check": "all_new_files_inside_requested_documentation_root",
+      "result": "PASS",
+      "execution_level": "SCOPED_FILESYSTEM_INVENTORY",
+      "details": {
+        "new_files_outside_output": [],
+        "permitted_root": "docs/architecture/postgre/"
+      }
+    }
+  ],
+  "diagrams": [
+    {
+      "file": "01_accounts_and_authentication.md",
+      "diagram": 1,
+      "entities": 10,
+      "relations": 9,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "02_profiles_and_onboarding.md",
+      "diagram": 1,
+      "entities": 8,
+      "relations": 7,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "03_personal_finances.md",
+      "diagram": 1,
+      "entities": 12,
+      "relations": 19,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "04_goals_and_budgets.md",
+      "diagram": 1,
+      "entities": 13,
+      "relations": 20,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "05_simulation_and_saved_scenarios.md",
+      "diagram": 1,
+      "entities": 25,
+      "relations": 40,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "06_rent_vs_buy_and_homeownership.md",
+      "diagram": 1,
+      "entities": 34,
+      "relations": 58,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "07_rental_property_investments.md",
+      "diagram": 1,
+      "entities": 30,
+      "relations": 51,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "08_financial_investments.md",
+      "diagram": 1,
+      "entities": 27,
+      "relations": 45,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "09_housing_market_observations.md",
+      "diagram": 1,
+      "entities": 11,
+      "relations": 13,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "10_geographic_and_property_reference.md",
+      "diagram": 1,
+      "entities": 15,
+      "relations": 21,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "11_economic_indicators.md",
+      "diagram": 1,
+      "entities": 8,
+      "relations": 9,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "12_data_provenance_and_quality.md",
+      "diagram": 1,
+      "entities": 14,
+      "relations": 22,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "13_privacy_evidence_export_and_deletion.md",
+      "diagram": 1,
+      "entities": 16,
+      "relations": 23,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "14_tax_and_ownership_costs.md",
+      "diagram": 1,
+      "entities": 22,
+      "relations": 35,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "15_risk_sensitivity_and_forecasts.md",
+      "diagram": 1,
+      "entities": 23,
+      "relations": 35,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "16_spatial_relationships_and_crosswalks.md",
+      "diagram": 1,
+      "entities": 13,
+      "relations": 18,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "17_specialist_and_business_cases.md",
+      "diagram": 1,
+      "entities": 18,
+      "relations": 26,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F01_household_finances_and_available_monthly_investment_budget.md",
+      "diagram": 1,
+      "entities": 21,
+      "relations": 31,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F02_emergency_savings_versus_investing_surplus.md",
+      "diagram": 1,
+      "entities": 25,
+      "relations": 40,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F03_extra_debt_repayment_versus_saving_investing.md",
+      "diagram": 1,
+      "entities": 24,
+      "relations": 37,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F04_cash_hysa_cd_treasury_bill_bond_ladder_alternatives.md",
+      "diagram": 1,
+      "entities": 24,
+      "relations": 37,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F05_broad_equity_funds_stock_bond_portfolios_risk_allocation.md",
+      "diagram": 1,
+      "entities": 26,
+      "relations": 44,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F06_retirement_accumulation_and_changing_contribution_rates.md",
+      "diagram": 1,
+      "entities": 29,
+      "relations": 51,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F07_mixed_allocation_of_monthly_surplus_across_goals.md",
+      "diagram": 1,
+      "entities": 25,
+      "relations": 41,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F08_renting_locally_versus_buying_a_comparable_primary_residence.md",
+      "diagram": 1,
+      "entities": 32,
+      "relations": 53,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F09_renting_smaller_cheaper_housing_and_investing_the_savings.md",
+      "diagram": 1,
+      "entities": 30,
+      "relations": 53,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F10_buying_now_versus_waiting_2_5_years.md",
+      "diagram": 1,
+      "entities": 32,
+      "relations": 53,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F11_down_payment_size_mortgage_term_alternatives.md",
+      "diagram": 1,
+      "entities": 32,
+      "relations": 53,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F12_comparing_locations_property_types_and_housing_sizes_within_utah.md",
+      "diagram": 1,
+      "entities": 28,
+      "relations": 47,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F13_buy_a_home_and_rent_spare_bedrooms.md",
+      "diagram": 1,
+      "entities": 33,
+      "relations": 58,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F14_build_or_rent_out_an_adu.md",
+      "diagram": 1,
+      "entities": 33,
+      "relations": 58,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F15_live_in_one_duplex_triplex_fourplex_unit_and_rent_others.md",
+      "diagram": 1,
+      "entities": 33,
+      "relations": 58,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F16_separate_long_term_rental_property_while_still_renting_one_s_residence.md",
+      "diagram": 1,
+      "entities": 32,
+      "relations": 53,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F17_traditional_long_term_rental_with_or_without_manager.md",
+      "diagram": 1,
+      "entities": 32,
+      "relations": 53,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F18_furnished_mid_term_rental_e_g_1_6_months.md",
+      "diagram": 1,
+      "entities": 30,
+      "relations": 52,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F19_short_term_vacation_airbnb_rental.md",
+      "diagram": 1,
+      "entities": 30,
+      "relations": 52,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F20_rental_arbitrage_subletting.md",
+      "diagram": 1,
+      "entities": 30,
+      "relations": 52,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F21_out_of_state_rental_property_comparison.md",
+      "diagram": 1,
+      "entities": 28,
+      "relations": 47,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F22_renovate_and_rent_fix_and_flip_brrrr.md",
+      "diagram": 1,
+      "entities": 32,
+      "relations": 53,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F23_condo_hoa_restricted_student_oriented_or_voucher_rental.md",
+      "diagram": 1,
+      "entities": 33,
+      "relations": 58,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F24_commercial_property_parking_storage_and_land_leases.md",
+      "diagram": 1,
+      "entities": 30,
+      "relations": 52,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F25_public_reits_versus_direct_rental_ownership.md",
+      "diagram": 1,
+      "entities": 29,
+      "relations": 49,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F26_individual_equities_dividends_sectors_gold_commodities_and_crypto.md",
+      "diagram": 1,
+      "entities": 27,
+      "relations": 46,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F27_options_leveraged_funds_private_equity_syndications_crowdfunding.md",
+      "diagram": 1,
+      "entities": 26,
+      "relations": 43,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F28_business_purchase_franchise_vending_laundromat_equipment_or_vehicle_rental.md",
+      "diagram": 1,
+      "entities": 26,
+      "relations": 42,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F29_household_stress_cases_lost_income_large_bill_high_inflation_market_drawdow.md",
+      "diagram": 1,
+      "entities": 21,
+      "relations": 31,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F30_rental_property_stress_cases_vacancy_large_repairs_falling_prices_or_rising.md",
+      "diagram": 1,
+      "entities": 28,
+      "relations": 47,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F31_tax_aware_comparisons_of_housing_rental_operations_and_investment_accounts.md",
+      "diagram": 1,
+      "entities": 32,
+      "relations": 55,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "F32_forecasting_historical_market_variables_and_uncertain_future_scenarios.md",
+      "diagram": 1,
+      "entities": 25,
+      "relations": 38,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    },
+    {
+      "file": "GLOBAL_ERD.md",
+      "diagram": 1,
+      "entities": 24,
+      "relations": 35,
+      "result": "PASS_CONSTRAINED_STATIC_ERD_GRAMMAR",
+      "official_mermaid_parse": "NOT RUN",
+      "render": "NOT RUN"
+    }
+  ],
+  "source_mapping_checks": [
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/acs_2024_counties.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/acs_2024_places.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/fhfa_metro.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/fred_cpiaucsl.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/fred_mortgage30us.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/zhvi_city.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/zhvi_metro.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/zhvi_zip.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/zori_city.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/zori_metro.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "market_import_drop/releases/v1-a56128014a0f8cb65fe43d89/observations/zori_zip.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/numerical/research/redfin_county_monthly.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/numerical/research/redfin_metro_monthly.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/numerical/research/redfin_price_drops_county_monthly.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/numerical/research/hud_fmr_fy2027.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/numerical/research/hud_income_limits_fy2026.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/numerical/research/utah_tax_area_rates_2025.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/numerical/research/utah_tax_components_2025.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/numerical/research/insurance_hypothetical_2025.csv",
+      "hash_matches": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_box_elder.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_cache.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_davis.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_juab.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_millard.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_morgan.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_rich.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_salt_lake.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_sanpete.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_summit.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_utah.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_wasatch.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_basic_weber.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_box_elder.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_cache.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_davis.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_juab.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_millard.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_morgan.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_rich.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_salt_lake.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_sanpete.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_summit.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_utah.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_wasatch.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/parcels_lir_weber.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/address_49057.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/address_49011.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/address_49035.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/address_49029.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/address_49049.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    },
+    {
+      "path": "data/prepared/acquired/d2-888ff3309e4b82fdf6d92e7e/spatial/utah_tax_areas_2025.gpkg",
+      "features_match": true,
+      "layers": 1,
+      "readonly": true
+    }
+  ],
+  "official_mermaid_parser": "NOT RUN - no installed Mermaidpackage or mmdc/tool",
+  "mermaid_rendering": "NOT RUN - renderer unavailable; no dependencydownload/install",
+  "application_tests": "NOT RUN - documentationtask",
+  "django_model_or_migration_execution": "NOT RUN",
+  "postgresql_ddl_or_imports": "NOT RUN",
+  "financial_calculations_or_forecast_validation": "NOT RUN",
+  "overall_static_design_result": "PASS",
+  "preservation_result": "PASS",
+  "database_or_existing_data_modifications": false,
+  "internet_or_source_downloads": false,
+  "field_count": 615,
+  "simple_fk_count": 135,
+  "composite_fk_count": 35,
+  "created_files": [
+    "01_accounts_and_authentication.md",
+    "02_profiles_and_onboarding.md",
+    "03_personal_finances.md",
+    "04_goals_and_budgets.md",
+    "05_simulation_and_saved_scenarios.md",
+    "06_rent_vs_buy_and_homeownership.md",
+    "07_rental_property_investments.md",
+    "08_financial_investments.md",
+    "09_housing_market_observations.md",
+    "10_geographic_and_property_reference.md",
+    "11_economic_indicators.md",
+    "12_data_provenance_and_quality.md",
+    "13_privacy_evidence_export_and_deletion.md",
+    "14_tax_and_ownership_costs.md",
+    "15_risk_sensitivity_and_forecasts.md",
+    "16_spatial_relationships_and_crosswalks.md",
+    "17_specialist_and_business_cases.md",
+    "DATASET_TO_TABLE_MAPPING.md",
+    "DESIGN_DECISIONS.md",
+    "F01_household_finances_and_available_monthly_investment_budget.md",
+    "F02_emergency_savings_versus_investing_surplus.md",
+    "F03_extra_debt_repayment_versus_saving_investing.md",
+    "F04_cash_hysa_cd_treasury_bill_bond_ladder_alternatives.md",
+    "F05_broad_equity_funds_stock_bond_portfolios_risk_allocation.md",
+    "F06_retirement_accumulation_and_changing_contribution_rates.md",
+    "F07_mixed_allocation_of_monthly_surplus_across_goals.md",
+    "F08_renting_locally_versus_buying_a_comparable_primary_residence.md",
+    "F09_renting_smaller_cheaper_housing_and_investing_the_savings.md",
+    "F10_buying_now_versus_waiting_2_5_years.md",
+    "F11_down_payment_size_mortgage_term_alternatives.md",
+    "F12_comparing_locations_property_types_and_housing_sizes_within_utah.md",
+    "F13_buy_a_home_and_rent_spare_bedrooms.md",
+    "F14_build_or_rent_out_an_adu.md",
+    "F15_live_in_one_duplex_triplex_fourplex_unit_and_rent_others.md",
+    "F16_separate_long_term_rental_property_while_still_renting_one_s_residence.md",
+    "F17_traditional_long_term_rental_with_or_without_manager.md",
+    "F18_furnished_mid_term_rental_e_g_1_6_months.md",
+    "F19_short_term_vacation_airbnb_rental.md",
+    "F20_rental_arbitrage_subletting.md",
+    "F21_out_of_state_rental_property_comparison.md",
+    "F22_renovate_and_rent_fix_and_flip_brrrr.md",
+    "F23_condo_hoa_restricted_student_oriented_or_voucher_rental.md",
+    "F24_commercial_property_parking_storage_and_land_leases.md",
+    "F25_public_reits_versus_direct_rental_ownership.md",
+    "F26_individual_equities_dividends_sectors_gold_commodities_and_crypto.md",
+    "F27_options_leveraged_funds_private_equity_syndications_crowdfunding.md",
+    "F28_business_purchase_franchise_vending_laundromat_equipment_or_vehicle_rental.md",
+    "F29_household_stress_cases_lost_income_large_bill_high_inflation_market_drawdow.md",
+    "F30_rental_property_stress_cases_vacancy_large_repairs_falling_prices_or_rising.md",
+    "F31_tax_aware_comparisons_of_housing_rental_operations_and_investment_accounts.md",
+    "F32_forecasting_historical_market_variables_and_uncertain_future_scenarios.md",
+    "FEATURE_TABLE_MATRIX.md",
+    "GLOBAL_ERD.md",
+    "IMPORT_DEPENDENCIES.md",
+    "README.md",
+    "SCHEMA_CATALOG.json",
+    "SNAPSHOT_AND_MEASUREMENT_CONTRACTS.md",
+    "TABLE_REGISTRY.md",
+    "VALIDATION_REPORT.md",
+    "VALIDATION_RESULTS.json"
+  ],
+  "mermaid_source_sha256": {
+    "01_accounts_and_authentication.md": "a42eff58780c04f0d34b62311aa797d7f8f1731a484ca4d55e13b614d7991b6b",
+    "02_profiles_and_onboarding.md": "548fb4c7846a08d45f42a07cca2daaf07f7c43379589c264ed93a869cbf8ee8e",
+    "03_personal_finances.md": "b946fffdb12e19ef54805def858a2ccd5b0b64f2faa55b2cbca30c56dbdf17e0",
+    "04_goals_and_budgets.md": "085a781868c744f9aa10e504c657afb6f87e44d7cc6d2f09b9fedc534d786978",
+    "05_simulation_and_saved_scenarios.md": "4f182cc27d9ae783ac80cb710bf10180794058ada9ca4b7b434ce97987539f78",
+    "06_rent_vs_buy_and_homeownership.md": "8d700c232ca3847a892f56684c9e276ffcfc049f6106b3d243eadf3f26cb2317",
+    "07_rental_property_investments.md": "1599d8d6e88912b07886821140902315a17687cbccae4ce722f7db267b791592",
+    "08_financial_investments.md": "641e665ec583dc82ed83eea614d44cb886bfa7b5cce9a7c5e81b648510d15f40",
+    "09_housing_market_observations.md": "52f97daedb2ce97335990cdc111026bb1c28287e9f2b7278683a8b60cc5db550",
+    "10_geographic_and_property_reference.md": "69aa3c06e85a6f42190ef71e94cfbe86de4000454c5e7a430f00e0e09ea8ce06",
+    "11_economic_indicators.md": "647310ddc34042f18172b9574c96c9464853f99b8bf955a7fa454e0e3aa8e22a",
+    "12_data_provenance_and_quality.md": "99ae52fda804e50771dc1b3360633355c016f614b84a329471da5b68578151fb",
+    "13_privacy_evidence_export_and_deletion.md": "7942911743a1fb5fb39733cf15788464c22866c928fe7329bf71d6f2a18b8ebd",
+    "14_tax_and_ownership_costs.md": "3dab723f6dc95e40fb6602b6415b2e163a77dbfe774e8b0ebaa3a20b74456a4b",
+    "15_risk_sensitivity_and_forecasts.md": "3195aace53d1bd5a03397dd9fb29d960ecc0be4e4e0c52fa8dd5ec96c0f777f8",
+    "16_spatial_relationships_and_crosswalks.md": "9bec80daa557b52501beafa7fe6871da4ec1e9bdfca78073b707a7cf5204b7f1",
+    "17_specialist_and_business_cases.md": "5574493eab2f0d8aef72835e5c4bfe8123276b6ee024d0928efa157ed0a30d8b",
+    "F01_household_finances_and_available_monthly_investment_budget.md": "6e8b3f222b15e69e5fca3f03c983b9d44829fe622eec7cbfe14b9477a0a775bf",
+    "F02_emergency_savings_versus_investing_surplus.md": "262b6565d3687f88fa07fe4d1230efdca20e9b39ce621a7aea934d5ec54fa686",
+    "F03_extra_debt_repayment_versus_saving_investing.md": "d00f1b2dac583a7eab101f3c0e9ca34c468783bc4b21ca1c535dd884fee5b058",
+    "F04_cash_hysa_cd_treasury_bill_bond_ladder_alternatives.md": "d00f1b2dac583a7eab101f3c0e9ca34c468783bc4b21ca1c535dd884fee5b058",
+    "F05_broad_equity_funds_stock_bond_portfolios_risk_allocation.md": "ebe0546f5a631d49595663182532a8a430658474c80842811c1e3e06ff71cf81",
+    "F06_retirement_accumulation_and_changing_contribution_rates.md": "0e0b8fae3f83d92f69ddc893fbf66a4cf8a8429c3d9e2f4d2d81f67daed9d7e0",
+    "F07_mixed_allocation_of_monthly_surplus_across_goals.md": "786d391510126a4f1ec0f661f12003e57a1ca8dc13347e162716067d1b161a67",
+    "F08_renting_locally_versus_buying_a_comparable_primary_residence.md": "ff3b0d6bf1e0a33a585fbbb651addf210cfb2eccb012cf1feecf0dd157634ec7",
+    "F09_renting_smaller_cheaper_housing_and_investing_the_savings.md": "884132a68695703e5f42ae0fe98929ff9f49a50d74757f96a9bcea4c0386b66f",
+    "F10_buying_now_versus_waiting_2_5_years.md": "ff3b0d6bf1e0a33a585fbbb651addf210cfb2eccb012cf1feecf0dd157634ec7",
+    "F11_down_payment_size_mortgage_term_alternatives.md": "ff3b0d6bf1e0a33a585fbbb651addf210cfb2eccb012cf1feecf0dd157634ec7",
+    "F12_comparing_locations_property_types_and_housing_sizes_within_utah.md": "76c55de1924a73f53b51a605ba879f7c6d69cbf1f0cc5c724b97cf7d0e4ff8dd",
+    "F13_buy_a_home_and_rent_spare_bedrooms.md": "aeee178b76b53ce17c56e26334582fe2bc0c6338eae1fdcd75c8ff6c1ca95d5c",
+    "F14_build_or_rent_out_an_adu.md": "aeee178b76b53ce17c56e26334582fe2bc0c6338eae1fdcd75c8ff6c1ca95d5c",
+    "F15_live_in_one_duplex_triplex_fourplex_unit_and_rent_others.md": "aeee178b76b53ce17c56e26334582fe2bc0c6338eae1fdcd75c8ff6c1ca95d5c",
+    "F16_separate_long_term_rental_property_while_still_renting_one_s_residence.md": "ff3b0d6bf1e0a33a585fbbb651addf210cfb2eccb012cf1feecf0dd157634ec7",
+    "F17_traditional_long_term_rental_with_or_without_manager.md": "ff3b0d6bf1e0a33a585fbbb651addf210cfb2eccb012cf1feecf0dd157634ec7",
+    "F18_furnished_mid_term_rental_e_g_1_6_months.md": "1959a923186da9c82fd4b810bf957eea58fdfdcb6eabe3f6fe5783dbdc6d26a9",
+    "F19_short_term_vacation_airbnb_rental.md": "1959a923186da9c82fd4b810bf957eea58fdfdcb6eabe3f6fe5783dbdc6d26a9",
+    "F20_rental_arbitrage_subletting.md": "1959a923186da9c82fd4b810bf957eea58fdfdcb6eabe3f6fe5783dbdc6d26a9",
+    "F21_out_of_state_rental_property_comparison.md": "76c55de1924a73f53b51a605ba879f7c6d69cbf1f0cc5c724b97cf7d0e4ff8dd",
+    "F22_renovate_and_rent_fix_and_flip_brrrr.md": "ff3b0d6bf1e0a33a585fbbb651addf210cfb2eccb012cf1feecf0dd157634ec7",
+    "F23_condo_hoa_restricted_student_oriented_or_voucher_rental.md": "aeee178b76b53ce17c56e26334582fe2bc0c6338eae1fdcd75c8ff6c1ca95d5c",
+    "F24_commercial_property_parking_storage_and_land_leases.md": "1959a923186da9c82fd4b810bf957eea58fdfdcb6eabe3f6fe5783dbdc6d26a9",
+    "F25_public_reits_versus_direct_rental_ownership.md": "8e9775f2dc0359b4057bbb4c1247257c6eee54e7f4d5db07ae5e19353dcb0c74",
+    "F26_individual_equities_dividends_sectors_gold_commodities_and_crypto.md": "165ad172111218cabcda380e69c060b510b8cd929d8bf14e3cf3815042ae564a",
+    "F27_options_leveraged_funds_private_equity_syndications_crowdfunding.md": "fd269b34903e4e6bc91f0f4da088794385987d419d9e485291301ae2bbd4ca99",
+    "F28_business_purchase_franchise_vending_laundromat_equipment_or_vehicle_rental.md": "f8338fcd2959115355760159a4e8e036eed030957c24780de14ec210697dc1cd",
+    "F29_household_stress_cases_lost_income_large_bill_high_inflation_market_drawdow.md": "6e8b3f222b15e69e5fca3f03c983b9d44829fe622eec7cbfe14b9477a0a775bf",
+    "F30_rental_property_stress_cases_vacancy_large_repairs_falling_prices_or_rising.md": "76c55de1924a73f53b51a605ba879f7c6d69cbf1f0cc5c724b97cf7d0e4ff8dd",
+    "F31_tax_aware_comparisons_of_housing_rental_operations_and_investment_accounts.md": "127601ebc192377303f53c0dc91a720fd171eaa6fd10f66b6c62b2106fcc1640",
+    "F32_forecasting_historical_market_variables_and_uncertain_future_scenarios.md": "35301f7d2a96038b76bfbedcd3a1f8a54cb2d74b1486eb0a6512ebbf1fe1f36a",
+    "GLOBAL_ERD.md": "faef5a3c12b695af639b8dbcdfe2c5d9bffefd479ee2be8452d3cf6cb15306b6"
+  },
+  "all_new_files_within_requested_root": true,
+  "final_output_consistency": {
+    "result": "PASS",
+    "files": 60,
+    "markdown": 58,
+    "json": 2,
+    "diagrams_unchanged_after_validation": 50,
+    "all_relative_links_resolve": 1631,
+    "protected_source_hashes_rechecked": 6,
+    "no_executable_model_migration_or_sql_file_created": true
+  }
+}

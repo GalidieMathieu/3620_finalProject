@@ -1,0 +1,36 @@
+{
+  "schema_status": "PASS",
+  "migrations_applied": 38,
+  "existing_container_preserved": true,
+  "database_limit_bytes": 2147483648,
+  "global_usable_memory_bytes": 4111699968,
+  "copy_batch_rows": 5000,
+  "copy_statement_bytes": 8388608,
+  "table_atomicity_preserved": true,
+  "tests": {
+    "raw_csv_contracts": "PASS: 14",
+    "COPY_integration": "PASS: 9 in 19.531 seconds"
+  },
+  "prior_single_copy_failure": {
+    "server_exit_code": 2,
+    "cgroup_memory_max_usage_bytes": 1610616832,
+    "cgroup_allocation_failures": 2429203,
+    "kernel_oom_kill_count": 0,
+    "status": "Spatial table transaction rolled back; first 19 tables retained"
+  },
+  "bounded_reconciliation": {
+    "method": "PK ranges with indexed correlated target lookup; no whole wide hash join",
+    "range_rows": 5000,
+    "stage_pk_index": "unique, all input tables",
+    "missing_pk": "explicit rejection",
+    "fresh_insert": "disjoint unique ranges, no growing anti-join",
+    "table_atomicity": "unchanged"
+  },
+  "temporary_query_quota": "2GB restored before corrected retry",
+  "prior_reconciliation_failure": {
+    "sqlstate": "53400",
+    "result": "spatial table rolled back; original 19 tables preserved",
+    "attempted_quota_reload": "16GB was applied after the failed transaction; restored to 2GB before corrected retry",
+    "normal_vacuum": "reclaimed aborted tuples; no committed records removed"
+  }
+}

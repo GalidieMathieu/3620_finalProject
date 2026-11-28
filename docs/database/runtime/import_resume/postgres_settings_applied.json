@@ -1,0 +1,12 @@
+{
+  "shared_buffers": "256MB",
+  "work_mem": "4MB",
+  "hash_mem_multiplier": "1",
+  "maintenance_work_mem": "128MB",
+  "autovacuum_work_mem": "64MB",
+  "max_connections": "20",
+  "max_parallel_workers_per_gather": "0",
+  "max_parallel_maintenance_workers": "0",
+  "temp_file_limit": "2GB",
+  "max_wal_size": "1GB"
+}

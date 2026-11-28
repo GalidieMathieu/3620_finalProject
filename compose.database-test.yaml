@@ -1,0 +1,60 @@
+# Isolated integration environment; no host ports, no existing volumes or .env.
+services:
+  db:
+    stop_grace_period: 60s
+    mem_limit: 2048m
+    memswap_limit: 2304m
+    cpus: 1.5
+    pids_limit: 128
+    restart: "no"
+    logging: &test_logging
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "work_mem=4MB", "-c", "hash_mem_multiplier=1", "-c", "maintenance_work_mem=128MB", "-c", "autovacuum_work_mem=64MB", "-c", "max_connections=20", "-c", "max_parallel_workers_per_gather=0", "-c", "max_parallel_maintenance_workers=0", "-c", "temp_file_limit=2GB", "-c", "max_wal_size=1GB"]
+    image: postgis/postgis:16-3.7@sha256:843518fb0afec6a685a700fa6df3ab02a7e433781cf74631b63fc690967087e4
+    environment:
+      POSTGRES_DB: northstar_integration
+      POSTGRES_USER: northstar_test
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - database_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U northstar_test -d northstar_integration"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  backend:
+    mem_limit: 512m
+    memswap_limit: 640m
+    cpus: 1.0
+    pids_limit: 64
+    restart: "no"
+    logging: *test_logging
+    image: northstar-foundation-backend:local
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      DJANGO_SECRET_KEY: isolated-test-process-only
+      POSTGRES_DB: northstar_integration
+      POSTGRES_USER: northstar_test
+      POSTGRES_PASSWORD: unused-trust-isolated-network
+      POSTGRES_HOST: db
+      NORTHSTAR_ISOLATED_INTEGRATION: "1"
+      MARKET_ARTIFACT_ROOT: /var/lib/northstar/market
+      NORTHSTAR_STORAGE_PATHS: /var/lib/northstar/market
+      NORTHSTAR_MIN_FREE_GIB: ${NORTHSTAR_MIN_FREE_GIB:-40}
+      NORTHSTAR_IMPORT_BATCH_ROWS: ${NORTHSTAR_IMPORT_BATCH_ROWS:-5000}
+      NORTHSTAR_IMPORT_WORK_MEM_MB: ${NORTHSTAR_IMPORT_WORK_MEM_MB:-8}
+    volumes:
+      - ./backend:/app
+      - ./:/workspace:ro
+      - database_test_artifacts:/var/lib/northstar/market
+      - ./docs/database/runtime:/evidence
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["tools"]
+volumes:
+  database_test_data:
+  database_test_artifacts:

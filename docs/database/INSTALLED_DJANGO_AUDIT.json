@@ -1,0 +1,3673 @@
+{
+  "django_version": "5.2.19",
+  "system_check": "PASS",
+  "issues": [],
+  "database_connected": false,
+  "models": [
+    {
+      "domain": "customer",
+      "model": "Profile",
+      "table": "customer_profile",
+      "fields": [
+        {
+          "column": "owner_user_id",
+          "type": "OneToOneField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "preferred_name",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "base_currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "timezone",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "primary_goal_code",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "location_geography_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "onboarding_state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "onboarding_schema_version",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "onboarding_answers",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "updated_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "EvidenceDocument",
+      "table": "customer_evidence_document",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "private_storage_key",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "sha256",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "content_type",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "size_bytes",
+          "type": "BigIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "document_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "received_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_date",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "retention_until",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "FinancialAccount",
+      "table": "customer_financial_account",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "account_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "institution_label",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "opened_on",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "closed_on",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "AccountBalance",
+      "table": "customer_account_balance",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "account_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "balance_on",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "amount",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "valuation_basis",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_document_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "IncomeStream",
+      "table": "customer_income_stream",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "label",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "amount",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "income_basis",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "cadence",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "start_on",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "end_on",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "is_active",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "Expense",
+      "table": "customer_expense",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "label",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "category_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "amount",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "cadence",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "start_on",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "end_on",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "essential",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "LiabilityTerms",
+      "table": "customer_liability_terms",
+      "fields": [
+        {
+          "column": "account_id",
+          "type": "OneToOneField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "apr_percent",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "interest_convention",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "required_payment",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "remaining_term_months",
+          "type": "IntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "is_variable_rate",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "terms_as_of",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_document_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "Goal",
+      "table": "customer_goal",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "goal_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "target_amount",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "target_on",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "target_reserve_months",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "priority",
+          "type": "SmallIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "Budget",
+      "table": "customer_budget",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "period_start",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "period_end",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "BudgetLine",
+      "table": "customer_budget_line",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "budget_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "category_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "line_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "planned_amount",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "goal_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "GoalAllocation",
+      "table": "customer_goal_allocation",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "goal_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "account_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "monthly_amount",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "effective_from",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "effective_to",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "TaxProfile",
+      "table": "customer_tax_profile",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "tax_year",
+          "type": "SmallIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "filing_status",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "jurisdiction_geography_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "account_and_ownership_facts",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "as_of",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "Position",
+      "table": "customer_position",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "account_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "instrument_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "as_of",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "quantity",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "cost_basis",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_document_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "ProductQuote",
+      "table": "customer_product_quote",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "instrument_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "product_label",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "quoted_on",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "valid_until",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "rate_percent",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "rate_convention",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "matures_on",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "fees_and_liquidity",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_document_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "quote_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "loan_principal",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "loan_term_months",
+          "type": "IntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "points_percent",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "contract_terms",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "Property",
+      "table": "customer_property",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "label",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "address_text",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "country_code",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "property_type_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "bedroom_definition",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "bedrooms_min",
+          "type": "SmallIntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "bedrooms_max",
+          "type": "SmallIntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "floor_area_sqft",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "use_context",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "PropertyUnit",
+      "table": "customer_property_unit",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "unit_label",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "unit_type",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "bedrooms",
+          "type": "SmallIntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "floor_area_sqft",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "utility_allocation_basis",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "PropertyReference",
+      "table": "customer_property_reference",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "feature_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "match_method",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "review_state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_document_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "reviewed_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "PropertyQuote",
+      "table": "customer_property_quote",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "unit_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "quote_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "amount",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "amount_period",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "quoted_on",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "effective_from",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "effective_to",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "rent_definition",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "utilities_included",
+          "type": "BooleanField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_document_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "furnished",
+          "type": "BooleanField",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "customer",
+      "model": "PropertyCost",
+      "table": "customer_property_cost",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "unit_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "cost_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "amount",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "rate_percent",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "rate_base",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "cadence",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "as_of",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "effective_from",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "effective_to",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "input_origin",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "tax_year",
+          "type": "SmallIntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "assessment_year",
+          "type": "SmallIntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "taxable_value",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "terms",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_document_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "simulation",
+      "model": "Scenario",
+      "table": "simulation_scenario",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "scenario_type",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "updated_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "simulation",
+      "model": "Revision",
+      "table": "simulation_revision",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "scenario_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "revision_number",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "as_of",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "horizon_months",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "base_currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "input_schema_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "input_sha256",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "household_snapshot",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_snapshot",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "investment_snapshot",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "assumptions",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "input_provenance",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "sealed_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "coverage_policy_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "simulation",
+      "model": "MarketInput",
+      "table": "simulation_market_input",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "revision_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "input_key",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "series_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "start_on",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "end_on",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "selection_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "resolution_role",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "missing_period_policy",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "simulation",
+      "model": "Run",
+      "table": "simulation_run",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "revision_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "engine_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "engine_artifact_sha256",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "conventions_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "configuration_sha256",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "random_seed",
+          "type": "BigIntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "status",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "started_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "finished_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "error_code",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "run_summary",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "simulation",
+      "model": "Result",
+      "table": "simulation_result",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "run_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "metric_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "subject_key",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "period_index",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "reference_date",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "value",
+          "type": "DecimalField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "unit",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "value_state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "result_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "details",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "simulation",
+      "model": "Comparison",
+      "table": "simulation_comparison",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "comparison_policy_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "compatibility_summary",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "simulation",
+      "model": "ComparisonItem",
+      "table": "simulation_comparison_item",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "comparison_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "run_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "display_order",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "role",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "simulation",
+      "model": "RuleEvidence",
+      "table": "simulation_rule_evidence",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "owner_user_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "revision_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "rule_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "jurisdiction_geography_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "jurisdiction_label",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "effective_from",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "effective_to",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "private_document_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "public_artifact_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "review_state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "reviewed_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_summary",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "input_scope_key",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "DataSource",
+      "table": "market_data_datasource",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "homepage_url",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "documentation_url",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "terms_url",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "access_method",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "MarketDataset",
+      "table": "market_data_marketdataset",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "payload_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "description",
+          "type": "TextField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_url",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "methodology_url",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "configuration",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "active",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "last_checked_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "Geography",
+      "table": "market_data_geography",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "namespace",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "external_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "level",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "state_code",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "boundary_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "metadata",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "MarketMetric",
+      "table": "market_data_marketmetric",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "definition",
+          "type": "TextField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "unit",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "measurement_type",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "metadata",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "MarketSeries",
+      "table": "market_data_marketseries",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "dataset_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "metric_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "geography_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_series_key",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "frequency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "segment_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "seasonal_adjustment",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "methodology_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "description",
+          "type": "TextField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "is_active",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "DataArtifact",
+      "table": "market_data_dataartifact",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "sha256",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "storage_path",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "content_type",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "size_bytes",
+          "type": "PositiveBigIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "original_filename",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_url",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "first_seen_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "retrieved_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "metadata",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "DatasetRelease",
+      "table": "market_data_datasetrelease",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "dataset_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "release_fingerprint",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "contract_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "preparation_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_version_label",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "source_published_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "first_seen_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "validation_state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "validation_summary",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "validated_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "created_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "ReleaseArtifact",
+      "table": "market_data_releaseartifact",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "artifact_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "role",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "position",
+          "type": "PositiveIntegerField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "MarketObservation",
+      "table": "market_data_marketobservation",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "series_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "reference_date",
+          "type": "DateField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "period_start",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "period_end",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "value",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "validation_status",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_row_number",
+          "type": "PositiveBigIntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "observation_metadata",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "ImportRun",
+      "table": "market_data_importrun",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "dataset_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "status",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "trigger",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "contract_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "preparation_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "started_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "finished_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "rows_examined",
+          "type": "PositiveBigIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "observations_valid",
+          "type": "PositiveBigIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "observations_missing",
+          "type": "PositiveBigIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "observations_rejected",
+          "type": "PositiveBigIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "summary",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "error_message",
+          "type": "TextField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "ValidationIssue",
+      "table": "market_data_validationissue",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "run_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "severity",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "series_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "reference_date",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "source_location",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "message",
+          "type": "TextField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "details",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "DatasetPublication",
+      "table": "market_data_datasetpublication",
+      "fields": [
+        {
+          "column": "dataset_id",
+          "type": "OneToOneField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "active_release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "activated_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "PublicationEvent",
+      "table": "market_data_publicationevent",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "dataset_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "previous_release_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "new_release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "run_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "activated_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "reason",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "AcquisitionEvent",
+      "table": "market_data_acquisition_event",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "dataset_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "artifact_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "receipt_artifact_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "event_fingerprint",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "acquired_at",
+          "type": "DateTimeField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "recorded_at",
+          "type": "DateTimeField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "locally_documented_url",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "origin",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_version_label",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "receipt_metadata",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "SpatialLayer",
+      "table": "market_data_spatial_layer",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "artifact_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_id",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "layer_name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "layer_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "native_srid",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "geometry_mode",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_vintage_label",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "feature_count",
+          "type": "BigIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_identifier_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "descriptor",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "SpatialFeature",
+      "table": "market_data_spatial_feature",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "layer_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_record_id",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_oid",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "native_srid",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "native_geom",
+          "type": "NativeGeometryField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "analysis_geom",
+          "type": "AnalysisGeometryField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "county_fips",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "source_vintage",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "geometry_missing",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "geometry_valid",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "county_boundary_checked",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "outside_source_county",
+          "type": "BooleanField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "crosses_county_boundary",
+          "type": "BooleanField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "display_candidate",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_eligible",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "native_attributes",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "quality_details",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "GeographyFeature",
+      "table": "market_data_geography_feature",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "geography_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "feature_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "mapping_method",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "review_state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_artifact_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "GeographyRelation",
+      "table": "market_data_geography_relation",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "from_geography_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "to_geography_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "relation_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "method_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "review_state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "effective_from",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "effective_to",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "evidence_artifact_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "limitations",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "CoveragePolicy",
+      "table": "market_data_coverage_policy",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "effective_from",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "effective_to",
+          "type": "DateField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "description",
+          "type": "TextField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "CoverageRule",
+      "table": "market_data_coverage_rule",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "policy_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "geography_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "display_allowed",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "requires_boundary_review",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_eligibility_state",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_flags",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "AddressParcelMatch",
+      "table": "market_data_address_parcel_match",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "address_feature_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "literal_source_parcel_identifier",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "classification",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_specific_use_approved",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "AddressParcelCandidate",
+      "table": "market_data_address_parcel_candidate",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "match_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "parcel_feature_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "position",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "ParcelTaxGroup",
+      "table": "market_data_parcel_tax_group",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "parcel_layer_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "county_fips",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "county_ordinal",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "tax_district_source",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "source_asof_vintage",
+          "type": "CharField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "rate_year",
+          "type": "SmallIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "classification",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "represented_feature_count",
+          "type": "BigIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "assessment_year_verified",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_specific_use_approved",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "ParcelTaxCandidateKey",
+      "table": "market_data_parcel_tax_candidate_key",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "group_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "tax_area_geography_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "position",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "ZipCountyCrosswalk",
+      "table": "market_data_zip_county_crosswalk",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "postal_zip_geography_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "county_geography_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "direction",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_year",
+          "type": "SmallIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_quarter",
+          "type": "SmallIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "ratio_origin_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "res_ratio",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "bus_ratio",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "oth_ratio",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "tot_ratio",
+          "type": "DecimalField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "property_specific_use_approved",
+          "type": "BooleanField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "TaxNomenclature",
+      "table": "market_data_tax_nomenclature",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "release_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "tax_area_geography_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_row_number",
+          "type": "IntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "tax_year",
+          "type": "SmallIntegerField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "nomenclature",
+          "type": "TextField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_page",
+          "type": "SmallIntegerField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "HousingSegment",
+      "table": "market_data_housing_segment",
+      "fields": [
+        {
+          "column": "series_id",
+          "type": "OneToOneField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "property_type_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "bedroom_definition",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "bedrooms_min",
+          "type": "SmallIntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "bedrooms_max",
+          "type": "SmallIntegerField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "rent_measurement",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "utilities_included",
+          "type": "BooleanField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "publisher_segment_label",
+          "type": "TextField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "projection_version",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "Instrument",
+      "table": "market_data_instrument",
+      "fields": [
+        {
+          "column": "id",
+          "type": "BigAutoField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "namespace",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "external_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "name",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "asset_class",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "quote_currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_dataset_id",
+          "type": "ForeignKey",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "definition",
+          "type": "JSONField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "identity_kind",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "source_tradable",
+          "type": "BooleanField",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "column": "usage_restriction",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "domain": "market_data",
+      "model": "InstrumentSeries",
+      "table": "market_data_instrument_series",
+      "fields": [
+        {
+          "column": "series_id",
+          "type": "OneToOneField",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "column": "instrument_id",
+          "type": "ForeignKey",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "return_basis",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "currency",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "distribution_treatment",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "price_adjustment",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        },
+        {
+          "column": "calendar_code",
+          "type": "CharField",
+          "nullable": false,
+          "primary_key": false
+        }
+      ]
+    }
+  ],
+  "migration_files": [
+    "backend/apps/customer/migrations/0001_initial.py",
+    "backend/apps/customer/migrations/0002_alter_accountbalance_account_alter_budget_owner_user_and_more.py",
+    "backend/apps/customer/migrations/0003_alter_productquote_contract_terms_and_more.py",
+    "backend/apps/customer/migrations/0004_alter_budget_created_at_and_more.py",
+    "backend/apps/market_data/migrations/0001_initial.py",
+    "backend/apps/market_data/migrations/0002_integrity_guards.py",
+    "backend/apps/market_data/migrations/0003_exact_observation_precision.py",
+    "backend/apps/market_data/migrations/0004_postgis_extension.py",
+    "backend/apps/market_data/migrations/0005_acquisitionevent_addressparcelcandidate_and_more.py",
+    "backend/apps/market_data/migrations/0006_alter_acquisitionevent_dataset_and_more.py",
+    "backend/apps/market_data/migrations/0007_foundation_guards.py",
+    "backend/apps/market_data/migrations/0008_attestation_integrity_and_partial_gist.py",
+    "backend/apps/market_data/migrations/0009_alter_acquisitionevent_receipt_metadata_and_more.py",
+    "backend/apps/market_data/migrations/0010_declared_bounds_and_bedroom_semantics.py",
+    "backend/apps/market_data/migrations/0011_alter_acquisitionevent_receipt_metadata_and_more.py",
+    "backend/apps/simulation/migrations/0001_initial.py",
+    "backend/apps/simulation/migrations/0002_alter_comparisonitem_comparison_and_more.py",
+    "backend/apps/simulation/migrations/0003_alter_comparison_compatibility_summary_and_more.py",
+    "backend/apps/simulation/migrations/0004_alter_comparison_compatibility_summary_and_more.py"
+  ]
+}

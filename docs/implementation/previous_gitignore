@@ -1,0 +1,37 @@
+# Northstar secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python + tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.mypy_cache/
+.coverage
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Large user-supplied third-party inputs and generated artifacts
+# Source code/tests under 04_python_pipeline remain visible to Git unless otherwise ignored.
+data_pipeline/Northstar_Market_Data/01_raw_data/
+data_pipeline/Northstar_Market_Data/02_prepared_data/
+data_pipeline/Northstar_Market_Data/03_quality_reports/
+data_pipeline/Northstar_Market_Data/04_python_pipeline/.env
+market_import_drop/
+data/market_artifacts/
+data/raw/
+data/prepared/
+*.sqlite3
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.vscode/.history/

@@ -1,0 +1,1085 @@
+{
+  "started_utc": "2026-11-16T06:03:28.867406+00:00",
+  "database": "northstar_smoke",
+  "storage": "512MiB tmpfs; no persistent database mount",
+  "results": [
+    {
+      "name": "migrate",
+      "command": "docker compose -f compose.database-smoke.yaml -p northstar-smoke run --rm --no-deps backend python manage.py migrate --noinput",
+      "exit_code": 0,
+      "seconds": 18.77,
+      "log": "migrate.log"
+    },
+    {
+      "name": "repeat_migrate",
+      "command": "docker compose -f compose.database-smoke.yaml -p northstar-smoke run --rm --no-deps backend python manage.py migrate --noinput",
+      "exit_code": 0,
+      "seconds": 4.66,
+      "log": "repeat_migrate.log"
+    },
+    {
+      "name": "model_drift",
+      "command": "docker compose -f compose.database-smoke.yaml -p northstar-smoke run --rm --no-deps backend python manage.py makemigrations --check --dry-run",
+      "exit_code": 0,
+      "seconds": 4.67,
+      "log": "model_drift.log"
+    },
+    {
+      "name": "system_check",
+      "command": "docker compose -f compose.database-smoke.yaml -p northstar-smoke run --rm --no-deps backend python manage.py check",
+      "exit_code": 0,
+      "seconds": 4.84,
+      "log": "system_check.log"
+    },
+    {
+      "name": "market_suite",
+      "command": "docker compose -f compose.database-smoke.yaml -p northstar-smoke run --rm --no-deps backend python manage.py test apps.market_data --noinput --verbosity 1",
+      "exit_code": 0,
+      "seconds": 140.16,
+      "log": "market_suite.log"
+    }
+  ],
+  "samples": [
+    {
+      "elapsed": 0.0,
+      "task": "migrate",
+      "host_free_bytes": 32835420160,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.51%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "11.41%",
+          "MemUsage": "175.2MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "1.18kB / 0B",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "84.11%",
+          "Container": "2f3e287106ce",
+          "ID": "2f3e287106ce",
+          "MemPerc": "8.90%",
+          "MemUsage": "45.56MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-d179f409d0d3",
+          "NetIO": "266B / 0B",
+          "PIDs": "1"
+        }
+      ]
+    },
+    {
+      "elapsed": 4.7,
+      "task": "migrate",
+      "host_free_bytes": 32835690496,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "95.86%",
+          "Container": "2f3e287106ce",
+          "ID": "2f3e287106ce",
+          "MemPerc": "14.01%",
+          "MemUsage": "71.74MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-d179f409d0d3",
+          "NetIO": "40.9kB / 108kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.04%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "12.21%",
+          "MemUsage": "187.5MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "120kB / 43.6kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 9.4,
+      "task": "migrate",
+      "host_free_bytes": 32836825088,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "99.06%",
+          "Container": "2f3e287106ce",
+          "ID": "2f3e287106ce",
+          "MemPerc": "15.42%",
+          "MemUsage": "78.95MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-d179f409d0d3",
+          "NetIO": "105kB / 235kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "1.86%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "12.42%",
+          "MemUsage": "190.8MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "230kB / 103kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 14.0,
+      "task": "migrate",
+      "host_free_bytes": 32832688128,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "10.49%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "12.62%",
+          "MemUsage": "193.8MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "429kB / 188kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.0,
+      "task": "repeat_migrate",
+      "host_free_bytes": 32816250880,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.02%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "12.25%",
+          "MemUsage": "188.1MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "460kB / 211kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "64.90%",
+          "Container": "cba68553e9cb",
+          "ID": "cba68553e9cb",
+          "MemPerc": "10.48%",
+          "MemUsage": "53.66MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-07f0002c32f5",
+          "NetIO": "3.75kB / 2.88kB",
+          "PIDs": "1"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.0,
+      "task": "model_drift",
+      "host_free_bytes": 32816238592,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.64%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "12.25%",
+          "MemUsage": "188.2MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "477kB / 256kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "65.57%",
+          "Container": "8f6a4e00e2e6",
+          "ID": "8f6a4e00e2e6",
+          "MemPerc": "10.40%",
+          "MemUsage": "53.23MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-d69b24cf195b",
+          "NetIO": "266B / 0B",
+          "PIDs": "1"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.0,
+      "task": "system_check",
+      "host_free_bytes": 32816046080,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.02%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "12.25%",
+          "MemUsage": "188.2MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "480kB / 265kB",
+          "PIDs": "6"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.0,
+      "task": "market_suite",
+      "host_free_bytes": 32816087040,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.02%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "12.30%",
+          "MemUsage": "188.9MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "480kB / 265kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "70.90%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "10.98%",
+          "MemUsage": "56.22MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "426B / 0B",
+          "PIDs": "1"
+        }
+      ]
+    },
+    {
+      "elapsed": 4.7,
+      "task": "market_suite",
+      "host_free_bytes": 32815955968,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "97.65%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "15.15%",
+          "MemUsage": "77.57MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "46.3kB / 121kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.03%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "19.77%",
+          "MemUsage": "303.7MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "589kB / 308kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 9.3,
+      "task": "market_suite",
+      "host_free_bytes": 32816082944,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "95.32%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "16.04%",
+          "MemUsage": "82.12MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "105kB / 229kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "1.36%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "19.97%",
+          "MemUsage": "306.7MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "717kB / 371kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 14.0,
+      "task": "market_suite",
+      "host_free_bytes": 32816017408,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "89.49%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "17.16%",
+          "MemUsage": "87.88MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "263kB / 536kB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "7.67%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "20.10%",
+          "MemUsage": "308.7MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "911kB / 455kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 18.7,
+      "task": "market_suite",
+      "host_free_bytes": 32815525888,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "74.16%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "17.40%",
+          "MemUsage": "89.11MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "1.11MB / 1.8MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "19.10%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "15.43%",
+          "MemUsage": "237MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "2.52MB / 1.53MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 23.3,
+      "task": "market_suite",
+      "host_free_bytes": 32814456832,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "77.55%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "17.43%",
+          "MemUsage": "89.23MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "1.98MB / 3.14MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "21.43%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "15.32%",
+          "MemUsage": "235.3MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "3.84MB / 2.41MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 28.0,
+      "task": "market_suite",
+      "host_free_bytes": 32814616576,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "99.33%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "17.69%",
+          "MemUsage": "90.59MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.15MB / 3.36MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.02%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "15.32%",
+          "MemUsage": "235.3MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "3.84MB / 2.41MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 32.7,
+      "task": "market_suite",
+      "host_free_bytes": 32806080512,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "100.57%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "22.99%",
+          "MemUsage": "117.7MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.15MB / 3.36MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.35%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "15.32%",
+          "MemUsage": "235.3MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "3.84MB / 2.41MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 37.3,
+      "task": "market_suite",
+      "host_free_bytes": 32806146048,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "93.27%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "29.73%",
+          "MemUsage": "152.2MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.17MB / 3.41MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.02%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "15.52%",
+          "MemUsage": "238.4MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "3.89MB / 2.43MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 42.0,
+      "task": "market_suite",
+      "host_free_bytes": 32805937152,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "100.47%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "40.42%",
+          "MemUsage": "206.9MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.23MB / 3.52MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "6.38%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "15.56%",
+          "MemUsage": "239MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4MB / 2.49MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 46.7,
+      "task": "market_suite",
+      "host_free_bytes": 32806051840,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "100.05%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "51.58%",
+          "MemUsage": "264.1MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.24MB / 3.54MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "38.74%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "20.50%",
+          "MemUsage": "314.9MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.15MB / 2.57MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 51.4,
+      "task": "market_suite",
+      "host_free_bytes": 32805998592,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "93.06%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "49.81%",
+          "MemUsage": "255MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.34MB / 3.76MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.87%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "20.61%",
+          "MemUsage": "316.6MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.2MB / 2.59MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 56.0,
+      "task": "market_suite",
+      "host_free_bytes": 32805842944,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "94.39%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "49.05%",
+          "MemUsage": "251.1MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.44MB / 3.93MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.38%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "20.73%",
+          "MemUsage": "318.4MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.35MB / 2.67MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 60.7,
+      "task": "market_suite",
+      "host_free_bytes": 32805842944,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "100.95%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "48.45%",
+          "MemUsage": "248.1MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.48MB / 4.02MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.04%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "20.81%",
+          "MemUsage": "319.6MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.5MB / 2.74MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 65.3,
+      "task": "market_suite",
+      "host_free_bytes": 32805466112,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "99.63%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "45.50%",
+          "MemUsage": "233MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.48MB / 4.02MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.36%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "20.80%",
+          "MemUsage": "319.5MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.5MB / 2.74MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 70.0,
+      "task": "market_suite",
+      "host_free_bytes": 32805437440,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "100.00%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "45.51%",
+          "MemUsage": "233MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.48MB / 4.02MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.58%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "20.80%",
+          "MemUsage": "319.5MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.5MB / 2.74MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 74.8,
+      "task": "market_suite",
+      "host_free_bytes": 32805502976,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "96.64%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "45.67%",
+          "MemUsage": "233.8MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.53MB / 4.13MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "1.66%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "20.78%",
+          "MemUsage": "319.2MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.56MB / 2.77MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 79.4,
+      "task": "market_suite",
+      "host_free_bytes": 32805658624,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "100.61%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "46.09%",
+          "MemUsage": "236MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.56MB / 4.18MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.89%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "20.79%",
+          "MemUsage": "319.4MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.66MB / 2.83MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 84.1,
+      "task": "market_suite",
+      "host_free_bytes": 32805474304,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "98.70%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "51.69%",
+          "MemUsage": "264.7MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.64MB / 4.33MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "6.98%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "23.29%",
+          "MemUsage": "357.8MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.84MB / 2.91MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 88.7,
+      "task": "market_suite",
+      "host_free_bytes": 32805212160,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "99.22%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "50.72%",
+          "MemUsage": "259.7MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.71MB / 4.48MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "9.36%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "23.35%",
+          "MemUsage": "358.6MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "4.95MB / 2.97MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 93.4,
+      "task": "market_suite",
+      "host_free_bytes": 32805249024,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "92.20%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "47.95%",
+          "MemUsage": "245.5MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.83MB / 4.73MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "7.72%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "23.43%",
+          "MemUsage": "359.9MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "5.15MB / 3.06MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 98.1,
+      "task": "market_suite",
+      "host_free_bytes": 32804216832,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "97.99%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "47.95%",
+          "MemUsage": "245.5MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.92MB / 4.85MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.01%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "16.79%",
+          "MemUsage": "257.9MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "5.33MB / 3.18MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 102.7,
+      "task": "market_suite",
+      "host_free_bytes": 32803627008,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "100.71%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "47.95%",
+          "MemUsage": "245.5MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.92MB / 4.85MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.42%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "16.79%",
+          "MemUsage": "257.9MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "5.33MB / 3.18MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 107.4,
+      "task": "market_suite",
+      "host_free_bytes": 32795631616,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "97.61%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "48.03%",
+          "MemUsage": "245.9MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.92MB / 4.86MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.01%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "16.79%",
+          "MemUsage": "257.9MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "5.33MB / 3.18MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 112.1,
+      "task": "market_suite",
+      "host_free_bytes": 33012617216,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "100.04%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "48.03%",
+          "MemUsage": "245.9MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "2.95MB / 4.91MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.99%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "17.03%",
+          "MemUsage": "261.5MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "5.44MB / 3.24MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 116.8,
+      "task": "market_suite",
+      "host_free_bytes": 33011593216,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "100.37%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "48.03%",
+          "MemUsage": "245.9MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "3MB / 5.01MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.01%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "17.03%",
+          "MemUsage": "261.5MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "5.49MB / 3.27MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 121.5,
+      "task": "market_suite",
+      "host_free_bytes": 33009590272,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "55.82%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "52.04%",
+          "MemUsage": "266.4MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "3.08MB / 5.17MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.13%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "23.10%",
+          "MemUsage": "354.8MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "5.66MB / 3.35MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 126.2,
+      "task": "market_suite",
+      "host_free_bytes": 33012510720,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "95.74%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "52.04%",
+          "MemUsage": "266.4MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "3.11MB / 5.25MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.69%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "23.26%",
+          "MemUsage": "357.3MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "5.8MB / 3.42MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 130.9,
+      "task": "market_suite",
+      "host_free_bytes": 33012453376,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "92.88%",
+          "Container": "b800cc3d86cd",
+          "ID": "b800cc3d86cd",
+          "MemPerc": "52.04%",
+          "MemUsage": "266.4MiB / 512MiB",
+          "Name": "northstar-smoke-backend-run-a93c19a5b6b4",
+          "NetIO": "3.24MB / 5.52MB",
+          "PIDs": "1"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "6.68%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "23.36%",
+          "MemUsage": "358.9MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "5.89MB / 3.47MB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed": 135.5,
+      "task": "market_suite",
+      "host_free_bytes": 33003839488,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.02%",
+          "Container": "f3d65290c0d0",
+          "ID": "f3d65290c0d0",
+          "MemPerc": "16.50%",
+          "MemUsage": "253.5MiB / 1.5GiB",
+          "Name": "northstar-smoke-db-1",
+          "NetIO": "6.44MB / 3.82MB",
+          "PIDs": "6"
+        }
+      ]
+    }
+  ],
+  "finished_utc": "2026-11-16T06:06:22.011556+00:00"
+}

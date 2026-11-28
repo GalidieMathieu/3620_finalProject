@@ -1,0 +1,12 @@
+# Install in a clean venv: python -m pip install -r requirements.txt
+pandas>=2.2,<3
+numpy>=1.26,<3
+requests>=2.31,<3
+shapely>=2.0,<3
+pdfplumber>=0.11,<1
+pytest>=8,<10
+# CSV is the default prepared format; Parquet can be added with pyarrow.
+
+# Geographic review figures
+matplotlib>=3.8,<4
+jsonschema>=4.23,<5

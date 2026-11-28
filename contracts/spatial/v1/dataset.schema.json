@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Northstar prepared spatial dataset descriptor v1",
+  "type": "object",
+  "required": ["contract_version", "source_id", "kind", "path", "sha256", "crs", "counts", "expected_source_ids", "exact_source_id_reconciliation", "source_fields", "geometry_mode", "source_geometry_repaired", "publication_approved", "property_specific_use_approved"],
+  "properties": {
+    "contract_version": {"const": "northstar-spatial-features/v1"},
+    "kind": {"enum": ["basic", "lir", "address", "tax_area"]},
+    "path": {"type": "string", "pattern": "\\.gpkg$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "crs": {"type": "string", "minLength": 1},
+    "counts": {"type": "object", "required": ["features", "missing_geometry", "invalid_geometry"], "additionalProperties": {"type": "integer", "minimum": 0}},
+    "expected_source_ids": {"type": "integer", "minimum": 1},
+    "exact_source_id_reconciliation": {"const": true},
+    "source_geometry_repaired": {"const": false},
+    "publication_approved": {"const": false},
+    "property_specific_use_approved": {"const": false}
+  }
+}

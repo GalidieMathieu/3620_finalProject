@@ -1,0 +1,45 @@
+# Local credentials and settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.mypy_cache/
+.coverage
+# Frontend artifacts
+**/node_modules/
+**/dist/
+**/.vite/
+# Original, prepared and SQL-ready data stay local; retain code/contracts in Git.
+/data/
+/compose.override.yaml
+# Local acquisition workspaces, deliveries and audit outputs
+/market_import_drop/
+/_data_acquisition_staging/
+/audit_outputs/
+/.f0/
+# Generated consolidation evidence; keep the Markdown handoff documentation
+/docs/data/*.csv
+/docs/data/*.json
+!/docs/data/SQL_READY_VALIDATION.json
+# Downloaded root-level packages and incomplete downloads
+/*.zip
+*.part
+*.partial
+# Reproducible local caches and temporary files
+**/.cache/
+.ruff_cache/
+*.tmp
+*.temp
+*.log
+*.sqlite3
+.DS_Store
+Thumbs.db
+.vscode/.history/
+*.tsbuildinfo
