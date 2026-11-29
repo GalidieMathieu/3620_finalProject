@@ -4,24 +4,40 @@ from io import BytesIO
 
 from django.db.models import OuterRef, Subquery
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.exceptions import ParseError
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.parsers import JSONParser
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
+from apps.market_data.services.analytics import (
+    compare_monthly_levels,
+    historical_rates,
+    indicators,
+)
+from apps.market_data.services.forecast_artifacts import read_forecast
+from apps.market_data.services.query import MarketDataQueryService, day_cutoff
+from apps.market_data.services.simulation_references import METRICS
+
 from . import services
-from .engine import simulate
 from .models import Revision
 from .serializers import (
     ComparisonInput,
     DuplicateInput,
+    MarketDiscovery,
+    MarketIndicatorWindow,
+    MarketLatest,
+    MarketWindow,
     SavedInput,
     SavedPatch,
+    SensitivityInput,
     SimulationInput,
     TimingInput,
+    SCHEMA_VERSION,
 )
 
 
@@ -31,7 +47,10 @@ class BoundedJSONParser(JSONParser):
         body = stream.read(limit + 1)
         if len(body) > limit:
             raise ParseError("Simulation JSON exceeds 512 KiB.")
-        return super().parse(BytesIO(body), media_type, parser_context)
+        try:
+            return super().parse(BytesIO(body), media_type, parser_context)
+        except RecursionError as error:
+            raise ParseError("Simulation JSON is nested too deeply.") from error
 
 
 class PrivateView(APIView):
@@ -58,7 +77,9 @@ def calculated(value, status=200):
 class Calculate(PrivateView):
     def post(self, request):
         configuration = payload(SimulationInput, request)
-        return calculated(simulate(configuration, services.resolve(configuration)))
+        return calculated(
+            services.calculate(configuration, services.resolve(configuration))
+        )
 
 
 class Compare(PrivateView):
@@ -69,6 +90,116 @@ class Compare(PrivateView):
 class PurchaseTiming(PrivateView):
     def post(self, request):
         return calculated(services.purchase_timing(payload(TimingInput, request)))
+
+
+class Sensitivity(PrivateView):
+    def post(self, request):
+        return calculated(services.sensitivity(payload(SensitivityInput, request)))
+
+
+class MarketThrottle(AnonRateThrottle):
+    scope = "simulation_market_read"
+    rate = "60/minute"
+
+
+class PublicMarketView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [MarketThrottle]
+
+    def parameters(self, serializer_class, request):
+        serializer = serializer_class(data=request.query_params.dict())
+        serializer.is_valid(raise_exception=True)
+        return serializer.validated_data
+
+
+class Capabilities(PublicMarketView):
+    def get(self, request):
+        return calculated(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "market_metrics": {
+                    key: {"metric": value[0], "unit": value[1]}
+                    for key, value in METRICS.items()
+                },
+                "assumption_methods": [
+                    "manual",
+                    "historical_reference",
+                    "evaluated_forecast",
+                    "deterministic_stress",
+                ],
+                "forecast_horizons": [3, 6, 12],
+                "forecast_artifacts_required": True,
+                "probability_estimates": "unavailable",
+            }
+        )
+
+
+class AvailableSeries(PublicMarketView):
+    def get(self, request):
+        parameters = self.parameters(MarketDiscovery, request)
+        parameters.setdefault("as_of", timezone.localdate())
+        result = MarketDataQueryService().get_available_series(**parameters)
+        return calculated({"schema_version": SCHEMA_VERSION, **result})
+
+
+class LatestMarket(PublicMarketView):
+    def get(self, request):
+        parameters = self.parameters(MarketLatest, request)
+        as_of = parameters.pop("as_of", timezone.localdate())
+        result = MarketDataQueryService().get_latest_observation(
+            **parameters,
+            as_of_reference_date=as_of,
+            published_at=day_cutoff(as_of),
+        )
+        return calculated({"schema_version": SCHEMA_VERSION, "observation": result})
+
+
+class HistoricalMarket(PublicMarketView):
+    include_forecast = False
+
+    def get(self, request):
+        parameters = self.parameters(
+            MarketWindow if self.include_forecast else MarketIndicatorWindow, request
+        )
+        as_of = parameters.pop("as_of")
+        benchmark_kind = parameters.pop("benchmark_kind", None)
+        benchmark_series = parameters.pop("benchmark_series_id", None)
+        benchmark_geography = parameters.pop("benchmark_geography_id", None)
+        query = MarketDataQueryService()
+        history = query.get_history_as_published(
+            **parameters, published_at=day_cutoff(as_of)
+        )
+        metadata = {
+            key: value for key, value in history.items() if key != "observations"
+        }
+        response = {"schema_version": SCHEMA_VERSION, "series": metadata}
+        if self.include_forecast:
+            response["forecast"] = read_forecast(history)
+        else:
+            response.update(
+                observations=history.get("observations", []),
+                indicators=indicators(history),
+                historical_assumptions=historical_rates(history),
+            )
+            if benchmark_kind:
+                benchmark = query.get_history_as_published(
+                    benchmark_kind,
+                    benchmark_series,
+                    day_cutoff(as_of),
+                    parameters["start_date"],
+                    parameters["end_date"],
+                    geography_id=benchmark_geography,
+                )
+                response["benchmark"] = {
+                    "series": {
+                        key: value
+                        for key, value in benchmark.items()
+                        if key != "observations"
+                    },
+                    "indicators": compare_monthly_levels(history, benchmark),
+                }
+        return calculated(response)
 
 
 class ScenarioPage(PageNumberPagination):

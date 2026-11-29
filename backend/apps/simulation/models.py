@@ -102,6 +102,7 @@ class Run(FoundationModel):
     finished_at = models.DateTimeField(null=True, blank=True)
     error_code = models.CharField(max_length=100, null=True, blank=True)
     run_summary = models.JSONField(default=dict, validators=[partial(bounded_json_object, limit=65536)], blank=True, db_default={})
+    result_snapshot = models.JSONField(null=True, blank=True, editable=False)
 
     class Meta:
         db_table = 'simulation_run'

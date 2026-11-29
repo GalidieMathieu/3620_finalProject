@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+from datetime import date, timedelta
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 from django.core.serializers.json import DjangoJSONEncoder
@@ -12,6 +14,9 @@ from rest_framework.exceptions import APIException
 from rest_framework.generics import get_object_or_404
 
 from apps.market_data.services.simulation_references import historical_references
+from apps.market_data.services.analytics import historical_rates, month_number
+from apps.market_data.services.forecast_artifacts import read_forecast
+from apps.market_data.services.query import MarketDataQueryService, day_cutoff
 
 from .engine import CONVENTIONS_VERSION, ENGINE_VERSION, simulate
 from .models import MarketInput, Revision, Run, Scenario
@@ -41,30 +46,205 @@ def engine_digest():
             name: hashlib.sha256(
                 (directory / name).read_bytes().replace(b"\r\n", b"\n")
             ).hexdigest()
-            for name in ("engine.py", "finance.py")
+            for name in ("engine.py", "finance.py", "rental.py")
         }
     )
 
 
 def resolve(configuration):
     scenario = configuration["scenario"]
-    return historical_references(
+    as_of = configuration["start_period"]
+    pins = historical_references(
         scenario["references"],
         scenario.get("geography_id"),
-        configuration["start_period"],
+        as_of,
     )
+    query = MarketDataQueryService()
+    for selection in scenario.get("historical_assumptions", ()):
+        kind = selection["kind"]
+        history = query.get_history_as_published(
+            kind,
+            selection["series_id"],
+            day_cutoff(as_of),
+            date(max(1, as_of.year - selection["lookback_years"]), as_of.month, 1),
+            as_of - timedelta(days=1) if as_of > date.min else as_of,
+            geography_id=scenario.get("geography_id"),
+        )
+        method = selection.get("method", "historical_reference")
+        if method == "evaluated_forecast":
+            horizon = int(selection["forecast_horizon"])
+            forecast = read_forecast(history)
+            proposal = {
+                "status": "unavailable",
+                "reason": forecast.get("reason", "forecast_origin_mismatch"),
+                "model_version": forecast.get("model_version"),
+            }
+            candidate = None
+            if forecast["status"] == "available":
+                origin = date.fromisoformat(forecast["forecast_origin"])
+                if month_number(as_of) == month_number(origin) + 1:
+                    with localcontext() as context:
+                        context.prec = 40
+                        growth = Decimal(
+                            forecast["horizons"][str(horizon)][
+                                "forecast_growth_fraction"
+                            ]
+                        )
+                        candidate = (1 + growth) ** (Decimal(12) / horizon) - 1
+                    proposal = {
+                        "status": "available",
+                        "forecast_horizon": horizon,
+                        "first_observation": next(
+                            row["reference_date"]
+                            for row in history["observations"]
+                            if month_number(row["reference_date"])
+                            == month_number(
+                                date.fromisoformat(forecast["first_period"])
+                            )
+                        ),
+                        "last_observation": history["observations"][-1][
+                            "reference_date"
+                        ],
+                        "calculation_version": "forecast-equivalent-rate/1",
+                        "methodology": "Annual-equivalent rate applied over evaluated forecast horizon.",
+                        "model_version": forecast["model_version"],
+                        "forecast": forecast,
+                    }
+        else:
+            proposal = historical_rates(history)
+            candidate = proposal.get("rates", {}).get(selection["tier"])
+        floor = Decimal("-0.20") if kind == "inflation" else Decimal("-0.99")
+        if candidate is not None:
+            if not floor <= candidate <= 1:
+                proposal.update(
+                    status="unavailable", reason="outside_supported_rate_range"
+                )
+                candidate = None
+            else:
+                candidate = candidate.quantize(Decimal("0.00000001"))
+        pins.append(
+            {
+                **{
+                    key: value
+                    for key, value in history.items()
+                    if key != "observations"
+                },
+                **proposal,
+                "kind": kind,
+                "role": "derived_assumption",
+                "series_id": str(selection["series_id"]),
+                "method": method,
+                "tier": selection["tier"],
+                "proposed_value": candidate,
+            }
+        )
+    return pins
+
+
+def calculate(configuration, references):
+    growth = configuration["growth"].copy()
+    forecast_growth = {}
+    provenance = {
+        key: {
+            "value": value,
+            "source_type": "manual",
+            "unit": "effective_annual_fraction",
+        }
+        for key, value in growth.items()
+    }
+    requests = {
+        item["kind"]: item
+        for item in configuration["scenario"].get("historical_assumptions", ())
+    }
+    for pin in references:
+        if pin.get("role") != "derived_assumption":
+            continue
+        kind = pin["kind"]
+        override = requests[kind].get("override")
+        candidate = pin["proposed_value"]
+        method = pin.get("method", "historical_reference")
+        if override is not None:
+            growth[kind] = override
+        elif candidate is not None and method == "evaluated_forecast":
+            forecast_growth[kind] = {
+                "rate": Decimal(candidate),
+                "months": pin["forecast_horizon"],
+            }
+        elif candidate is not None:
+            growth[kind] = Decimal(candidate)
+        provenance[kind] = {
+            **pin,
+            "value": growth[kind],
+            "unit": "effective_annual_fraction",
+            "source_type": (
+                "manual_override"
+                if override is not None
+                else method if candidate is not None else "manual_fallback"
+            ),
+            "user_overrode": override is not None,
+        }
+        if kind in forecast_growth:
+            provenance[kind].update(
+                value=Decimal(candidate),
+                long_term_planning_value=growth[kind],
+                applied_months=pin["forecast_horizon"],
+            )
+    effective = {**configuration, "growth": growth}
+    if forecast_growth:
+        effective["forecast_growth"] = forecast_growth
+    result = simulate(effective, references)
+    result["growth_provenance"] = provenance
+    return result
 
 
 def comparison(data):
     common = {key: value for key, value in data.items() if key != "scenarios"}
     scenarios = []
+    resolved = {}
     for scenario in data["scenarios"]:
         configuration = {**common, "scenario": scenario}
-        scenarios.append(simulate(configuration, resolve(configuration)))
+        key = digest(
+            frozen(
+                {
+                    name: scenario.get(name)
+                    for name in ("references", "historical_assumptions", "geography_id")
+                }
+            )
+        )
+        if key not in resolved:
+            resolved[key] = resolve(configuration)
+        scenarios.append(calculate(configuration, resolved[key]))
+    baseline = scenarios[0]["summary"]
     return {
         "schema_version": common["schema_version"],
         "opening": scenarios[0]["opening"],
         "scenarios": scenarios,
+        "differences_from_first": [
+            {
+                "scenario_key": scenario["scenario_key"],
+                **{
+                    key: scenario["summary"][key] - baseline[key]
+                    for key in (
+                        "net_worth",
+                        "liquid_assets",
+                        "ending_debt",
+                        "home_equity",
+                        "total_housing_economic_cost",
+                        "total_housing_transaction_costs",
+                    )
+                },
+                "same_effective_growth": scenario["assumption_snapshot"]["growth"]
+                == scenarios[0]["assumption_snapshot"]["growth"]
+                and scenario["assumption_snapshot"].get("forecast_growth")
+                == scenarios[0]["assumption_snapshot"].get("forecast_growth"),
+                "same_growth_methods": all(
+                    assumption["source_type"]
+                    == scenarios[0]["growth_provenance"][kind]["source_type"]
+                    for kind, assumption in scenario["growth_provenance"].items()
+                ),
+            }
+            for scenario in scenarios[1:]
+        ],
     }
 
 
@@ -83,7 +263,7 @@ def purchase_timing(data):
             "purchase_month": month,
             "key": f"purchase-{month}",
         }
-        result = simulate({**common, "scenario": scenario}, references)
+        result = calculate({**common, "scenario": scenario}, references)
         candidates.append(
             {
                 "purchase": result["purchase_attempts"][0],
@@ -113,9 +293,92 @@ def purchase_timing(data):
         "opening": result["opening"],
         "assumption_snapshot": data,
         "market_references": references,
+        "growth_provenance": result["growth_provenance"],
         "earliest_feasible_month": earliest,
         "earliest_sustainable_month": earliest_sustainable,
         "candidates": candidates,
+    }
+
+
+def risk_summary(result):
+    ending, rows, summary = result["ending"], result["timeline"], result["summary"]
+    assets = ending["net_worth"] + ending["total_liabilities"]
+    return {
+        "net_worth": summary["net_worth"],
+        "liquidity": {
+            "liquid_assets": ending["liquid_assets"],
+            "minimum_cash": summary["minimum_cash"],
+            "minimum_emergency_months": min(
+                (
+                    row["emergency_months"]
+                    for row in rows
+                    if row["emergency_months"] is not None
+                ),
+                default=None,
+            ),
+        },
+        "cash_flow": {
+            "worst_monthly_cash_flow": min(row["cash_flow"] for row in rows),
+            "months_with_negative_cash_flow": sum(row["cash_flow"] < 0 for row in rows),
+            "months_with_shortfall": summary["months_with_shortfall"],
+        },
+        "leverage": {
+            "ending_debt": ending["total_liabilities"],
+            "mortgage": ending["mortgage_balance"],
+        },
+        "concentration": {
+            "primary_home_share_of_assets": (
+                ending["property_value"] / assets if assets else None
+            ),
+            "all_property_share_of_assets": (
+                (ending["property_value"] + ending["rental_property_value"]) / assets
+                if assets
+                else None
+            ),
+        },
+        "financing": {
+            "purchase_month": summary["purchase_month"],
+            "purchase_sustainable": summary["purchase_sustainable"],
+        },
+        "model_uncertainty": {"probability_estimates": "unavailable"},
+        "operations": {
+            "rental_management_hours_supplied": any(
+                statement["management_hours"] is not None
+                for row in rows
+                for statement in row["rental_operations"].values()
+            ),
+            "ending_rental_debt": ending["rental_mortgage_balance"],
+        },
+        "goals": result["goals"],
+        "warnings": result["warnings"],
+    }
+
+
+def sensitivity(data):
+    configuration = data["configuration"]
+    references = resolve(configuration)
+    baseline = calculate(configuration, references)
+    cases = []
+    for case, variant in data["variants"]:
+        result = calculate(variant, references)
+        cases.append(
+            {
+                "key": case["key"],
+                "changes": {key: value for key, value in case.items() if key != "key"},
+                "risk": risk_summary(result),
+                "growth_provenance": result["growth_provenance"],
+                "net_worth_difference": result["summary"]["net_worth"]
+                - baseline["summary"]["net_worth"],
+                "liquid_assets_difference": result["summary"]["liquid_assets"]
+                - baseline["summary"]["liquid_assets"],
+            }
+        )
+    return {
+        "schema_version": configuration["schema_version"],
+        "data_kind": "hypothetical_stress",
+        "engine_version": ENGINE_VERSION,
+        "base": risk_summary(baseline),
+        "cases": cases,
     }
 
 
@@ -135,21 +398,20 @@ def latest_revision(scenario, number=None):
     return revision
 
 
-def revision_run(revision):
-    run = (
-        Run.objects.filter(
-            revision=revision, owner_user_id=revision.owner_user_id, status="succeeded"
-        )
-        .order_by("-id")
-        .first()
+def revision_run(revision, *, include_snapshot=False):
+    queryset = Run.objects.filter(
+        revision=revision, owner_user_id=revision.owner_user_id, status="succeeded"
     )
+    if not include_snapshot:
+        queryset = queryset.defer("result_snapshot")
+    run = queryset.order_by("-id").first()
     if not run:
         raise Conflict("This revision has no completed simulation run.")
     return run
 
 
 def append_revision(scenario, number, configuration, references):
-    result = simulate(configuration, references)
+    result = calculate(configuration, references)
     snapshot, pinned = frozen(configuration), frozen(references)
     snapshot_hash = digest({"configuration": snapshot, "market_references": pinned})
     started = timezone.now()
@@ -182,17 +444,31 @@ def append_revision(scenario, number, configuration, references):
     )
     for reference in references:
         if reference["status"] == "available":
-            observed = reference["observation_date"]
+            derived = reference.get("role") == "derived_assumption"
+            start = (
+                reference["first_observation"]
+                if derived
+                else reference["observation_date"]
+            )
+            end = reference["last_observation"] if derived else start
             MarketInput.objects.create(
                 revision=revision,
                 owner_user_id=scenario.owner_user_id,
-                input_key=reference["kind"],
+                input_key=(
+                    f'assumption-{reference["kind"]}' if derived else reference["kind"]
+                ),
                 series_id=reference["series_id"],
                 release_id=reference["release_id"],
-                start_on=observed,
-                end_on=observed,
-                selection_version="published-context/1",
-                resolution_role="context_reference",
+                start_on=start,
+                end_on=end,
+                selection_version=(
+                    reference["calculation_version"]
+                    if derived
+                    else "published-context/1"
+                ),
+                resolution_role=(
+                    "derived_assumption" if derived else "context_reference"
+                ),
                 missing_period_policy="unavailable",
             )
     revision.sealed_at = timezone.now()
@@ -207,8 +483,13 @@ def append_revision(scenario, number, configuration, references):
         configuration_sha256=snapshot_hash,
         started_at=started,
         finished_at=timezone.now(),
+        result_snapshot=frozen(result),
         run_summary=frozen(
-            {"metrics": result["summary"], "warnings": result["warnings"]}
+            {
+                "metrics": result["summary"],
+                "warnings": result["warnings"],
+                "growth_provenance": result["growth_provenance"],
+            }
         ),
     )
     return describe(scenario, revision, run)
@@ -285,16 +566,19 @@ def saved_inputs(revision):
 
 
 def replay(revision):
+    run = revision_run(revision, include_snapshot=True)
+    if run.configuration_sha256 != revision.input_sha256:
+        raise Conflict("This run does not match the sealed revision.")
+    if run.result_snapshot is not None:
+        return run.result_snapshot
     configuration, pins = saved_inputs(revision)
-    run = revision_run(revision)
     if (
         run.engine_version != ENGINE_VERSION
         or run.conventions_version != CONVENTIONS_VERSION
         or run.engine_artifact_sha256 != engine_digest()
-        or run.configuration_sha256 != revision.input_sha256
     ):
         raise Conflict("This revision requires its original calculation engine.")
-    return simulate(configuration, pins)
+    return calculate(configuration, pins)
 
 
 @transaction.atomic

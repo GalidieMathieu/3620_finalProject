@@ -74,6 +74,7 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MARKET_ARTIFACT_ROOT = os.environ.get('MARKET_ARTIFACT_ROOT', '/var/lib/northstar/market')
 MARKET_IMPORT_ROOT = os.environ.get('MARKET_IMPORT_ROOT', '/imports')
+MARKET_FORECAST_ROOT = os.environ.get('MARKET_FORECAST_ROOT')
 MARKET_CONTRACT_ROOT = Path(os.environ.get('MARKET_CONTRACT_ROOT', BASE_DIR.parent / 'contracts/v1'))
 MARKET_MAX_JSON_BYTES = 16 * 1024 * 1024
 MARKET_MAX_PREPARED_BYTES = 128 * 1024 * 1024

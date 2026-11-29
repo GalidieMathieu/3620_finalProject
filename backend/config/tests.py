@@ -1,6 +1,5 @@
 from unittest.mock import patch
 
-from django.apps import apps
 from django.db import OperationalError
 from django.test import SimpleTestCase
 from django.urls import reverse
@@ -34,6 +33,9 @@ class OperationalChecksTests(SimpleTestCase):
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json(), {'status': 'unavailable', 'database': 'unavailable'})
 
-    def test_customer_and_simulation_remain_empty(self):
-        for label in ('customer', 'simulation'):
-            self.assertEqual(list(apps.get_app_config(label).get_models()), [])
+    def test_simulation_discovery_is_public_and_household_calculation_is_private(self):
+        response = self.client.get(reverse('simulation:capabilities'))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('manual', response.json()['assumption_methods'])
+        preview = self.client.post(reverse('simulation:preview'), {}, format='json')
+        self.assertEqual(preview.status_code, 403)

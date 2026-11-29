@@ -2,6 +2,8 @@
 
 Northstar's simulation API projects a household's finances month by month in USD. The calculation engine accepts a validated snapshot and computes each alternative independently. A comparison supplies one shared household, start date, horizon, and set of growth assumptions. React renders the returned timelines and tradeoffs.
 
+See the [implementation and verification report](VERIFICATION.md), [dataset utilization](DATASET_UTILIZATION.md), and [React integration handoff](FRONTEND_INTEGRATION.md).
+
 ## Repository integration
 
 | Component | Location and responsibility |
@@ -10,13 +12,13 @@ Northstar's simulation API projects a household's finances month by month in USD
 | Shared engine | `backend/apps/simulation/engine.py` applies events, evaluates purchases, and reconciles monthly balances |
 | Request and response handling | `backend/apps/simulation/serializers.py`, `views.py` and `urls.py` validate version-one JSON and expose authenticated routes |
 | Saved scenarios | `backend/apps/simulation/services.py` reuses Scenario, Revision, MarketInput and Run, with owner-scoped queries and atomic sealing |
-| Market context | `backend/apps/market_data/services/simulation_references.py` reads eligible published observations through the ORM |
+| Market context | `MarketDataQueryService` reads exact published series and recorded publication snapshots. Pure analytics and offline evaluation produce separately typed indicators, assumptions, and forecasts |
 | Sessions | `backend/apps/customer/session.py` uses Django accounts, session cookies and CSRF protection |
 | Verification | `backend/apps/simulation/tests/__init__.py`, `test_engine.py` and `test_api.py` define the pure engine cases and synthetic PostgreSQL API fixtures |
 
 `backend/config/urls.py` mounts both API domains. `backend/config/settings.py` and `.env.example` configure CSRF origins for the existing Vite proxy. The repository README links to this contract.
 
-The existing Customer and Simulation schema, PostgreSQL guards, session middleware, import services, and data artifacts were reusable. The missing pieces were the calculation ledger, domain read adapter, and API orchestration. The adapter needs published observations for customer-facing context. The retained database had zero active publications when inspected. Simulation requires no migration for this version and takes an explicit household snapshot without editing Customer records.
+Simulation reuses the existing Customer session middleware, Simulation schema, PostgreSQL guards, import services, and retained data. Migration `simulation.0005` adds the sealed result snapshot to the existing run table. Simulation accepts an explicit household snapshot and has no dependency on Customer onboarding.
 
 ## Calculations and strategy support
 
@@ -33,6 +35,10 @@ Set `horizon_months` from 1 through 600. Start on the first of a calendar month.
 | Save versus invest, accelerate debt, build reserves, fund goals | `allocate` with ordered allocation rules and optional caps |
 | Change income, expenses, rent, or contributions | Dated events can replace monthly amounts or allocation rules |
 | Sell a home purchased during the projection | A later `sell` event and an explicit `selling_cost_rate` settle the mortgage and return the household to rent |
+| Buy, sell, and upgrade | Use the initial strategy and a later `sell` plus a `purchase` event with its own `home` inputs |
+| Model an existing primary home or rental | Include `baseline.owned_primary` or `baseline.owned_rentals` with stated value, financing, and costs |
+| Earn rent as a primary homeowner or landlord | Add `home.rental_income` for an owner-occupied property or use `rental_purchase` and `rental_sell` with a separate property key |
+| Model cash, fixed-income, equity, and REIT exposures | Set explicit weighted taxable or retirement portfolios, allocations, and withdrawals |
 
 Required household fields are an income stream list, rent, essential expenses, discretionary expenses and cash. Use an explicit zero where it is accurate. Expense inputs exclude separately modeled rent, mortgage and debt payments. Each opening dollar belongs to a single bucket. Use `investments` for accessible investments and `restricted_investments` for held balances outside liquidity. Emergency reserves and goal balances are additional opening assets. Debt inputs provide balance, APR and contractual monthly payment. Goal inputs provide a balance and target.
 
@@ -57,12 +63,13 @@ The adapter accepts typed series selectors and selects one eligible row per sele
 | Selector | Eligible metric family |
 | --- | --- |
 | `home_value` | Zillow ZHVI home-value context in the exact selected geography |
+| `home_price_index` | FHFA HPI context for eligible geographies and recorded publications, if available |
 | `rent` | Zillow ZORI rent context in the exact selected geography |
 | `mortgage` | U.S. PMMS 30-year fixed-rate benchmark |
 | `inflation` | U.S. CPI-U index |
 | `regional_income` | ACS median household income in the exact selected geography |
 
-Municipalities and ZIPs need effective reviewed display coverage. County-level context is limited to Weber, Davis, Salt Lake and Morgan. The approved Utah County corridor is supported through municipal or ZIP coverage rules. National benchmark geography is separately labeled. Area indices and reported rent are references. The frontend can present their values alongside editable assumptions. The engine only uses an explicit calculation input for an individual home price, rent, loan APR, tax bill, insurance cost, personal income or future rate.
+Municipalities and ZIPs need effective reviewed display coverage for their exact source geography. County-level context is limited to Weber, Davis, Salt Lake and Morgan. The approved Utah County corridor uses municipal or ZIP coverage rules. National benchmark geography is separately labeled. Eligible monthly home-value, rent and CPI levels can drive editable future growth rates through `historical_assumptions`. Individual prices, rent, APR, taxes, and household income still require explicit inputs.
 
 No live imported observation was available to the Simulator at implementation verification because the retained database had no active publications. The published-data path and pinned replay were exercised using synthetic fixtures. Pending, unpublished and restricted data remain unavailable.
 
@@ -79,6 +86,9 @@ The simulation base is `/api/simulation/v1/`. Include a trailing slash.
 | POST `preview/` or `run/` | Calculate one configuration without persistence |
 | POST `compare/` | Replace `scenario` with a `scenarios` array. Returns timelines, shared opening state and summary metrics |
 | POST `purchase-timing/` | Add `purchase_months` to one home configuration. Returns each candidate's feasibility, projected ending metrics, earliest feasible month and earliest horizon-sustainable month |
+| POST `sensitivity/` | Run bounded hypothetical changes against one shared configuration |
+| GET `capabilities/` | Discover metric types and assumption methods |
+| GET `market/series/`, `market/latest/`, `market/history/`, `market/forecast/` | Discover approved historical observations, typed indicators, and precomputed forecasts |
 | GET, POST `scenarios/` | Page through owned scenarios, or save `{"name": "...", "configuration": {...}}` |
 | GET, PUT, PATCH, DELETE `scenarios/{id}/` | Retrieve, replace, rename or replace a complete configuration, or erase the owned scenario |
 | POST `scenarios/{id}/duplicate/` | Copy the latest configuration and pinned references. Body accepts optional `name` |
@@ -152,15 +162,15 @@ const response = await fetch('/api/simulation/v1/purchase-timing/', {
 
 Use `candidates[].purchase.period` for the x-axis and `candidates[].summary` for the corresponding financial outcome. The two earliest-month fields are null when no tested candidate meets the respective conditions.
 
-Saving stores compact summary metrics, a configuration hash, version and engine digest, pinned references, and run timestamp. Full timelines are reproduced on demand. Edits append a sealed revision under an owner-scoped row lock. Name edits need no new revision. Deletion uses the existing owner-erasure path. Requests are limited to 512 KiB, comparisons to ten scenarios and 2,400 total month rows, and timing evaluation to 24 unique candidates.
+Saving stores the result snapshot and summary, configuration hash, engine digest, version, pinned references, and run timestamp. Replay of a new run returns its original result snapshot. Edits append a sealed revision under an owner-scoped row lock. A name edit leaves the revision number intact. Deletion uses the existing owner-erasure path. Requests are limited to 512 KiB. Comparisons allow ten strategies and 2,400 total month rows. Timing allows 24 unique dates and 7,200 total projected rows. Sensitivity allows ten alternatives and 3,600 total projected rows.
 
 ## Release limitations
 
-The first release models one primary residence purchase and optional sale. Purchases use fixed-rate financing and stated costs. Initial homeownership, multiple sales and purchases, automatic refinancing, tax optimization, lending decisions, trading, investment liquidation taxes or fees, and probabilities are outside this version. Accessible investment transfers are explicit model events. The engine reports cash shortfalls and arrears without inventing additional credit. Existing published series IDs must come from an approved catalog or configuration for a reference selector.
+The engine models one primary home at a time, up to five keyed rentals, fixed-rate financing, and explicit fees and withholding assumptions. Account allocations use monthly portfolio weights and abstract return assumptions. Personal tax calculations, refinancing, securities trading, rental eligibility, lender approvals, and risk probabilities remain outside this implementation. Shortfalls and arrears remain explicit.
 
 Run the calculation tests without Django from `backend/` using `python -m unittest apps.simulation.tests.test_engine`. Run ORM, API and regression tests using the PostGIS environment and Django's temporary synthetic test database. Avoid seeding it from the retained canonical volume.
 
-## Verification results
+## Historical verification before the November 29 implementation
 
 - PASS — 13 pure Python calculation tests.
 - PASS — 138 combined Simulation and Market-data tests in Docker/PostGIS.

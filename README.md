@@ -469,7 +469,7 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 
 Set separate local secrets for `POSTGRES_PASSWORD`, `DJANGO_SECRET_KEY` and `PGADMIN_DEFAULT_PASSWORD` before starting. Keep `.env` private. The example pgAdmin email is a local login identifier; update it if desired.
 
-To start core services and then run the existing B2 compatibility sync:
+To start core services:
 
 ```powershell
 ./scripts/start.ps1
@@ -477,7 +477,7 @@ To start core services and then run the existing B2 compatibility sync:
 ./scripts/start.ps1 -NoBuild
 ```
 
-On Bash, use `bash scripts/start.sh` or `bash scripts/start.sh --no-build`. The wrapper sync can publish valid B2 datasets; use the plain Compose command below when only starting the core services is intended.
+On Bash, use `bash scripts/start.sh` or `bash scripts/start.sh --no-build`. Use `-SyncPrepared` on PowerShell or `--sync-prepared` on Bash for an explicit B2 compatibility sync when the releases are approved for that workflow.
 
 ```powershell
 docker compose up --build -d --wait --wait-timeout 180
@@ -497,11 +497,11 @@ The `migrate` job applies existing migrations after the database is healthy. It 
 
 ### Which data Docker uses
 
-- **`data/sql_ready/`** remains eligible for Git and Docker build context. Compose mounts it read-only in the PostgreSQL container at **`/imports/sql_ready`**. The manifest is `/imports/sql_ready/v1/manifest.json`. The Dockerfiles do not copy these files into application images, and the mount does not import them.
-- **`market_import_drop/`** remains the unchanged local B2 compatibility bundle. The optional `market-sync` service mounts it read-only at `/imports`; the startup wrappers synchronize this bundle, not the SQL-ready handoff. Missing input is reported as `NO_INPUT`; an identical accepted bundle is `NOOP`.
-- Raw downloads, preparation history, acquisition workspaces, audits, caches and archives stay local and excluded from Git/build context. The canonical SQL-ready files are the deliberate data exception. Source/preparation code, contracts and human-readable documentation remain project files.
+- **`data/sql_ready/`** contains the canonical local export. The explicit `canonical-data` Compose profile mounts the data read-only for the canonical importer. The normal startup graph is database, migrations, API, and frontend.
+- **`market_import_drop/`** is the existing B2 compatibility bundle. The optional `market-sync` service mounts it read-only at `/imports`. Missing input is reported as `NO_INPUT` and an identical accepted bundle as `NOOP`.
+- All data files stay local and outside Git and the Docker build context. Source and preparation code, contracts, and documentation remain project files.
 
-The handoff needs reviewed schema prerequisites and an adapter before import. Its export-local IDs require staging, natural-key reconciliation and dependent foreign-key remapping. Do not point the current B2 importer at it. The [PostgreSQL handoff](docs/data/POSTGRESQL_HANDOFF.md) explains the next database task.
+The [completed canonical import report](docs/database/IMPORT_RESULTS.md) records the retained import. The [Simulation data audit](docs/architecture/simulation/DATASET_UTILIZATION.md) records current publication and geographic eligibility.
 
 To stop and remove containers while keeping database/artifact volumes:
 

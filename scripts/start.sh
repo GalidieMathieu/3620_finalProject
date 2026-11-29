@@ -3,21 +3,33 @@ set -euo pipefail
 # Keep literal Linux container arguments (for example /imports) intact in Git Bash.
 export MSYS_NO_PATHCONV=1
 cd "$(dirname "$0")/.."
-"${NORTHSTAR_PYTHON:-python}" scripts/docker_resources.py --preflight --output .cache/docker-resource-audit/preflight.json
-
 compose_args=(up -d --wait --wait-timeout "${NORTHSTAR_START_TIMEOUT_SECONDS:-7200}")
-if [[ "${1:-}" == "--no-build" ]]; then
-    compose_args+=(--no-build --pull never)
-elif [[ $# -eq 0 ]]; then
-    : # Compose reuses existing images; build only if an image is missing.
-elif [[ "${1:-}" == "--build" && $# -eq 1 ]]; then
-    compose_args+=(--build)
-else
-    echo "Usage: bash scripts/start.sh [--no-build|--build]" >&2
-    exit 2
+build_option=
+sync_prepared=false
+for option in "$@"; do
+    case "$option" in
+        --build|--no-build)
+            if [[ -n "$build_option" ]]; then
+                echo "Choose one build option." >&2
+                exit 2
+            fi
+            build_option="$option"
+            ;;
+        --sync-prepared) sync_prepared=true ;;
+        *) echo "Usage: bash scripts/start.sh [--no-build|--build] [--sync-prepared]" >&2; exit 2 ;;
+    esac
+done
+case "$build_option" in
+    --no-build) compose_args+=(--no-build --pull never) ;;
+    --build) compose_args+=(--build) ;;
+esac
+if "$sync_prepared"; then
+    "${NORTHSTAR_PYTHON:-python}" scripts/docker_resources.py --preflight --output .cache/docker-resource-audit/preflight.json
 fi
 docker compose "${compose_args[@]}"
-echo "Core services ready; synchronizing local prepared datasets"
-if ! docker compose --profile ops run --rm --no-deps market-sync python manage.py market_sync_prepared --root /imports --publish --trigger startup; then
-    echo "WARN: prepared-data sync failed; core services remain running and prior publications are preserved" >&2
+if "$sync_prepared"; then
+    echo "Core services ready; synchronizing local prepared datasets"
+    if ! docker compose --profile ops run --rm --no-deps market-sync python manage.py market_sync_prepared --root /imports --publish --trigger manual; then
+        echo "WARN: prepared-data sync failed; core services remain running and prior publications are preserved" >&2
+    fi
 fi

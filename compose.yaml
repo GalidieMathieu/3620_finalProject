@@ -67,10 +67,9 @@ services:
       POSTGRES_HOST: db
       POSTGRES_PORT: "5432"
       MARKET_ARTIFACT_ROOT: /var/lib/northstar/market
+      MARKET_FORECAST_ROOT: /var/lib/northstar/market/forecasts
     depends_on:
       migrate:
-        condition: service_completed_successfully
-      canonical-import:
         condition: service_completed_successfully
     volumes:
       - ./backend:/app
@@ -139,6 +138,7 @@ services:
 
   canonical-import:
     <<: *runtime
+    profiles: ["canonical-data"]
     mem_limit: 512m
     memswap_limit: 640m
     cpus: 1.0
