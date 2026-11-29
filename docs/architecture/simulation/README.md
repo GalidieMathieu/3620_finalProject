@@ -2,7 +2,7 @@
 
 Northstar's simulation API projects a household's finances month by month in USD. The calculation engine accepts a validated snapshot and computes each alternative independently. A comparison supplies one shared household, start date, horizon, and set of growth assumptions. React renders the returned timelines and tradeoffs.
 
-See the [implementation and verification report](VERIFICATION.md), [dataset utilization](DATASET_UTILIZATION.md), and [React integration handoff](FRONTEND_INTEGRATION.md).
+See the [implementation and verification report](VERIFICATION.md), [dataset utilization](DATASET_UTILIZATION.md), [publication decision log and geographic audit](PUBLICATION_DECISION_LOG.md), and [React integration handoff](FRONTEND_INTEGRATION.md).
 
 ## Repository integration
 

@@ -29,7 +29,7 @@ fi
 docker compose "${compose_args[@]}"
 if "$sync_prepared"; then
     echo "Core services ready; synchronizing local prepared datasets"
-    if ! docker compose --profile ops run --rm --no-deps market-sync python manage.py market_sync_prepared --root /imports --publish --trigger manual; then
+    if ! docker compose --profile ops run --rm --no-deps market-sync python manage.py market_sync_prepared --root /imports --trigger manual; then
         echo "WARN: prepared-data sync failed; core services remain running and prior publications are preserved" >&2
     fi
 fi

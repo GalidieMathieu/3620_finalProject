@@ -13,11 +13,13 @@ from django.test import TestCase, override_settings
 
 from apps.market_data.models import (
     DataArtifact,
+    DataSource,
     DatasetPublication,
     DatasetRelease,
     Geography,
     ImportRun,
     MarketDataset,
+    MarketMetric,
     MarketObservation,
     PublicationEvent,
     ValidationIssue,
@@ -31,6 +33,35 @@ from .import_fixtures import Bundle, digest
 
 
 class ImporterTests(TestCase):
+    def test_product_staging_preserves_the_restricted_catalog(self):
+        source = DataSource.objects.create(code='fred', name='FRED', access_method='local')
+        code = 'fred_mortgage30us'
+        restriction = {'file_export_only': True, 'publication_approved': False}
+        research = MarketDataset.objects.create(
+            source=source, code=code, name=code, configuration=restriction,
+        )
+        artifact = DataArtifact.objects.create(
+            sha256='c' * 64, storage_path='sha256/native-dictionary', kind='prepared',
+            content_type='application/json', size_bytes=100, original_filename='definitions.json',
+        )
+        metric = MarketMetric.objects.create(
+            code='pmms_30y_fixed_rate_percent', name='Recorded native metric',
+            definition='Synthetic canonical definition', unit='percent_not_fraction',
+            measurement_type='source_defined', metadata={'native_definition_artifact': artifact.sha256},
+        )
+        outcome = synchronize(self.bundle.root, dataset_code=code, product_candidate=True)
+        self.assertEqual(outcome['outcome'], 'STAGED')
+        candidate = DatasetRelease.objects.get(dataset__code=f'product_{code}')
+        self.assertEqual(candidate.dataset.configuration['provider_dataset_code'], code)
+        with self.assertRaises(ImportRejected):
+            publish_release(candidate)
+        research.refresh_from_db()
+        self.assertEqual(research.configuration, restriction)
+        self.assertFalse(DatasetPublication.objects.exists())
+        self.assertEqual(candidate.observations.get().series.metric_id, metric.pk)
+        rejected = synchronize(self.bundle.root, publish=True, dataset_code=code, product_candidate=True)
+        self.assertEqual(rejected['code'], 'PRODUCT_STAGING_ONLY')
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

@@ -18,7 +18,7 @@ from ..models import (
     ReleaseArtifact,
 )
 from .errors import ImportRejected
-from .policies import SOURCES
+from .policies import PRODUCT_PREFIX, SOURCES
 from .readers import read_rows
 from .validation import timestamps
 
@@ -31,7 +31,7 @@ def catalog_lock():
         cursor.execute('SELECT pg_advisory_xact_lock(%s)', [3620001])
 
 
-def dataset_identity(code, policy):
+def dataset_identity(code, policy, *, product_candidate=False):
     with transaction.atomic():
         catalog_lock()
         name, homepage, _ = SOURCES[policy.source]
@@ -47,13 +47,16 @@ def dataset_identity(code, policy):
             ignore_conflicts=True,
         )
         source = DataSource.objects.get(code=policy.source)
+        stored_code = f'{PRODUCT_PREFIX}{code}' if product_candidate else code
+        identity = {'provider_dataset_code': code} if product_candidate else {}
         MarketDataset.objects.bulk_create(
             [
                 MarketDataset(
                     source=source,
-                    code=code,
+                    code=stored_code,
                     name=code,
                     configuration={
+                        **identity,
                         'scope_id': policy.scope,
                         'contract_version': 'northstar-prepared-data/v1',
                         'precision_policy': 'exact_numeric_34_18/v1',
@@ -62,8 +65,10 @@ def dataset_identity(code, policy):
             ],
             ignore_conflicts=True,
         )
-        dataset = MarketDataset.objects.get(source=source, code=code)
-        if dataset.configuration.get('scope_id') != policy.scope:
+        dataset = MarketDataset.objects.get(source=source, code=stored_code)
+        if dataset.configuration.get('scope_id') != policy.scope or (
+            product_candidate and dataset.configuration.get('provider_dataset_code') != code
+        ):
             raise ImportRejected(
                 'STORED_SCOPE', 'Stored dataset scope conflicts with this product'
             )
@@ -100,7 +105,16 @@ def identities(dataset, policy, prepared):
             ignore_conflicts=True,
         )
         metric = MarketMetric.objects.get(code=code)
-        if (metric.unit, metric.measurement_type) != (unit, measurement):
+        documented_native_metric = (
+            dataset.configuration.get('provider_dataset_code')
+            and metric.measurement_type == 'source_defined'
+            and DataArtifact.objects.filter(
+                sha256=metric.metadata.get('native_definition_artifact'), kind='prepared',
+            ).exists()
+        )
+        if metric.unit != unit or (
+            metric.measurement_type != measurement and not documented_native_metric
+        ):
             raise ImportRejected(
                 'STORED_METRIC', 'Stored metric definition conflicts with this release'
             )

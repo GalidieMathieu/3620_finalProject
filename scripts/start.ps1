@@ -15,7 +15,7 @@ elseif ($Build) { $composeArguments += '--build' }
 if ($LASTEXITCODE -ne 0) { throw 'Compose startup failed' }
 if ($SyncPrepared) {
     Write-Host 'Core services ready; synchronizing local prepared datasets'
-    docker compose --profile ops run --rm --no-deps market-sync python manage.py market_sync_prepared --root /imports --publish --trigger manual
+    docker compose --profile ops run --rm --no-deps market-sync python manage.py market_sync_prepared --root /imports --trigger manual
     if ($LASTEXITCODE -ne 0) { Write-Warning 'Prepared-data sync failed; core services remain running and prior publications are preserved' }
 }
 exit 0

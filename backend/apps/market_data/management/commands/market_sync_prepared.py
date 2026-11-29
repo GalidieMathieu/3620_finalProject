@@ -22,6 +22,10 @@ class Command(BaseCommand):
             action='store_true',
             help='Explicitly reviewed removal of previously published keys',
         )
+        parser.add_argument(
+            '--product-candidate', action='store_true',
+            help='Stage a single dataset under its separate product identity for review',
+        )
         parser.add_argument('--dataset', help='Optional single approved dataset code')
 
     def handle(self, *args, **options):
@@ -31,6 +35,7 @@ class Command(BaseCommand):
             options['trigger'],
             options['allow_coverage_loss'],
             options['dataset'],
+            product_candidate=options['product_candidate'],
         )
         self.stdout.write(json.dumps(result, sort_keys=True))
         if result['exit_code']:

@@ -48,6 +48,7 @@ SOURCES = {
 LOCAL = 'northstar_local_v2'
 RESEARCH = 'northstar_research_metros_v1'
 NATIONAL = 'national_benchmarks_v1'
+PRODUCT_PREFIX = 'product_'
 ACS_METRICS = {
     'acs_median_household_income_2024_usd': 'usd_2024',
     'acs_median_owner_occupied_home_value_2024_usd': 'usd_2024',

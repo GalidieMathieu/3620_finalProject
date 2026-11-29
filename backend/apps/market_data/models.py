@@ -446,6 +446,29 @@ class PublicationEvent(ValidatedModel):
             raise ValidationError({'new_release': 'Only a validated release may be published.'})
 
 
+class ReleaseUseDecision(models.Model):
+    """Append-only product use review for one immutable prepared release."""
+
+    release = models.ForeignKey(DatasetRelease, on_delete=models.PROTECT)
+    approved = models.BooleanField()
+    recorded_at = models.DateTimeField(auto_now_add=True)
+    reviewer = models.CharField(max_length=120)
+    evidence_reference = models.CharField(max_length=500)
+    attribution = models.CharField(max_length=250, blank=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["release", "-id"], name="md_use_release_latest"),
+        ]
+        constraints = [
+            nonempty_check("md_use_review_required", "reviewer", "evidence_reference"),
+            models.CheckConstraint(
+                condition=Q(approved=False) | ~Q(attribution=""),
+                name="md_use_attribution_required",
+            ),
+        ]
+
+
 # Explicit extension models are registered in the existing Market Data app.
 from .foundation_models import (
     AcquisitionEvent, SpatialLayer, SpatialFeature, GeographyFeature, GeographyRelation, CoveragePolicy, CoverageRule, AddressParcelMatch, AddressParcelCandidate, ParcelTaxGroup, ParcelTaxCandidateKey, ZipCountyCrosswalk, TaxNomenclature, HousingSegment, Instrument, InstrumentSeries

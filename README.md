@@ -477,7 +477,7 @@ To start core services:
 ./scripts/start.ps1 -NoBuild
 ```
 
-On Bash, use `bash scripts/start.sh` or `bash scripts/start.sh --no-build`. Use `-SyncPrepared` on PowerShell or `--sync-prepared` on Bash for an explicit B2 compatibility sync when the releases are approved for that workflow.
+On Bash, use `bash scripts/start.sh` or `bash scripts/start.sh --no-build`. Use `-SyncPrepared` on PowerShell or `--sync-prepared` on Bash to stage the B2 compatibility bundle. Customer activation is a separate [reviewed publication step](docs/architecture/simulation/PUBLICATION_DECISION_LOG.md).
 
 ```powershell
 docker compose up --build -d --wait --wait-timeout 180

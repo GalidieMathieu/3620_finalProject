@@ -12,14 +12,23 @@ from ..models import (
     PublicationEvent,
 )
 from ..prepared_import.errors import ImportRejected
-from .query import eligible_release, usage_allowed
+from .customer_use import RESEARCH_CONTRACT, customer_permission
 
 
 def publish_release(release, run=None, reason=None, allow_coverage_loss=False):
     with transaction.atomic():
         dataset = MarketDataset.objects.select_for_update().get(pk=release.dataset_id)
         candidate = DatasetRelease.objects.get(pk=release.pk)
-        if not eligible_release(candidate) or not usage_allowed(dataset.configuration):
+        if (
+            candidate.validation_state != "validated"
+            or candidate.contract_version == RESEARCH_CONTRACT
+            or any(
+                metadata.get("publication_approved") is False
+                or metadata.get("usage_restriction")
+                not in (None, "public", "customer_facing")
+                for metadata in (candidate.validation_summary, dataset.configuration)
+            )
+        ):
             raise ImportRejected(
                 "PUBLICATION_STATE",
                 "Publication requires a validated candidate with permitted usage",
@@ -27,6 +36,28 @@ def publish_release(release, run=None, reason=None, allow_coverage_loss=False):
         previous = DatasetPublication.objects.filter(dataset=dataset).first()
         if previous and previous.active_release_id == candidate.pk:
             return False
+        cutoff = timezone.now()
+        permission = customer_permission(
+            candidate, cutoff, configuration=dataset.configuration
+        )
+        if dataset.configuration.get("provider_dataset_code") and not permission:
+            raise ImportRejected(
+                "CUSTOMER_REVIEW_REQUIRED",
+                "Product candidates require recorded customer use approval",
+            )
+        if (
+            previous
+            and customer_permission(
+                previous.active_release,
+                cutoff,
+                configuration=dataset.configuration,
+            )
+            and not permission
+        ):
+            raise ImportRejected(
+                "CUSTOMER_REVIEW_REQUIRED",
+                "Replacement needs its own customer use approval",
+            )
         if previous and not allow_coverage_loss:
             replacement = MarketObservation.objects.filter(
                 release=candidate,

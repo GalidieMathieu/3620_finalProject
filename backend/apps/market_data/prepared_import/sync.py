@@ -17,7 +17,7 @@ from ..services.publication import publish_release
 from .artifacts import ArtifactStore
 from .errors import ImportRejected
 from .manifest import fingerprint, load_manifest
-from .policies import POLICIES
+from .policies import POLICIES, RESEARCH
 from .staging import dataset_identity, stage
 from .validation import preparation_version, validate_dataset
 
@@ -38,7 +38,7 @@ def dataset_lock(source, code):
             cursor.execute('SELECT pg_advisory_unlock(%s)', [key])
 
 
-def import_one(entry, store, manifest_bytes, publish, trigger, allow_coverage_loss):
+def import_one(entry, store, manifest_bytes, publish, trigger, allow_coverage_loss, *, product_candidate=False):
     code = entry['dataset_code']
     policy = POLICIES.get(code)
     if policy is None:
@@ -48,7 +48,9 @@ def import_one(entry, store, manifest_bytes, publish, trigger, allow_coverage_lo
             'code': 'DATASET_NOT_APPROVED',
             'expected_block': False,
         }
-    dataset = dataset_identity(code, policy)
+    if product_candidate and policy.scope == RESEARCH:
+        return {'dataset_code': code, 'outcome': 'REJECTED', 'code': 'RESEARCH_SCOPE', 'expected_block': False}
+    dataset = dataset_identity(code, policy, product_candidate=product_candidate)
     try:
         audit_version = preparation_version(entry.get('preparation_version'))
     except ImportRejected:
@@ -181,8 +183,10 @@ def import_one(entry, store, manifest_bytes, publish, trigger, allow_coverage_lo
 
 
 def synchronize(
-    root, publish=False, trigger='manual', allow_coverage_loss=False, dataset_code=None
+    root, publish=False, trigger='manual', allow_coverage_loss=False, dataset_code=None, *, product_candidate=False
 ):
+    if product_candidate and (not dataset_code or publish):
+        return {'outcome': 'REJECTED', 'code': 'PRODUCT_STAGING_ONLY', 'datasets': [], 'exit_code': 2}
     try:
         loaded = load_manifest(root)
     except ImportRejected as error:
@@ -218,7 +222,7 @@ def synchronize(
             continue
         try:
             result = import_one(
-                entry, store, data, publish, trigger, allow_coverage_loss
+                entry, store, data, publish, trigger, allow_coverage_loss, product_candidate=product_candidate
             )
         except Exception as error:
             logger.error(

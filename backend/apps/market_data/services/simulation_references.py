@@ -4,7 +4,7 @@ from datetime import date
 
 from django.db.models import Q
 
-from ..foundation_models import CoverageRule
+from ..foundation_models import CoverageRule, GeographyRelation
 
 METRICS = {
     "home_value": ("zhvi_typical_home_value_usd", "usd_home_value"),
@@ -26,7 +26,7 @@ POLICY_CODES = {
 }
 
 
-def covered(geography, as_of):
+def direct_coverage(geography, as_of):
     if geography.level == "county":
         return (
             geography.namespace in COUNTY_NAMESPACES
@@ -50,7 +50,7 @@ def covered(geography, as_of):
         .order_by("-policy__effective_from", "-policy_id")
     )
     if not rules:
-        return False, None
+        return None, None
     latest = max(rule.policy.effective_from or date.min for rule in rules)
     active = [
         rule for rule in rules if (rule.policy.effective_from or date.min) == latest
@@ -60,6 +60,43 @@ def covered(geography, as_of):
     ):
         return False, None
     return True, active[0].policy
+
+
+def display_geography(geography, as_of):
+    allowed, policy = direct_coverage(geography, as_of)
+    if allowed is not None or geography.namespace not in {"zillow_city", "zillow_zip"}:
+        return (geography, policy, None) if allowed else (None, None, None)
+    namespace = {
+        "zillow_city": "ugrc_municipality_fips",
+        "zillow_zip": "ugrc_approximate_postal_zip",
+    }[geography.namespace]
+    relations = list(
+        GeographyRelation.objects.filter(
+            from_geography=geography,
+            to_geography__namespace=namespace,
+            to_geography__level=geography.level,
+            release__dataset__payload_kind="relations",
+            release__validation_state="validated",
+            release__validated_at__date__lte=as_of,
+            relation_kind="customer_display_scope",
+            method_code="reviewed_provider_scope",
+            review_state__in=("reviewed", "rejected"),
+            effective_from__lte=as_of,
+        )
+        .filter(Q(effective_to__isnull=True) | Q(effective_to__gte=as_of))
+        .select_related("to_geography")
+        .order_by("-effective_from", "-id")[:2]
+    )
+    if len(relations) != 1 or relations[0].review_state != "reviewed":
+        return None, None, None
+    relation = relations[0]
+    allowed, policy = direct_coverage(relation.to_geography, as_of)
+    return (relation.to_geography, policy, relation) if allowed else (None, None, None)
+
+
+def covered(geography, as_of):
+    target, policy, _ = display_geography(geography, as_of)
+    return target is not None, policy
 
 
 def historical_references(selectors, geography_id, as_of):

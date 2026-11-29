@@ -191,7 +191,7 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
-    command: ["python", "manage.py", "market_sync_prepared", "--root", "/imports", "--publish"]
+    command: ["python", "manage.py", "market_sync_prepared", "--root", "/imports"]
     restart: "no"
 
 volumes:

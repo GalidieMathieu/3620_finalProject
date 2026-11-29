@@ -17,11 +17,12 @@ class PostgreSQLSchemaTests(TransactionTestCase):
         expected_indexes = {
             'series_metric_geo_idx', 'release_dataset_seen_idx', 'observation_series_date_idx',
             'import_dataset_started_idx', 'issue_run_severity_idx', 'event_dataset_time_idx',
+            'md_use_release_latest',
         }
         with connection.cursor() as cursor:
             tables = set(connection.introspection.table_names(cursor))
             models = list(apps.get_app_config('market_data').get_models())
-            self.assertEqual(len(models), 29)
+            self.assertEqual(len(models), 30)
             constraints = {}
             for model in models:
                 self.assertIn(model._meta.db_table, tables)

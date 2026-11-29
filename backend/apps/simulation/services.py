@@ -15,6 +15,8 @@ from rest_framework.generics import get_object_or_404
 
 from apps.market_data.services.simulation_references import historical_references
 from apps.market_data.services.analytics import historical_rates, month_number
+from apps.market_data.models import DatasetRelease
+from apps.market_data.services.customer_use import customer_permission
 from apps.market_data.services.forecast_artifacts import read_forecast
 from apps.market_data.services.query import MarketDataQueryService, day_cutoff
 
@@ -519,6 +521,24 @@ def describe(scenario, revision, run):
 @transaction.atomic
 def save_scenario(owner, name, configuration, references=None):
     pins = resolve(configuration) if references is None else references
+    if references is not None:
+        release_ids = {
+            int(pin["release_id"]) for pin in pins if pin["status"] == "available"
+        }
+        releases = DatasetRelease.objects.filter(pk__in=release_ids).select_related(
+            "dataset"
+        )
+        now = timezone.now()
+        if len(releases) != len(release_ids) or any(
+            customer_permission(
+                release, now, configuration=release.dataset.configuration
+            )
+            is None
+            for release in releases
+        ):
+            raise Conflict(
+                "A pinned market release is unavailable for a new calculation. Create a scenario with current market inputs."
+            )
     scenario = Scenario.objects.create(
         owner_user=owner,
         name=name,

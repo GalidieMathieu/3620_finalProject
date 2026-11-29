@@ -1,10 +1,11 @@
-﻿"""Bounded reads from eligible Northstar publication snapshots."""
+"""Bounded reads from eligible Northstar publication snapshots."""
 
 from datetime import datetime, time
 
 from django.db.models import Exists, OuterRef, Q
 from django.utils import timezone
 
+from ..foundation_models import GeographyRelation
 from ..models import (
     DatasetPublication,
     MarketObservation,
@@ -12,7 +13,8 @@ from ..models import (
     PublicationEvent,
 )
 from .analytics import coverage
-from .simulation_references import METRICS, NATIONAL, covered
+from .customer_use import blocks_customer_use, customer_permission, usage_allowed
+from .simulation_references import METRICS, NATIONAL, display_geography
 
 MAX_HISTORY_YEARS = 30
 ACS_OBSERVATION_FIELDS = (
@@ -25,20 +27,7 @@ def day_cutoff(day):
     return timezone.make_aware(datetime.combine(day, time.max))
 
 
-def eligible_release(release):
-    return release.validation_state == "validated" and usage_allowed(
-        release.validation_summary
-    )
-
-
-def usage_allowed(metadata):
-    approval = metadata.get("publication_approved")
-    return (approval is None or approval is True) and metadata.get(
-        "usage_restriction"
-    ) in (None, "public", "customer_facing")
-
-
-def series_metadata(series, kind, policy):
+def series_metadata(series, kind, policy, target, relation):
     geo, metric, dataset = series.geography, series.metric, series.dataset
     return {
         "series_id": str(series.pk),
@@ -52,6 +41,9 @@ def series_metadata(series, kind, policy):
         "methodology": series.methodology_code,
         "source_series_key": series.source_series_key,
         "dataset": dataset.code,
+        "provider_dataset": dataset.configuration.get(
+            "provider_dataset_code", dataset.code
+        ),
         "source": dataset.source.code,
         "source_name": dataset.source.name,
         "source_url": dataset.source_url or dataset.source.homepage_url,
@@ -66,14 +58,17 @@ def series_metadata(series, kind, policy):
         "geography_role": (
             "national_benchmark" if kind in NATIONAL else "selected_geography"
         ),
+        "display_geography": {"id": str(target.pk), "name": target.name},
+        "display_relation_id": str(relation.pk) if relation else None,
         "coverage_policy_id": str(policy.pk) if policy else None,
         "coverage_policy_version": policy.version if policy else None,
     }
 
 
-def release_metadata(release, activated_at):
+def release_metadata(release, activated_at, permission):
     return {
         "release_id": str(release.pk),
+        "customer_use": permission,
         "release_fingerprint": release.release_fingerprint,
         "preparation_version": release.preparation_version,
         "contract_version": release.contract_version,
@@ -136,12 +131,10 @@ class MarketDataQueryService:
                 .first()
             )
             release = record.active_release if record else None
-        if (
-            release
-            and eligible_release(release)
-            and (release.source_published_at or release.first_seen_at) <= cutoff
-        ):
-            return release, record.activated_at
+        if release and (release.source_published_at or release.first_seen_at) <= cutoff:
+            permission = customer_permission(release, cutoff)
+            if permission is not None:
+                return release, record.activated_at, permission
         return None
 
     def get_available_series(self, kind, as_of, *, geography_id=None, after=0):
@@ -156,30 +149,50 @@ class MarketDataQueryService:
             self.series(kind).filter(pk__gt=after).filter(candidates_with_history)
         )
         if geography_id is not None and kind not in NATIONAL:
-            queryset = queryset.filter(geography_id=geography_id)
+            queryset = queryset.filter(
+                Q(geography_id=geography_id)
+                | Exists(
+                    GeographyRelation.objects.filter(
+                        from_geography_id=OuterRef("geography_id"),
+                        to_geography_id=geography_id,
+                        relation_kind="customer_display_scope",
+                    )
+                )
+            )
         # Cursor tracks examined rows, including those rejected by coverage policy.
         candidates = list(queryset.order_by("pk")[:101])
         output = []
         snapshots = {}
         for series in candidates[:100]:
-            if not usage_allowed(series.dataset.configuration):
+            if blocks_customer_use(series.dataset.configuration):
                 continue
             if series.dataset_id not in snapshots:
                 snapshots[series.dataset_id] = self.snapshot(
                     series.dataset_id, cutoff, historical=True
                 )
             snapshot = snapshots[series.dataset_id]
-            allowed, policy = (
-                (True, None) if kind in NATIONAL else covered(series.geography, as_of)
+            target, policy, relation = (
+                (series.geography, None, None)
+                if kind in NATIONAL
+                else display_geography(
+                    series.geography, timezone.localtime(cutoff).date()
+                )
             )
             if (
                 snapshot
-                and allowed
-                and self.observations(series.pk, snapshot[0].pk, as_of).exists()
+                and target
+                and (
+                    geography_id is None
+                    or kind in NATIONAL
+                    or geography_id in (series.geography_id, target.pk)
+                )
+                and self.observations(
+                    series.pk, snapshot[0].pk, timezone.localtime(cutoff).date()
+                ).exists()
             ):
                 output.append(
                     {
-                        **series_metadata(series, kind, policy),
+                        **series_metadata(series, kind, policy, target, relation),
                         **release_metadata(*snapshot),
                     }
                 )
@@ -200,29 +213,37 @@ class MarketDataQueryService:
     def selection(self, kind, series_id, geography_id, published_at):
         cutoff = min(published_at or timezone.now(), timezone.now())
         series = self.series(kind).filter(pk=series_id).first()
-        if not series or (kind not in NATIONAL and geography_id != series.geography_id):
+        if not series:
             return {
                 "status": "unavailable",
                 "reason": "series_or_geography_unavailable",
             }
-        if not usage_allowed(series.dataset.configuration):
+        if blocks_customer_use(series.dataset.configuration):
             return {"status": "unavailable", "reason": "no_eligible_publication"}
-        allowed, policy = (
-            (True, None)
+        target, policy, relation = (
+            (series.geography, None, None)
             if kind in NATIONAL
-            else covered(series.geography, timezone.localtime(cutoff).date())
+            else display_geography(series.geography, timezone.localtime(cutoff).date())
         )
+        if kind not in NATIONAL and geography_id not in (
+            series.geography_id,
+            target.pk if target else series.geography_id,
+        ):
+            return {
+                "status": "unavailable",
+                "reason": "series_or_geography_unavailable",
+            }
         snapshot = self.snapshot(
             series.dataset_id, cutoff, historical=published_at is not None
         )
-        if not allowed or not snapshot:
+        if not target or not snapshot:
             return {"status": "unavailable", "reason": "no_eligible_publication"}
-        release, activated_at = snapshot
+        release, activated_at, permission = snapshot
         return {
             "status": "available",
             "data_kind": "observed",
-            **series_metadata(series, kind, policy),
-            **release_metadata(release, activated_at),
+            **series_metadata(series, kind, policy, target, relation),
+            **release_metadata(release, activated_at, permission),
         }
 
     def selected_rows(self, selection, end_date, published_at):

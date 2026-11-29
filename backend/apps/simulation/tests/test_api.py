@@ -300,6 +300,7 @@ class SimulationApiTests(TestCase):
             methodology_code="test",
         )
         make_observation(release, series, value="6.75")
+        release.validation_summary = {"publication_approved": True}
         validate_release(release)
         today = timezone.localdate()
         start = date(today.year + 1, 1, 1)
@@ -322,6 +323,7 @@ class SimulationApiTests(TestCase):
         self.assertEqual(MarketInput.objects.get().release_id, release.pk)
         next_release = make_release(dataset, "test-release-v2")
         make_observation(next_release, series, value="7.25")
+        next_release.validation_summary = {"publication_approved": True}
         validate_release(next_release)
         publish_for_test(next_release)
         replay = self.client.post(f"{API}scenarios/{saved['id']}/run/").json()

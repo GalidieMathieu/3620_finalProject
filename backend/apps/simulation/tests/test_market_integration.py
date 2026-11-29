@@ -14,6 +14,7 @@ from apps.market_data.models import (
     MarketMetric,
     MarketObservation,
     MarketSeries,
+    ReleaseUseDecision,
 )
 from apps.market_data.prepared_import.errors import ImportRejected
 from apps.market_data.services.analytics import month_number, month_start
@@ -25,6 +26,27 @@ from apps.simulation.tests.test_api import API, config, house
 
 
 class MarketSimulationTests(TestCase):
+    def test_revocation_keeps_prior_replay_but_blocks_a_new_copy(self):
+        publish_release(self.release)
+        data = self.strategy()
+        data["scenario"]["references"] = [
+            {"kind": "home_value", "series_id": str(self.series.pk)}
+        ]
+        projected = self.post("preview/", data)
+        saved = self.post(
+            "scenarios/", {"name": "Original", "configuration": data}, 201
+        )
+        path = f"scenarios/{saved['id']}/"
+        self.post(path + "duplicate/", {"name": "Approved copy"}, 201)
+        ReleaseUseDecision.objects.create(
+            release=self.release,
+            approved=False,
+            reviewer="synthetic-reviewer",
+            evidence_reference="synthetic-revocation",
+        )
+        self.assertEqual(self.post(path + "run/", {}), projected)
+        self.post(path + "duplicate/", {"name": "Unavailable copy"}, 409)
+
     @classmethod
     def setUpTestData(cls):
         cls.user = get_user_model().objects.create_user("synthetic-owner")

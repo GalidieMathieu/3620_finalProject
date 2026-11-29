@@ -59,7 +59,7 @@ class SchemaTests(MarketDataTestCase):
         self.assertEqual({model.__name__ for model in actual - expected}, {
             'AcquisitionEvent', 'AddressParcelCandidate', 'AddressParcelMatch', 'CoveragePolicy',
             'CoverageRule', 'GeographyFeature', 'GeographyRelation', 'HousingSegment', 'Instrument',
-            'InstrumentSeries', 'ParcelTaxCandidateKey', 'ParcelTaxGroup', 'SpatialFeature',
+            'InstrumentSeries', 'ParcelTaxCandidateKey', 'ParcelTaxGroup', 'ReleaseUseDecision', 'SpatialFeature',
             'SpatialLayer', 'TaxNomenclature', 'ZipCountyCrosswalk',
         })
         for model in expected:
