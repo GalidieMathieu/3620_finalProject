@@ -7,6 +7,11 @@ export default defineConfig(({ mode }) => ({
     host: '0.0.0.0',
     port: 5173,
     strictPort: true,
-    proxy: { '/api': { target: loadEnv(mode, '.', 'NORTHSTAR_').NORTHSTAR_API_PROXY_TARGET || 'http://api:8000', changeOrigin: true } },
+    proxy: {
+      '/api': {
+        target: loadEnv(mode, '.', 'NORTHSTAR_').NORTHSTAR_API_PROXY_TARGET || 'http://api:8000',
+        changeOrigin: true,
+      },
+    },
   },
 }));

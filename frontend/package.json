@@ -7,17 +7,37 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check \"src/components/**/*.{ts,tsx}\" \"src/dev/**/*.{ts,tsx,css}\" \"src/styles/*\" \"src/**/*.test.ts\" \"tests/*.ts\" \"scripts/*.mjs\" \"*config.{js,ts,json}\"",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "test:e2e": "playwright test --config playwright.e2e.config.ts",
+    "check:design": "node scripts/check-design.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:design && npm test && npm run build"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.0",
+    "@fontsource-variable/manrope": "5.3.0",
+    "@tanstack/react-query": "5.108.4",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "5.2.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
     "typescript": "5.9.3",
-    "vite": "7.3.7"
+    "typescript-eslint": "8.74.0",
+    "vite": "7.3.7",
+    "vitest": "5.1.2"
   }
 }

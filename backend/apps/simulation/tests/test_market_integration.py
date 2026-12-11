@@ -10,6 +10,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 
 from apps.market_data.models import (
+    DatasetPublication,
     Geography,
     MarketMetric,
     MarketObservation,
@@ -21,11 +22,35 @@ from apps.market_data.services.analytics import month_number, month_start
 from apps.market_data.services.publication import publish_release
 from apps.market_data.services.query import MarketDataQueryService
 from apps.market_data.tests.helpers import make_fixture, make_release, validate_release
-from apps.simulation.models import MarketInput
-from apps.simulation.tests.test_api import API, config, house
+from apps.simulation.models import Comparison, MarketInput, Run
+from apps.simulation.tests.test_api import API, PASSWORD, config, house
 
 
 class MarketSimulationTests(TestCase):
+    def test_account_erasure_preserves_shared_release_and_other_owners(self):
+        publish_release(self.release)
+        self.user.set_password(PASSWORD)
+        self.user.save(update_fields=["password"])
+        self.client.force_login(self.user)
+        data = self.strategy()
+        scenario = data.pop("scenario")
+        self.post("comparisons/", {
+            **data, "name": "Private housing choices", "labels": ["Now", "Later"],
+            "scenarios": [scenario, {**scenario, "key": "later", "strategy": "scheduled", "purchase_month": 3}],
+        }, 201)
+        other = get_user_model().objects.create_user("another-planner")
+        with self.settings(PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"]):
+            self.client.force_login(other)
+        self.post("scenarios/", {"name": "Other household", "configuration": config()}, 201)
+        self.client.force_login(self.user)
+        response = self.client.post("/api/customer/delete/", {"password": PASSWORD}, content_type="application/json")
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertFalse(Run.objects.filter(owner_user_id=self.user.pk).exists())
+        self.assertFalse(Comparison.objects.filter(owner_user_id=self.user.pk).exists())
+        self.assertTrue(Run.objects.filter(owner_user=other).exists())
+        self.assertTrue(DatasetPublication.objects.filter(active_release=self.release).exists())
+        self.assertEqual(MarketObservation.objects.filter(release=self.release).count(), 108)
+
     def test_revocation_keeps_prior_replay_but_blocks_a_new_copy(self):
         publish_release(self.release)
         data = self.strategy()
@@ -143,6 +168,11 @@ class MarketSimulationTests(TestCase):
             API + "market/series/", {"kind": "home_value"}
         ).json()
         self.assertEqual(discovery["series"][0]["series_id"], str(self.series.pk))
+        area = discovery["series"][0]["display_geography"]["name"]
+        search = self.client.get(API + "market/series/", {"kind": "home_value", "area": area.lower()})
+        self.assertIn(str(self.series.pk), [item["series_id"] for item in search.json()["series"]])
+        missing = self.client.get(API + "market/series/", {"kind": "home_value", "area": "No Such Area"})
+        self.assertEqual(missing.json()["series"], [])
         projected = self.post("preview/", data)
         derived = projected["growth_provenance"]["home_value"]
         self.assertEqual(derived["source_type"], "historical_reference")

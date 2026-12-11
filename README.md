@@ -1,6 +1,65 @@
 # Northstar — Financial Planning and Utah Housing Analysis
 
+## Start the project
+
+1. Install and start Docker Desktop with Linux containers. Open a terminal in
+   the Northstar project folder.
+2. Rename `.env.example` to `.env`. On Windows PowerShell you can also run
+   `Copy-Item .env.example .env`.
+3. Start the application:
+
+   ```powershell
+   docker compose up -d --build
+   ```
+
+4. Open [http://localhost:5173](http://localhost:5173). Choose **Try an
+   example** to explore a fictional household, or create your own account.
+
+### Add the research data (optional)
+
+You can use the classroom example, create an account, and run simulations
+with your own inputs without downloading the research data. Housing Explorer
+needs an approved market-data publication to show historical observations.
+
+Allow about **55 GiB of free disk space** for the full setup: the 3.2 GiB ZIP,
+roughly 10 GiB of extracted files, and at least 40 GiB of free space for the
+PostgreSQL import. Check the Docker Desktop storage drive as well as the drive
+holding the project.
+
+On a typical 16 GB RAM computer, allow **1–3 hours for the import**, plus the
+download. This is a planning estimate, not a measured benchmark for every
+computer. SSD speed, Docker memory limits, available space, and whether the
+import resumes existing work can change the duration. A recorded continuation
+on this project took about 53 minutes and reused part of an earlier import.
+
+Download [data.zip from Google Drive](https://drive.google.com/file/d/1RHr5qjvYxhuj30zQTbpX2y4QU2s1yPDI/view?usp=drive_link)
+and extract it in the Northstar project folder. Check that the file below exists:
+
+```text
+Northstar/data/sql_ready/v1/manifest.json
+```
+
+If the extracted path is `Northstar/data/data/sql_ready/v1/manifest.json`, move
+the inner `data` folder to the project root. Preserve any existing data rather
+than overwriting it. With the stack running, import the verified files using
+Python 3.11 or newer:
+
+```powershell
+python scripts/install_market_data.py
+```
+
+The import requires sufficient free disk space and can be retried after an
+interruption. It loads research tables into PostgreSQL. Housing Explorer shows
+market history once a release has been approved for the requested area.
+
+To stop the containers and keep the database, run `docker compose down`.
+
 **React / TypeScript, Django REST Framework, PostgreSQL and Python data engineering**
+
+The local application includes account registration and recovery, onboarding,
+household finances, goals, and a private Simulator with saved projections and
+comparisons. See the [full-stack handoff](docs/implementation/FULL_STACK_APPLICATION_HANDOFF.md)
+for startup, verification and production requirements.
 
 The canonical PostgreSQL import reconciled 24 tables and
 6,669,881 records on the retained volume. The deterministic Simulation backend
@@ -91,7 +150,10 @@ The IDs match [`CURRENT_FEATURE_SCOPE.md`](docs/implementation/CURRENT_FEATURE_S
 | F29 | Household stress cases | User-defined lost income, large bills, inflation or market drawdowns | 5.12 |
 | F30 | Rental/property stress cases | User-defined vacancy, repairs, price declines or contract-supported rate changes | 5.9, 5.12 |
 
-Shared planned features include accounts and conditional onboarding, private financial records, budgets and goals, saved scenario revisions/comparisons, historical housing/economic views, and visible source quality and provenance. The underlying architecture also describes private evidence, export and erasure workflows. These customer workflows are still designs.
+The local workspace includes accounts, onboarding, private financial records,
+goals, export, erasure and saved scenario revisions and comparisons. Housing
+history depends on eligible publications. Budget planning and private evidence
+uploads remain architecture designs.
 
 ### What is deferred
 
@@ -123,7 +185,7 @@ React + TypeScript                 Financial Simulator and saved scenarios
        │ REST requests
        ▼
 Django REST Framework
-       ├── Customer                Sessions and private data foundations
+       ├── Customer                Sessions, onboarding, private household records and goals
        ├── Simulation              Monthly engine and private scenario API
        └── Market-data             13 models, validation/import/publication services
        │
@@ -140,7 +202,11 @@ Current B2 startup sync → frozen market_import_drop/ compatibility bundle
 
 The React application does not talk to PostgreSQL or source websites directly. Data collection is separate from application startup and HTTP requests. Existing source bytes and completed preparation should be reused; pressing **Compare** will not scrape a website.
 
-Docker Compose runs the React Simulator, Django health and readiness checks, and the private Simulation API. PostgreSQL provides the existing schema and database guards, exact `NUMERIC(34,18)` observations, and support for the B2 local importer and atomic publication. Standalone Market-data REST APIs and broader Customer workflows remain planned.
+Docker Compose runs the React workspace and Django APIs, including health and
+readiness checks. PostgreSQL provides the schema and database guards, exact
+`NUMERIC(34,18)` observations, and B2 local import and atomic publication support.
+The public market endpoints under the Simulation API read through Market-data's
+publication, permitted-use and geographic controls.
 
 **Why PostgreSQL?** Accounts, goals and scenarios have relationships. Observations need source, metric, geography, period and release identities. Transactions and constraints matter when publishing a verified release or preserving a reproducible scenario. The [existing PostgreSQL architecture and Mermaid ERDs](docs/architecture/postgre/README.md) describe **69 canonical tables**, including framework tables and future extensions. That is a design inventory, not 69 implemented models. Spatial/PostGIS integration remains future work.
 
@@ -467,7 +533,7 @@ Create the local environment file once:
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Set separate local secrets for `POSTGRES_PASSWORD`, `DJANGO_SECRET_KEY` and `PGADMIN_DEFAULT_PASSWORD` before starting. Keep `.env` private. The example pgAdmin email is a local login identifier; update it if desired.
+The example contains local classroom defaults and works after copying or renaming it to `.env`. Keep the settings on your local machine.
 
 To start core services:
 
@@ -495,7 +561,52 @@ docker compose logs --tail=100 api migrate pgadmin
 
 The `migrate` job applies existing migrations after the database is healthy. It does not load the new SQL-ready files. pgAdmin registers the default `northstar` database/user; if those environment values change, update the registered connection as well.
 
+### Classroom account
+
+After starting the local stack with `DJANGO_DEBUG=true`, run this command once
+per database to create the fictional classroom workspace:
+
+```powershell
+docker compose exec -T api python manage.py seed_classroom_account
+```
+
+On the local sign-in page, select **Use classroom account** to open the saved
+scenarios for `CS3620_Profil_test`. Select **Lehi townhome: keep renting or buy**.
+The account has a completed
+profile, $24,000 in savings, and three saved projections that start with the
+same finances. Housing prices and loan terms are illustrative inputs.
+
 ### Which data Docker uses
+
+In local debug mode, **Housing Explorer → Install research data** detects the
+canonical import ledger and local table manifest. The example is available
+without an import at `http://localhost:5173/example`. Copy or rename
+`.env.example` to `.env` before starting the stack.
+
+The complete portable `data.zip` contains the `data/` directory, including
+the sealed table files and the evidence the importer needs. For a manual
+install, extract it at the project root and run the host command with Python
+3.11 or newer:
+
+```powershell
+python scripts/install_market_data.py
+```
+
+The classroom defaults include the complete ZIP's Drive file ID, size,
+checksum, and installer operator `CS3620_Profil_test`. The host helper uses
+the Drive link without an interactive Google login. If the ZIP changes, update
+its file ID, size and SHA-256 together.
+
+Start with `./scripts/start.ps1` on Windows. The script starts the installer
+when the operator is configured. With Bash, start the app and run
+`python scripts/install_market_data.py --serve` in a separate terminal.
+Sign in and choose **Download and install**
+or **Install local data** in Housing Explorer. The host helper needs at least
+40 GiB free after allowing for the download and extraction. Check the Docker
+Desktop backing drive if you moved it. Progress shows download bytes,
+verified files, and committed tables. Restarting the worker resumes an
+interrupted request. The import installs research data. Market history still
+depends on approved customer publications.
 
 - **`data/sql_ready/`** contains the canonical local export. The explicit `canonical-data` Compose profile mounts the data read-only for the canonical importer. The normal startup graph is database, migrations, API, and frontend.
 - **`market_import_drop/`** is the existing B2 compatibility bundle. The optional `market-sync` service mounts it read-only at `/imports`. Missing input is reported as `NO_INPUT` and an identical accepted bundle as `NOOP`.
@@ -531,6 +642,9 @@ python -B data_pipeline/consolidate.py validate
 The last command validates local table files without importing PostgreSQL. Pipeline setup and tests are documented in [`data_pipeline/README.md`](data_pipeline/README.md); current importer operations are in [`IMPORTER.md`](backend/apps/market_data/IMPORTER.md). These commands are instructions, not claims that they were rerun for this README edit.
 
 ## 10. Documentation files
+
+- [Codex engineering framework](docs/ai/README.md) — skills, reviewer roles, quality commands and validation evidence.
+- [UI design system](docs/architecture/frontend/design-system/DESIGN_SYSTEM.md) — tokens, shared components and Builder adaptation.
 
 - [Current feature scope](docs/implementation/CURRENT_FEATURE_SCOPE.md) — the 22 retained conditional scenario specifications.
 - [Deferred features](docs/implementation/DEFERRED_FEATURES.md) — the 10 optional specifications and their re-entry gates.

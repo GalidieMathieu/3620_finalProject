@@ -1,5 +1,6 @@
 """Validated foundation models; generated from the v1 catalog plus v1.1 amendment."""
 from decimal import Decimal
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import F, Q
 from functools import partial
@@ -13,6 +14,7 @@ class Profile(FoundationModel):
     'One private onboarding/baseline preference record per existing auth user.'
     owner_user = models.OneToOneField('auth.User', on_delete=models.CASCADE, related_name='+', db_column='owner_user_id', db_index=False, primary_key=True)
     preferred_name = models.CharField(max_length=150, null=True, blank=True)
+    preferred_location = models.CharField(max_length=150, blank=True, default='', db_default='')
     base_currency = FixedCharField(max_length=3, db_default='USD', default='USD')
     timezone = models.CharField(max_length=100, db_default='America/Denver', default='America/Denver')
     primary_goal_code = models.CharField(max_length=60, null=True, blank=True)
@@ -116,6 +118,7 @@ class IncomeStream(FoundationModel):
     cadence = models.CharField(max_length=20, choices=(('weekly', 'weekly'), ('biweekly', 'biweekly'), ('semimonthly', 'semimonthly'), ('monthly', 'monthly'), ('quarterly', 'quarterly'), ('annual', 'annual'), ('one_off', 'one_off')))
     start_on = models.DateField()
     end_on = models.DateField(null=True, blank=True)
+    day_of_month = models.SmallIntegerField(null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(31)])
     is_active = models.BooleanField(db_default=True, default=True)
 
     class Meta:
@@ -128,6 +131,7 @@ class IncomeStream(FoundationModel):
             models.CheckConstraint(condition=Q(amount__isnull=True) | Q(amount__gte=0), name='ns_929dbd906828396f8e1'),
             models.CheckConstraint(condition=Q(currency__isnull=True) | Q(currency__regex=r'^[A-Z]{3}$'), name='ns_81a75265eaeeeb1ab88'),
             models.CheckConstraint(condition=Q(end_on__isnull=True) | Q(start_on__isnull=True) | Q(end_on__gte=F('start_on')), name='ns_3784ed4a2a2bb6209d1'),
+            models.CheckConstraint(condition=Q(day_of_month__isnull=True) | Q(cadence='monthly', day_of_month__range=(1, 31)), name='customer_income_monthly_day'),
         ]
         indexes = [
         ]
@@ -144,6 +148,7 @@ class Expense(FoundationModel):
     cadence = models.CharField(max_length=20, choices=(('weekly', 'weekly'), ('biweekly', 'biweekly'), ('semimonthly', 'semimonthly'), ('monthly', 'monthly'), ('quarterly', 'quarterly'), ('annual', 'annual'), ('one_off', 'one_off')))
     start_on = models.DateField()
     end_on = models.DateField(null=True, blank=True)
+    day_of_month = models.SmallIntegerField(null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(31)])
     essential = models.BooleanField(db_default=True, default=True)
 
     class Meta:
@@ -155,6 +160,7 @@ class Expense(FoundationModel):
             models.CheckConstraint(condition=Q(amount__isnull=True) | Q(amount__gte=0), name='ns_b1d5d470c6dc69d2647'),
             models.CheckConstraint(condition=Q(currency__isnull=True) | Q(currency__regex=r'^[A-Z]{3}$'), name='ns_9c9f2f168b77c2897c0'),
             models.CheckConstraint(condition=Q(end_on__isnull=True) | Q(start_on__isnull=True) | Q(end_on__gte=F('start_on')), name='ns_39cb382acdeac98c896'),
+            models.CheckConstraint(condition=Q(day_of_month__isnull=True) | Q(cadence='monthly', day_of_month__range=(1, 31)), name='customer_expense_monthly_day'),
         ]
         indexes = [
         ]
@@ -192,6 +198,9 @@ class Goal(FoundationModel):
     name = models.CharField(max_length=150)
     goal_kind = models.CharField(max_length=30, choices=(('emergency', 'emergency'), ('home_downpayment', 'home_downpayment'), ('retirement', 'retirement'), ('saving', 'saving'), ('debt', 'debt'), ('comparison', 'comparison'), ('other_documented', 'other_documented')))
     target_amount = models.DecimalField(max_digits=24, decimal_places=8, validators=[finite_decimal])
+    current_amount = models.DecimalField(
+        max_digits=24, decimal_places=8, null=True, blank=True, validators=[finite_decimal],
+    )
     currency = FixedCharField(max_length=3)
     target_on = models.DateField(null=True, blank=True)
     target_reserve_months = models.DecimalField(max_digits=10, decimal_places=4, validators=[finite_decimal], null=True, blank=True)
@@ -202,6 +211,7 @@ class Goal(FoundationModel):
     class Meta:
         db_table = 'customer_goal'
         constraints = [
+            models.CheckConstraint(condition=Q(current_amount__gte=0), name='customer_goal_current_amount_nonnegative'),
             models.UniqueConstraint(fields=['id', 'owner_user'], name='ns_cf875fe0a828f2f7811'),
             models.CheckConstraint(condition=Q(state__in=('active', 'paused', 'completed', 'archived')), name='ns_e1bc59a27f15cc12edf'),
             models.CheckConstraint(condition=Q(goal_kind__in=('emergency', 'home_downpayment', 'retirement', 'saving', 'debt', 'comparison', 'other_documented')), name='ns_db3b2b846aab4d94a6f'),

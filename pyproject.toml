@@ -1,0 +1,12 @@
+[tool.ruff]
+target-version = "py312"
+exclude = [".venv", "data", "market_import_drop", "_data_acquisition_staging"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.bandit]
+exclude_dirs = ["*/migrations/*", "*/tests/*"]
+# Synthetic test credentials are intentional. Runtime source remains fully scanned.
+# High-signal unsafe execution/deserialization and framework security patterns.
+tests = ["B102", "B103", "B104", "B105", "B106", "B107", "B301", "B302", "B303", "B307", "B308", "B312", "B324", "B501", "B502", "B503", "B506", "B611", "B701", "B702", "B703"]

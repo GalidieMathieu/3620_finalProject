@@ -75,6 +75,27 @@ class SimulationApiTests(TestCase):
         self.assertEqual(response.status_code, 201, response.content)
         return response.json()
 
+    def test_saved_comparison_persists_two_owned_frozen_runs(self):
+        common = config()
+        first = common.pop("scenario")
+        second = {"key": "later", "strategy": "scheduled", "purchase_month": 2, "home": house()}
+        payload = {**common, "name": "Housing choices", "labels": ["Rent", "Buy later"], "scenarios": [first, second]}
+        response = self.client.post(API + "comparisons/", payload, content_type="application/json")
+        self.assertEqual(response.status_code, 201, response.content)
+        path = f"{API}comparisons/{response.json()['id']}/"
+        response = self.client.get(path)
+        self.assertEqual(response.status_code, 200, response.content)
+        members = response.json()["members"]
+        self.assertEqual([member["scenario"]["name"] for member in members], ["Rent", "Buy later"])
+        self.assertEqual(members[0]["result"]["opening"], members[1]["result"]["opening"])
+        self.client.force_login(self.other)
+        self.assertEqual(self.client.get(path).status_code, 404)
+        self.assertEqual(self.client.delete(path).status_code, 404)
+        self.assertEqual(self.client.get(API + "comparisons/").json()["count"], 0)
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.delete(path).status_code, 204)
+        self.assertEqual(Scenario.objects.filter(owner_user=self.user).count(), 2)
+
     @override_settings(CSRF_TRUSTED_ORIGINS=["http://localhost:5173"])
     def test_session_and_csrf(self):
         client = APIClient(enforce_csrf_checks=True)

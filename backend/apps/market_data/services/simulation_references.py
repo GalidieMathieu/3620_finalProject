@@ -28,9 +28,11 @@ POLICY_CODES = {
 
 def direct_coverage(geography, as_of):
     if geography.level == "county":
+        external_code = geography.external_code
+        if geography.namespace == "census_county":
+            external_code = external_code.removeprefix("0500000US")
         return (
-            geography.namespace in COUNTY_NAMESPACES
-            and geography.external_code in COUNTIES,
+            geography.namespace in COUNTY_NAMESPACES and external_code in COUNTIES,
             None,
         )
     if geography.level not in {"city", "zip"}:

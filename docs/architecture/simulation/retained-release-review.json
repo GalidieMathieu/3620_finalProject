@@ -1,0 +1,301 @@
+{
+  "record_type": "customer-release-review-drafts",
+  "review_date": "2026-11-29",
+  "environment": "retained northstar_integration PostgreSQL database",
+  "publication_state": "unpublished",
+  "records": [
+    {
+      "dataset_code": "product_fred_cpiaucsl",
+      "release_id": "1127077376020826685",
+      "fingerprint": "820d4991abb62ad2f933cacc39d0d9bb0b448e4a078d612e11c1b121a9daf302",
+      "preparation_version": "northstar-offline-export/1.0.0",
+      "contract_version": "northstar-prepared-data/v1",
+      "manifest_sha256": "93797f515e5205fad126026a8caf289d57132e9eda6f5c9f10849d8493d21057",
+      "release_state": "validated",
+      "recorded_use_decisions": 0,
+      "raw_inputs": [
+        {
+          "artifact__sha256": "8556b710094027fa4724641d48be620cc37c04abfa15a0c496378cf1146c1549",
+          "artifact__retrieved_at": "2026-11-08 20:56:31.316518+00:00",
+          "source_origin_and_path": "https://fred.stlouisfed.org/graph/fredgraph.csv"
+        }
+      ],
+      "observations": 956,
+      "series": 1,
+      "first": "1947-01-01",
+      "last": "2026-09-01",
+      "technical_precheck": "technical_prechecks_pass",
+      "proposed_use": [
+        "customer benchmark history",
+        "historical inflation assumptions",
+        "forecast evaluation where data support it"
+      ],
+      "required_evidence": [
+        "Record review of the intended distribution and applicable FRED conditions for the held BLS series, including BLS and FRED attribution"
+      ],
+      "rights_source_documents": [
+        "https://www.bls.gov/bls/linksite.htm",
+        "https://fred.stlouisfed.org/legal/"
+      ],
+      "decision": "pending",
+      "reviewer": null,
+      "approved_at": null
+    },
+    {
+      "dataset_code": "product_fred_mortgage30us",
+      "release_id": "1127077376020826686",
+      "fingerprint": "133682d42616cac79f81d56a8b8d289b2a5464c393a6667c7a82ebee54c97aa3",
+      "preparation_version": "northstar-offline-export/1.0.0",
+      "contract_version": "northstar-prepared-data/v1",
+      "manifest_sha256": "93797f515e5205fad126026a8caf289d57132e9eda6f5c9f10849d8493d21057",
+      "release_state": "validated",
+      "recorded_use_decisions": 0,
+      "raw_inputs": [
+        {
+          "artifact__sha256": "ad70dc8ffe5ac59efc5c597b34edeb0c644a378c5734c0923a9a512c27c6b2b7",
+          "artifact__retrieved_at": "2026-11-08 20:56:30.791718+00:00",
+          "source_origin_and_path": "https://fred.stlouisfed.org/graph/fredgraph.csv"
+        }
+      ],
+      "observations": 2902,
+      "series": 1,
+      "first": "1971-04-02",
+      "last": "2026-11-05",
+      "technical_precheck": "technical_prechecks_pass",
+      "proposed_use": [
+        "customer mortgage-rate benchmark history"
+      ],
+      "required_evidence": [
+        "Record applicable Freddie Mac permission for Northstar's intended use and attribution through FRED"
+      ],
+      "rights_source_documents": [
+        "https://fred.stlouisfed.org/series/MORTGAGE30US",
+        "https://fred.stlouisfed.org/legal/"
+      ],
+      "decision": "pending",
+      "reviewer": null,
+      "approved_at": null
+    },
+    {
+      "dataset_code": "product_zillow_zhvi_city_uc_sfrcondo_tier_0_33_0_67_sm_sa_month",
+      "release_id": "1127077376020826687",
+      "fingerprint": "2c47dedd39086561d4bcfd389aadff6be62c5a7a362cd2aef268bedb9f14c01f",
+      "preparation_version": "northstar-offline-export/1.0.0",
+      "contract_version": "northstar-prepared-data/v1",
+      "manifest_sha256": "93797f515e5205fad126026a8caf289d57132e9eda6f5c9f10849d8493d21057",
+      "release_state": "validated",
+      "recorded_use_decisions": 0,
+      "raw_inputs": [
+        {
+          "artifact__sha256": "26287807c5391663ee8477363e11cc8505d4a88f841f33cac92ef0107818b9af",
+          "artifact__retrieved_at": "2026-11-08 20:56:09.209544+00:00",
+          "source_origin_and_path": "https://files.zillowstatic.com/research/public_csvs/zhvi/City_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv"
+        }
+      ],
+      "observations": 18895,
+      "series": 61,
+      "first": "2000-01-31",
+      "last": "2026-09-30",
+      "technical_precheck": "The release has no supported series with reviewed display geography.",
+      "proposed_use": [
+        "customer series display and observed-history API",
+        "historical growth assumptions",
+        "forecast evaluation where data support it"
+      ],
+      "required_evidence": [
+        "Confirm rights covering the intended API display, derived values, forecast use and attribution",
+        "Provide reviewed provider-to-UGRC aggregate area evidence for the exact series geography and release vintage"
+      ],
+      "rights_source_documents": [
+        "https://www.zillowgroup.com/developers/api/public-data/real-estate-metrics/",
+        "https://www.zillow.com/corporate/terms-of-use/"
+      ],
+      "decision": "pending",
+      "reviewer": null,
+      "approved_at": null
+    },
+    {
+      "dataset_code": "product_zillow_zhvi_zip_uc_sfrcondo_tier_0_33_0_67_sm_sa_month",
+      "release_id": "1127077376020826688",
+      "fingerprint": "8fc242f7b13c241fab5fc6d20d3f7cc311c0ee6f78dafd3f4d2c01554a1e1d09",
+      "preparation_version": "northstar-offline-export/1.0.0",
+      "contract_version": "northstar-prepared-data/v1",
+      "manifest_sha256": "93797f515e5205fad126026a8caf289d57132e9eda6f5c9f10849d8493d21057",
+      "release_state": "validated",
+      "recorded_use_decisions": 0,
+      "raw_inputs": [
+        {
+          "artifact__sha256": "7aa96670b013ea0ca57efd7da300faa0a2fca914f7c9bf3bc517649635167d0a",
+          "artifact__retrieved_at": "2026-11-08 20:56:18.250853+00:00",
+          "source_origin_and_path": "https://files.zillowstatic.com/research/public_csvs/zhvi/Zip_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv"
+        }
+      ],
+      "observations": 25304,
+      "series": 88,
+      "first": "2000-01-31",
+      "last": "2026-09-30",
+      "technical_precheck": "The release has no supported series with reviewed display geography.",
+      "proposed_use": [
+        "customer series display and observed-history API",
+        "historical growth assumptions",
+        "forecast evaluation where data support it"
+      ],
+      "required_evidence": [
+        "Confirm rights covering the intended API display, derived values, forecast use and attribution",
+        "Provide reviewed provider-to-UGRC aggregate area evidence for the exact series geography and release vintage"
+      ],
+      "rights_source_documents": [
+        "https://www.zillowgroup.com/developers/api/public-data/real-estate-metrics/",
+        "https://www.zillow.com/corporate/terms-of-use/"
+      ],
+      "decision": "pending",
+      "reviewer": null,
+      "approved_at": null
+    },
+    {
+      "dataset_code": "product_zillow_zori_city_uc_sfrcondomfr_sm_month",
+      "release_id": "1127077376020826689",
+      "fingerprint": "a94d89cba5a789bba6f79cf65b3e21a3f4a5c7d982341b91b21eda228a856556",
+      "preparation_version": "northstar-offline-export/1.0.0",
+      "contract_version": "northstar-prepared-data/v1",
+      "manifest_sha256": "93797f515e5205fad126026a8caf289d57132e9eda6f5c9f10849d8493d21057",
+      "release_state": "validated",
+      "recorded_use_decisions": 0,
+      "raw_inputs": [
+        {
+          "artifact__sha256": "7842d83fc2871717b64a3f5c3b98ddb6310b516448c9da822e3d3260aa917e73",
+          "artifact__retrieved_at": "2026-11-08 20:56:20.353888+00:00",
+          "source_origin_and_path": "https://files.zillowstatic.com/research/public_csvs/zori/City_zori_uc_sfrcondomfr_sm_month.csv"
+        }
+      ],
+      "observations": 2498,
+      "series": 45,
+      "first": "2015-01-31",
+      "last": "2026-09-30",
+      "technical_precheck": "The release has no supported series with reviewed display geography.",
+      "proposed_use": [
+        "customer series display and observed-history API",
+        "historical growth assumptions",
+        "forecast evaluation where data support it"
+      ],
+      "required_evidence": [
+        "Confirm rights covering the intended API display, derived values, forecast use and attribution",
+        "Provide reviewed provider-to-UGRC aggregate area evidence for the exact series geography and release vintage"
+      ],
+      "rights_source_documents": [
+        "https://www.zillowgroup.com/developers/api/public-data/real-estate-metrics/",
+        "https://www.zillow.com/corporate/terms-of-use/"
+      ],
+      "decision": "pending",
+      "reviewer": null,
+      "approved_at": null
+    },
+    {
+      "dataset_code": "product_zillow_zori_zip_uc_sfrcondomfr_sm_month",
+      "release_id": "1127077376020826690",
+      "fingerprint": "58aa229f7619bf73c8030ac0a1de3332746a0d9242e909077ce6517594f5be29",
+      "preparation_version": "northstar-offline-export/1.0.0",
+      "contract_version": "northstar-prepared-data/v1",
+      "manifest_sha256": "93797f515e5205fad126026a8caf289d57132e9eda6f5c9f10849d8493d21057",
+      "release_state": "validated",
+      "recorded_use_decisions": 0,
+      "raw_inputs": [
+        {
+          "artifact__sha256": "dbfa71e2fa1e96daf0310bb035d75cfa7968ab489c75ea593eb374eb08e96337",
+          "artifact__retrieved_at": "2026-11-08 20:56:21.728801+00:00",
+          "source_origin_and_path": "https://files.zillowstatic.com/research/public_csvs/zori/Zip_zori_uc_sfrcondomfr_sm_month.csv"
+        }
+      ],
+      "observations": 3561,
+      "series": 72,
+      "first": "2016-04-30",
+      "last": "2026-09-30",
+      "technical_precheck": "The release has no supported series with reviewed display geography.",
+      "proposed_use": [
+        "customer series display and observed-history API",
+        "historical growth assumptions",
+        "forecast evaluation where data support it"
+      ],
+      "required_evidence": [
+        "Confirm rights covering the intended API display, derived values, forecast use and attribution",
+        "Provide reviewed provider-to-UGRC aggregate area evidence for the exact series geography and release vintage"
+      ],
+      "rights_source_documents": [
+        "https://www.zillowgroup.com/developers/api/public-data/real-estate-metrics/",
+        "https://www.zillow.com/corporate/terms-of-use/"
+      ],
+      "decision": "pending",
+      "reviewer": null,
+      "approved_at": null
+    },
+    {
+      "dataset_code": "product_acs_2024_5year_four_full_counties",
+      "release_id": "1127077376020826691",
+      "fingerprint": "a0be667b5437ac682f9a3fb6a379115073768611ea54ad99cfb7ffc96d7a7988",
+      "preparation_version": "northstar-offline-export/1.0.0",
+      "contract_version": "northstar-prepared-data/v1",
+      "manifest_sha256": "93797f515e5205fad126026a8caf289d57132e9eda6f5c9f10849d8493d21057",
+      "release_state": "validated",
+      "recorded_use_decisions": 0,
+      "raw_inputs": [
+        {
+          "artifact__sha256": "3c1fe508d173dafd7a5f9faec74dc35b259531d6eb9765fbc1ff1ec94a3395e9",
+          "artifact__retrieved_at": "2026-11-08 20:53:40.348817+00:00",
+          "source_origin_and_path": "https://api.census.gov/data/2024/acs/acs5/profile"
+        }
+      ],
+      "observations": 24,
+      "series": 24,
+      "first": "2024-12-31",
+      "last": "2024-12-31",
+      "technical_precheck": "technical_prechecks_pass",
+      "proposed_use": [
+        "regional income context"
+      ],
+      "required_evidence": [
+        "Record approval for Census regional-income context and source attribution"
+      ],
+      "rights_source_documents": [
+        "https://www.census.gov/about/policies/citation.html"
+      ],
+      "decision": "pending",
+      "reviewer": null,
+      "approved_at": null
+    },
+    {
+      "dataset_code": "product_acs_2024_5year_northstar_places",
+      "release_id": "1127077376020826692",
+      "fingerprint": "89ae6858c142e2bbef7dbb01b7eccf54ed25e5f659876ff0cab6a5564a57f1e9",
+      "preparation_version": "northstar-offline-export/1.0.0",
+      "contract_version": "northstar-prepared-data/v1",
+      "manifest_sha256": "93797f515e5205fad126026a8caf289d57132e9eda6f5c9f10849d8493d21057",
+      "release_state": "validated",
+      "recorded_use_decisions": 0,
+      "raw_inputs": [
+        {
+          "artifact__sha256": "50670f8194081a5aca2dc0add86c0716de2b26b77c022f7909abe779e6471b98",
+          "artifact__retrieved_at": "2026-11-08 20:53:40.863575+00:00",
+          "source_origin_and_path": "https://api.census.gov/data/2024/acs/acs5/profile"
+        }
+      ],
+      "observations": 403,
+      "series": 403,
+      "first": "2024-12-31",
+      "last": "2024-12-31",
+      "technical_precheck": "The release has no supported series with reviewed display geography.",
+      "proposed_use": [
+        "regional income context"
+      ],
+      "required_evidence": [
+        "Record approval for Census regional-income context and source attribution",
+        "Review a permitted exact Census place geography for customer display"
+      ],
+      "rights_source_documents": [
+        "https://www.census.gov/about/policies/citation.html"
+      ],
+      "decision": "pending",
+      "reviewer": null,
+      "approved_at": null
+    }
+  ]
+}

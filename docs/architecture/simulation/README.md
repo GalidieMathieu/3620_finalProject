@@ -2,7 +2,7 @@
 
 Northstar's simulation API projects a household's finances month by month in USD. The calculation engine accepts a validated snapshot and computes each alternative independently. A comparison supplies one shared household, start date, horizon, and set of growth assumptions. React renders the returned timelines and tradeoffs.
 
-See the [implementation and verification report](VERIFICATION.md), [dataset utilization](DATASET_UTILIZATION.md), [publication decision log and geographic audit](PUBLICATION_DECISION_LOG.md), and [React integration handoff](FRONTEND_INTEGRATION.md).
+See the [retained database migration and market integration report](RETAINED_MARKET_INTEGRATION.md), [implementation and verification report](VERIFICATION.md), [dataset utilization](DATASET_UTILIZATION.md), [publication decision log and geographic audit](PUBLICATION_DECISION_LOG.md), and [React integration handoff](FRONTEND_INTEGRATION.md).
 
 ## Repository integration
 
@@ -31,6 +31,7 @@ Set `horizon_months` from 1 through 600. Start on the first of a calendar month.
 | Rent then buy, saving or investing while waiting | `scheduled` with `purchase_month` and an allocation strategy. An explicit investment-to-cash transfer can fund the purchase |
 | Buy when funds and constraints permit | `when_ready`, funded down-payment allocations, and a home configuration |
 | Compare purchase dates | The purchase-timing endpoint projects each candidate independently from the same opening snapshot |
+| Estimate a buy-now price from the starting budget | `POST affordability/` takes `baseline`, `home` with fixed dollar costs and financing terms, and `constraints`. It returns the highest feasible price to the cent, or the reasons the opening budget cannot support a purchase. Apply the price to a Buy now scenario to save its inputs and run. |
 | Compare down payments, terms, and rates | The comparison endpoint accepts multiple home configurations on one baseline |
 | Save versus invest, accelerate debt, build reserves, fund goals | `allocate` with ordered allocation rules and optional caps |
 | Change income, expenses, rent, or contributions | Dated events can replace monthly amounts or allocation rules |

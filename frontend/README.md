@@ -18,6 +18,12 @@ npm run typecheck
 npm run build
 ```
 
+Engineering checks: `npm run check`; browser interaction/accessibility tests:
+`npm run test:browser` after `npx playwright install chromium`. The development
+component gallery is `/__components`; production builds exclude it. See the
+[design system](../docs/architecture/frontend/design-system/DESIGN_SYSTEM.md) and
+[quality commands](../docs/ai/CODE_QUALITY.md).
+
 The Compose development frontend serves on port 5173 and forwards `/api` to
 `http://api:8000`. For a host-only development frontend, set
 `NORTHSTAR_API_PROXY_TARGET` to the URL of an already running Django API.

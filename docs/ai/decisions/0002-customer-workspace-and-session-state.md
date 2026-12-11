@@ -1,0 +1,13 @@
+# ADR 0002 — Customer workspace and session state
+
+Date 2026-11-29. Status accepted for the local full-stack implementation.
+
+Northstar uses Django's existing, case-sensitive username identifier and server-managed session. Recovery requires the username and its attached email. Existing Django records can share an email address, so registration and recovery rely on the database's username uniqueness constraint. Registration and initialization of the private profile commit together. Recovery links use a configured public origin and a browser fragment. Django rotates credentials and verifies signed, expiring password reset tokens. Production requires HTTPS and a shared edge rate limit.
+
+Customer owns role-free profile fields, household records and a dated, USD-only dashboard. The existing bounded profile JSON persists the onboarding position and default projection horizon under namespaced keys. Migration 0005 adds an optional manually reported goal balance and a free-text location to the existing Customer tables. A customer's free-text location grants no market-data eligibility.
+
+The dashboard uses annual cadence factors divided by twelve and shows recorded cash flow at the profile's local date. Latest balance selection orders by date, then statement, manual entry and estimate. Debt balances use positive amounts owed; ambiguous older negative debt balances remain stored and excluded from the partial valuation. The Simulator starts in the next month from a dated Customer snapshot. It rounds money to cents for the engine and asks for manual debt reconciliation when recorded expense rows cannot be matched to imported liabilities. Goal progress is not credited as extra household cash.
+
+TanStack Query manages server state in memory. The authenticated owner scopes Customer and saved-plan query keys. Requests initiated from an authenticated workspace carry its expected user ID and Django still derives authorization from the session. Calculations use explicit mutations. The app keeps editable inputs and submitted configurations separate. Saving recomputes the submitted configuration and seals the effective inputs and result then available. Saved comparisons refer to ordered, frozen runs through the existing Comparison and ComparisonItem models.
+
+Self-service erasure is restricted to the current authenticated account with its current password. Customer coordinates the operation, and Simulation deletes the owner's private snapshots through its existing transaction-local guard. Accounts with external evidence or administrator privileges require assisted handling. Shared market releases and provenance remain under Market-data ownership.

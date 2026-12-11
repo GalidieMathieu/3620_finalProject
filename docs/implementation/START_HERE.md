@@ -1,5 +1,12 @@
 # Northstar — Implementation entry point
 
+**Current scope (2026-11-29):** [root instructions](../../AGENTS.md) supersede
+the historical phase restrictions below. Simulation backend/integration work is
+authorized; the engineering-framework assignment additionally permits Codex tooling,
+quality gates and a limited shared UI foundation. Use [engineering workflows](../ai/README.md)
+and [Simulation interfaces](../architecture/simulation/README.md). Earlier prompts
+remain historical records and do not require repeating completed preparation.
+
 **2026-11-14 owner-authorized update:** offline data consolidation and the
 PostgreSQL table-file handoff supersede the old D2-only storage restrictions below.
 Use `../../data/README.md`, `../data/POSTGRESQL_HANDOFF.md` and

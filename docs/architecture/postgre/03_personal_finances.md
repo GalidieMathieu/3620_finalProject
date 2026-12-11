@@ -42,6 +42,7 @@ erDiagram
         string label
         string category_code
         decimal amount
+        smallint day_of_month
     }
     customer_financial_account {
         bigint id PK
@@ -55,6 +56,7 @@ erDiagram
         integer owner_user_id FK
         string label
         decimal amount
+        smallint day_of_month
         string currency
     }
     customer_liability_terms {

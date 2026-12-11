@@ -43,3 +43,5 @@ venv/
 Thumbs.db
 .vscode/.history/
 *.tsbuildinfo
+/frontend/test-results/
+/frontend/playwright-report/

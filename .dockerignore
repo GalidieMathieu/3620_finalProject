@@ -41,6 +41,10 @@
 **/node_modules/**
 **/dist/
 **/dist/**
+**/test-results/
+**/test-results/**
+**/playwright-report/
+**/playwright-report/**
 **/*.tsbuildinfo
 **/.env
 **/.env.*

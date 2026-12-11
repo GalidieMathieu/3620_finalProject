@@ -137,7 +137,7 @@ class MarketDataQueryService:
                 return release, record.activated_at, permission
         return None
 
-    def get_available_series(self, kind, as_of, *, geography_id=None, after=0):
+    def get_available_series(self, kind, as_of, *, geography_id=None, after=0, area=None):
         cutoff = min(day_cutoff(as_of), timezone.now())
         publications = PublicationEvent.objects.filter(activated_at__lte=cutoff)
         if not publications.exists():
@@ -181,6 +181,8 @@ class MarketDataQueryService:
             if (
                 snapshot
                 and target
+                and (not area or area.casefold() in target.name.casefold()
+                     or area.casefold() == target.external_code.casefold())
                 and (
                     geography_id is None
                     or kind in NATIONAL

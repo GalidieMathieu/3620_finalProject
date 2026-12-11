@@ -1,19 +1,15 @@
 """Private DRF endpoints for live calculations and sealed configurations."""
 
-from io import BytesIO
-
 from django.db.models import OuterRef, Subquery
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from rest_framework.authentication import SessionAuthentication
-from rest_framework.exceptions import ParseError
 from rest_framework.pagination import PageNumberPagination
-from rest_framework.parsers import JSONParser
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle
+from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 from rest_framework.views import APIView
 
+from apps.bounded_json import BoundedJSONParser
 from apps.market_data.services.analytics import (
     compare_monthly_levels,
     historical_rates,
@@ -22,10 +18,13 @@ from apps.market_data.services.analytics import (
 from apps.market_data.services.forecast_artifacts import read_forecast
 from apps.market_data.services.query import MarketDataQueryService, day_cutoff
 from apps.market_data.services.simulation_references import METRICS
+from apps.session_authentication import WorkspaceSessionAuthentication
 
 from . import services
-from .models import Revision
+from .affordability import estimate
+from .models import Comparison, Revision
 from .serializers import (
+    AffordabilityInput,
     ComparisonInput,
     DuplicateInput,
     MarketDiscovery,
@@ -33,6 +32,7 @@ from .serializers import (
     MarketLatest,
     MarketWindow,
     SavedInput,
+    SavedComparisonInput,
     SavedPatch,
     SensitivityInput,
     SimulationInput,
@@ -41,22 +41,19 @@ from .serializers import (
 )
 
 
-class BoundedJSONParser(JSONParser):
-    def parse(self, stream, media_type=None, parser_context=None):
-        limit = 512 * 1024
-        body = stream.read(limit + 1)
-        if len(body) > limit:
-            raise ParseError("Simulation JSON exceeds 512 KiB.")
-        try:
-            return super().parse(BytesIO(body), media_type, parser_context)
-        except RecursionError as error:
-            raise ParseError("Simulation JSON is nested too deeply.") from error
+class SimulationWriteThrottle(UserRateThrottle):
+    scope = "simulation_write"
+    rate = "40/minute"
+
+    def allow_request(self, request, view):
+        return request.method in ("GET", "HEAD", "OPTIONS") or super().allow_request(request, view)
 
 
 class PrivateView(APIView):
-    authentication_classes = [SessionAuthentication]
+    authentication_classes = [WorkspaceSessionAuthentication]
     permission_classes = [IsAuthenticated]
     parser_classes = [BoundedJSONParser]
+    throttle_classes = [SimulationWriteThrottle]
 
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)
@@ -90,6 +87,11 @@ class Compare(PrivateView):
 class PurchaseTiming(PrivateView):
     def post(self, request):
         return calculated(services.purchase_timing(payload(TimingInput, request)))
+
+
+class Affordability(PrivateView):
+    def post(self, request):
+        return calculated(estimate(**payload(AffordabilityInput, request)))
 
 
 class Sensitivity(PrivateView):
@@ -204,6 +206,27 @@ class HistoricalMarket(PublicMarketView):
 
 class ScenarioPage(PageNumberPagination):
     page_size = 25
+
+
+class SavedComparisons(PrivateView):
+    def get(self, request):
+        records = Comparison.objects.filter(owner_user=request.user).order_by("-created_at", "-pk")
+        pagination = ScenarioPage()
+        page = pagination.paginate_queryset(records.values("id", "name", "created_at"), request, view=self)
+        return pagination.get_paginated_response(services.frozen(page))
+
+    def post(self, request):
+        record = services.save_comparison(request.user, payload(SavedComparisonInput, request))
+        return calculated({"id": record.pk, "name": record.name}, status=201)
+
+
+class SavedComparisonDetail(PrivateView):
+    def get(self, request, pk):
+        return calculated(services.describe_comparison(request.user, pk))
+
+    def delete(self, request, pk):
+        get_object_or_404(Comparison, owner_user=request.user, pk=pk).delete()
+        return Response(status=204)
 
 
 class ScenarioList(PrivateView):

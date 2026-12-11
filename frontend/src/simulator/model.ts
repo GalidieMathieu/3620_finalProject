@@ -24,15 +24,26 @@ export type Home = Partial<{
 }>;
 export type Constraints = { emergency_minimum: string; minimum_cash: string; minimum_monthly_surplus: string; maximum_dti?: string };
 export type ReferenceKind = 'home_value' | 'rent' | 'mortgage' | 'inflation' | 'regional_income';
-export type Selector = { kind: ReferenceKind; series_id: number };
+export type Selector = { kind: ReferenceKind; series_id: number | string };
 export type Scenario = {
   key: string; strategy: Strategy; home?: Home; purchase_month?: number;
   allocations: Allocation[]; events: PlannedEvent[]; constraints: Constraints;
-  geography_id?: number; references: Selector[];
+  geography_id?: number | string; references: Selector[];
 };
 export type Plan = { start_period: string; horizon_months: number; baseline: Baseline; growth: Growth };
 export type Configuration = Plan & { scenario: Scenario };
 export type DisplayScenario = { name: string; inputs: Scenario };
+export function blankPlan(horizon_months = 60): Plan {
+  const now = new Date();
+  return {
+    start_period: now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-01',
+    horizon_months,
+    baseline: { income: [{ amount: '', frequency: 'monthly' }], cash: '', rent: '',
+      essential_expenses: '', discretionary_expenses: '', emergency: '0', down_payment: '0',
+      investments: '0', restricted_investments: '0', debts: [], goals: [] },
+    growth: { savings: '0', investment: '0', inflation: '0', rent: '0', home_value: '0' },
+  };
+}
 export const strategyLabels: Record<Strategy, string> = {
   rent: 'Continue renting', buy: 'Buy now', scheduled: 'Buy in a future month',
   when_ready: 'Buy when feasible', allocate: 'Allocate monthly surplus',
@@ -109,7 +120,7 @@ export function configure(plan: Plan, scenario: Scenario): Configuration {
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const cents = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 });
 export const currency = (value?: string | number | null, precise = false) =>
-  value == null ? '—' : (precise ? cents : dollars).format(Number(value));
+  value == null ? '—' : (precise ? cents : dollars).format(value as number);
 export const percent = (value?: string | null) =>
   value == null ? '—' : new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 }).format(Number(value));
 export const periodLabel = (date: string, short = false) =>

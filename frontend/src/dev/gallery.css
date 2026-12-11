@@ -1,0 +1,10 @@
+.gallery {
+  max-width: 70rem;
+  display: grid;
+  gap: var(--space-6);
+}
+.gallery-section {
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+}

@@ -2,7 +2,8 @@ from datetime import date
 from decimal import Decimal as D
 from unittest import TestCase
 
-from apps.simulation.engine import simulate
+from apps.simulation.affordability import estimate
+from apps.simulation.engine import Ledger, purchase, simulate
 from apps.simulation.finance import Loan, loan_payment, monthly_pay
 
 ZERO = D("0.00")
@@ -12,6 +13,23 @@ GROWTH = dict.fromkeys(
 CONSTRAINTS = dict.fromkeys(
     ("emergency_minimum", "minimum_cash", "minimum_monthly_surplus"), ZERO
 )
+
+
+class AffordabilityTests(TestCase):
+    def test_budget_matches_purchase_boundary_and_respects_rate_and_cash(self):
+        baseline = configuration()["baseline"]
+        terms = home(apr=D("0.065"), monthly_pmi=D("120"))
+        limits = {**CONSTRAINTS, "minimum_monthly_surplus": D("400"), "minimum_cash": D("8000")}
+        result = estimate(baseline, terms, limits)
+        price = result["maximum_price"]
+        self.assertGreater(price, terms["down_payment"])
+        self.assertEqual(result["purchase"]["status"], "feasible")
+        self.assertEqual(result["purchase"]["required_cash"], D("26000.00"))
+        self.assertEqual(purchase(Ledger(baseline), terms, limits, price + D(".01"), 1)["status"], "not_feasible")
+        self.assertLess(estimate(baseline, {**terms, "apr": D("0.075")}, limits)["maximum_price"], price)
+        blocked = estimate({**baseline, "cash": D("1000")}, terms, limits)
+        self.assertIsNone(blocked["maximum_price"])
+        self.assertIn("upfront_cash_shortfall", blocked["purchase"]["warnings"])
 
 
 def configuration(months=12, strategy="rent", **overrides):

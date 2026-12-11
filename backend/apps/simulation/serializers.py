@@ -6,6 +6,7 @@ from decimal import Decimal
 from rest_framework import serializers
 
 from apps.market_data.services.simulation_references import METRICS
+from .engine import HOME_COSTS
 from .finance import PAYMENTS_PER_YEAR
 
 SCHEMA_VERSION = "northstar-simulation/v1"
@@ -524,6 +525,23 @@ class SimulationInput(CommonInput):
         return data
 
 
+class AffordabilityInput(StrictSerializer):
+    baseline = Household()
+    home = Home()
+    constraints = Constraints()
+
+    def validate(self, data):
+        if data["baseline"].get("owned_primary"):
+            raise serializers.ValidationError({"baseline": "Use this estimate for a household without an existing primary home."})
+        required = {"down_payment", "closing_costs", "apr", "term_months", *HOME_COSTS}
+        missing = required.difference(data["home"])
+        if missing:
+            raise serializers.ValidationError({"home": {key: "Enter an amount, including zero if it applies." for key in sorted(missing)}})
+        if "maximum_dti" in data["constraints"] and not any(pay["amount"] for pay in data["baseline"].get("gross_income", ())):
+            raise serializers.ValidationError({"baseline": {"gross_income": "Enter gross income to use a debt-to-income limit."}})
+        return data
+
+
 class ComparisonInput(CommonInput):
     scenarios = ScenarioInput(many=True, min_length=2, max_length=10)
 
@@ -541,6 +559,17 @@ class ComparisonInput(CommonInput):
         for scenario in data["scenarios"]:
             self.validate_strategy(scenario, data)
         return data
+
+
+class SavedComparisonInput(ComparisonInput):
+    name = serializers.CharField(max_length=150)
+    labels = serializers.ListField(child=serializers.CharField(max_length=150), min_length=2, max_length=10)
+
+    def validate(self, data):
+        validated = super().validate(data)
+        if len(validated["labels"]) != len(validated["scenarios"]):
+            raise serializers.ValidationError({"labels": "Supply one label per scenario."})
+        return validated
 
 
 class TimingInput(CommonInput):
@@ -666,6 +695,7 @@ class MarketDiscovery(StrictSerializer):
     )
     as_of = serializers.DateField(required=False)
     after = serializers.IntegerField(min_value=0, max_value=2**63 - 1, default=0)
+    area = serializers.CharField(max_length=100, required=False)
 
 
 class MarketLatest(Reference):

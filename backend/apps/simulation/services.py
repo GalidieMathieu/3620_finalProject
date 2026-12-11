@@ -6,6 +6,7 @@ from datetime import date, timedelta
 from decimal import Decimal, localcontext
 from pathlib import Path
 
+from django.contrib.auth import get_user_model
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import connection, transaction
 from django.db.models.deletion import ProtectedError
@@ -21,7 +22,7 @@ from apps.market_data.services.forecast_artifacts import read_forecast
 from apps.market_data.services.query import MarketDataQueryService, day_cutoff
 
 from .engine import CONVENTIONS_VERSION, ENGINE_VERSION, simulate
-from .models import MarketInput, Revision, Run, Scenario
+from .models import Comparison, ComparisonItem, MarketInput, Revision, RuleEvidence, Run, Scenario
 
 
 class Conflict(APIException):
@@ -520,6 +521,7 @@ def describe(scenario, revision, run):
 
 @transaction.atomic
 def save_scenario(owner, name, configuration, references=None):
+    lock_owner(owner)
     pins = resolve(configuration) if references is None else references
     if references is not None:
         release_ids = {
@@ -550,6 +552,7 @@ def save_scenario(owner, name, configuration, references=None):
 
 @transaction.atomic
 def edit_scenario(owner, pk, *, name=None, configuration=None):
+    lock_owner(owner)
     scenario = get_object_or_404(owned_scenarios(owner).select_for_update(), pk=pk)
     previous = latest_revision(scenario)
     if name is not None:
@@ -601,20 +604,79 @@ def replay(revision):
     return calculate(configuration, pins)
 
 
+def lock_owner(owner):
+    get_object_or_404(get_user_model().objects.select_for_update(), pk=owner.pk, is_active=True)
+
+
+@transaction.atomic
+def save_comparison(owner, data):
+    lock_owner(owner)
+    common = {key: value for key, value in data.items() if key not in ("name", "labels", "scenarios")}
+    record = Comparison.objects.create(
+        owner_user=owner, name=data["name"], comparison_policy_version="equal-start/1",
+        compatibility_summary={"same_opening_resources": True, "same_start_period": True, "same_horizon": True},
+    )
+    for position, (label, scenario) in enumerate(zip(data["labels"], data["scenarios"])):
+        member = save_scenario(owner, label, {**common, "scenario": scenario})
+        ComparisonItem.objects.create(
+            owner_user=owner, comparison=record, run_id=member["run_id"],
+            role="baseline" if position == 0 else "alternative", display_order=position,
+        )
+    return record
+
+
+def describe_comparison(owner, pk):
+    comparison = get_object_or_404(Comparison, owner_user=owner, pk=pk)
+    members = ComparisonItem.objects.filter(
+        comparison=comparison, owner_user=owner, run__owner_user=owner,
+        run__revision__owner_user=owner, run__revision__scenario__owner_user=owner,
+    ).select_related("run__revision__scenario").order_by("display_order")[:11]
+    results = []
+    for item in members:
+        run = item.run
+        if (
+            run.status != "succeeded" or run.result_snapshot is None
+            or run.configuration_sha256 != run.revision.input_sha256
+        ):
+            raise Conflict("A saved comparison member does not have a verified result snapshot.")
+        results.append({
+            "scenario": describe(run.revision.scenario, run.revision, run),
+            "result": run.result_snapshot,
+        })
+    if not 2 <= len(results) <= 10:
+        raise Conflict("This saved comparison has an unsupported member count.")
+    return {"id": comparison.pk, "name": comparison.name, "members": results}
+
+
+def erase_with_snapshot_guards(delete):
+    with transaction.atomic(), connection.cursor() as cursor:
+        cursor.execute("SELECT current_setting('northstar.owner_erasure', true)")
+        previous = cursor.fetchone()[0]
+        cursor.execute("SELECT set_config('northstar.owner_erasure', 'true', true)")
+        delete()
+        cursor.execute(
+            "SELECT set_config('northstar.owner_erasure', %s, true)",
+            [previous or ""],
+        )
+
+
 @transaction.atomic
 def erase_scenario(owner, pk):
+    lock_owner(owner)
     scenario = get_object_or_404(owned_scenarios(owner).select_for_update(), pk=pk)
     try:
-        with transaction.atomic(), connection.cursor() as cursor:
-            cursor.execute("SELECT current_setting('northstar.owner_erasure', true)")
-            previous = cursor.fetchone()[0]
-            cursor.execute("SELECT set_config('northstar.owner_erasure', 'true', true)")
-            scenario.delete()
-            cursor.execute(
-                "SELECT set_config('northstar.owner_erasure', %s, true)",
-                [previous or ""],
-            )
+        erase_with_snapshot_guards(scenario.delete)
     except ProtectedError as error:
         raise Conflict(
             "Remove dependent saved comparisons before deleting this scenario."
         ) from error
+
+
+def erase_owner_data(owner):
+    """Remove private dependents that protect runs or Customer evidence."""
+    def delete():
+        Comparison.objects.filter(owner_user=owner).delete()
+        RuleEvidence.objects.filter(owner_user=owner).delete()
+        Scenario.objects.filter(owner_user=owner).delete()
+
+    erase_with_snapshot_guards(delete)

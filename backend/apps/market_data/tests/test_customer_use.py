@@ -34,6 +34,28 @@ from apps.market_data.tests.helpers import (
 
 
 class CustomerUseTests(TestCase):
+    def test_fully_qualified_census_ids_cover_only_approved_whole_counties(self):
+        today = timezone.localdate()
+        cases = (
+            ("census_county", "0500000US49011", True),
+            ("census_county", "0500000US49029", True),
+            ("census_county", "0500000US49035", True),
+            ("census_county", "0500000US49057", True),
+            ("census_county", "49057", True),
+            ("census_county", "0500000US49049", False),
+            ("census_county", "0500000US49005", False),
+            ("census_county", "1600000US49011", False),
+            ("ugrc_county_fips", "0500000US49011", False),
+        )
+        for namespace, external_code, allowed in cases:
+            with self.subTest(namespace=namespace, external_code=external_code):
+                geography = Geography(
+                    namespace=namespace, external_code=external_code, level="county"
+                )
+                self.assertEqual(
+                    display_geography(geography, today)[0] is not None, allowed
+                )
+
     def test_metadata_requires_explicit_boolean_approval(self):
         for metadata in (
             {},

@@ -1,7 +1,8 @@
+import { chartPalette, themeValue } from '../styles/theme';
 import { useEffect, useRef, useState } from 'react';
 import { currency, humanize, percent, periodLabel, referenceLabels, type DisplayScenario, type MarketReference, type Purchase, type Result, type Timing } from './model';
 
-const palette = ['#19a58b', '#526dd1', '#c06843', '#9d59be', '#9d7d24', '#438aa1', '#bc5e79', '#437338', '#4b5378', '#795743'];
+
 const metrics = {
   net_worth: 'Net worth', liquid_assets: 'Liquid assets', real_net_worth: 'Real net worth',
   home_equity: 'Home equity', total_liabilities: 'Debt balance', cash: 'Available cash',
@@ -49,14 +50,14 @@ function ProjectionChart({ results, metric, names }: { results: Result[]; metric
     element.width = width * scale;
     element.height = height * scale;
     ctx.scale(scale, scale);
-    ctx.font = '12px system-ui, sans-serif';
+    ctx.font = `12px ${themeValue('--font-body')}`;
     ctx.lineWidth = 1;
-    ctx.fillStyle = '#65788a';
+    ctx.fillStyle = themeValue('--color-text-muted');
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'right';
     for (let tick = bottom; tick <= top + step / 20; tick += step) {
       const line = y(tick);
-      ctx.strokeStyle = '#e7eff3';
+      ctx.strokeStyle = themeValue('--color-border');
       ctx.beginPath(); ctx.moveTo(left, line); ctx.lineTo(width - right, line); ctx.stroke();
       ctx.fillText(compact.format(tick), left - 10, line);
     }
@@ -70,20 +71,20 @@ function ProjectionChart({ results, metric, names }: { results: Result[]; metric
     if (values.length > 0) {
       const path = values[0];
       const fill = ctx.createLinearGradient(0, upper, 0, lower);
-      fill.addColorStop(0, 'rgba(25,165,139,.18)');
-      fill.addColorStop(1, 'rgba(25,165,139,.018)');
+      fill.addColorStop(0, themeValue('--chart-fill-start'));
+      fill.addColorStop(1, themeValue('--chart-fill-end'));
       ctx.fillStyle = fill;
       ctx.beginPath();
       path.forEach((value, index) => index ? ctx.lineTo(x(index), y(value)) : ctx.moveTo(x(index), y(value)));
       ctx.lineTo(x(count), lower); ctx.lineTo(x(0), lower); ctx.closePath(); ctx.fill();
     }
     if (active !== null) {
-      ctx.strokeStyle = '#a8bbc7'; ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = themeValue('--color-selected-border'); ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(x(active), upper); ctx.lineTo(x(active), lower); ctx.stroke();
       ctx.setLineDash([]);
     }
     values.forEach((path, i) => {
-      ctx.strokeStyle = palette[i % palette.length];
+      ctx.strokeStyle = themeValue(`--chart-${i % chartPalette.length + 1}`);
       ctx.lineWidth = 2.7;
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -91,7 +92,7 @@ function ProjectionChart({ results, metric, names }: { results: Result[]; metric
       ctx.stroke();
       const point = active ?? count;
       ctx.beginPath(); ctx.arc(x(point), y(path[point]), 4, 0, 2 * Math.PI);
-      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = themeValue('--color-surface'); ctx.fill(); ctx.stroke();
     });
   });
 
@@ -106,7 +107,7 @@ function ProjectionChart({ results, metric, names }: { results: Result[]; metric
       onPointerLeave={() => setHover(null)} />
     {active !== null && <div className="chart-tooltip" aria-hidden="true">
       <strong>{active ? periodLabel(results[0].timeline[active - 1].period) : 'Starting point'}</strong>
-      {values.map((row, i) => <span key={i}><i style={{ background: palette[i % palette.length] }}/>{names[i]} <b>{currency(row[active])}</b></span>)}
+      {values.map((row, i) => <span key={i}><i style={{ background: chartPalette[i % chartPalette.length] }}/>{names[i]} <b>{currency(row[active])}</b></span>)}
     </div>}
   </div>;
 }
@@ -184,6 +185,17 @@ function MonthDetails({ runs, names }: { runs: Result[]; names: string[] }) {
         {result.timeline.map(record => <option key={record.month} value={record.month}>{record.month} · {periodLabel(record.period)}</option>)}
       </select></label>
     </div>
+    <details className="disclosure"><summary>Year-end balances</summary>
+      <div className="disclosure-body table-wrap"><table>
+        <thead><tr><th scope="col">Period end</th><th scope="col">Net worth</th><th scope="col">Liquid assets</th>
+          <th scope="col">Outstanding debt</th><th scope="col">Home equity</th></tr></thead>
+        <tbody>{result.timeline.filter(record => record.month % 12 === 0 || record.month === result.timeline.length)
+          .map(record => <tr key={record.month}><th scope="row">{periodLabel(record.period)}</th>
+            <td>{currency(record.net_worth, true)}</td><td>{currency(record.liquid_assets, true)}</td>
+            <td>{currency(record.total_liabilities, true)}</td><td>{currency(record.home_equity, true)}</td>
+          </tr>)}</tbody>
+      </table></div>
+    </details>
     <dl className="details-grid">
       {([
         ['Take-home pay', row.net_income], ['Cash flow', row.cash_flow], ['Rent', row.rent], ['Housing paid', row.housing_paid],
@@ -238,7 +250,7 @@ export function TimingResults({ data }: { data: Timing }) {
 }
 
 export function Results({ results, scenarios, sample, stale, save }: {
-  results: Result[]; scenarios: DisplayScenario[]; sample: boolean; stale: boolean; save: (index: number) => void;
+  results: Result[]; scenarios: DisplayScenario[]; sample: boolean; stale: boolean; save?: (index: number) => void;
 }) {
   const [tab, setTab] = useState<'projection' | 'details'>('projection');
   const [metric, setMetric] = useState<Metric>('net_worth');
@@ -272,9 +284,9 @@ export function Results({ results, scenarios, sample, stale, save }: {
         </select>
       </div>
       <ProjectionChart results={results} metric={metric} names={names} />
-      <div className="legend">{names.map((name, i) => <span key={i}><i style={{ background: palette[i % palette.length] }}/>{name}</span>)}</div>
+      <div className="legend">{names.map((name, i) => <span key={i}><i style={{ background: chartPalette[i % chartPalette.length] }}/>{name}</span>)}</div>
       <div className="ending-cards">{results.map((run, index) =>
-        <div className="ending-card" key={run.scenario_key} style={{ borderLeftColor: palette[index % palette.length] }}>
+        <div className="ending-card" key={run.scenario_key} style={{ borderLeftColor: chartPalette[index % chartPalette.length] }}>
           <span>{names[index]}</span><strong>{currency(run.timeline[run.timeline.length - 1][metric])}</strong>
           <small>{metrics[metric]} at plan end</small>
         </div>)}</div>
@@ -289,7 +301,7 @@ export function Results({ results, scenarios, sample, stale, save }: {
       </details>
     </> : <MonthDetails runs={results} names={names} />}
     {warningsSeen.length > 0 && <ul className="warning-list">{warningsSeen.map(code => <li key={code}>{warningText(code)}</li>)}</ul>}
-    {!sample && !stale && <div className="result-actions">{results.map((run, index) => <button type="button" className="button subtle small" key={run.scenario_key}
+    {save && !sample && !stale && <div className="result-actions">{results.map((run, index) => <button type="button" className="button subtle small" key={run.scenario_key}
       onClick={() => save(index)}>Save {names[index]}</button>)}</div>}
   </section>;
 }

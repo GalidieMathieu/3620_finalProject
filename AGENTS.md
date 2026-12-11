@@ -1,26 +1,44 @@
-# Northstar — coding agent working rules
+# Northstar engineering rules
 
-Keep the application layout and never create another nested `Northstar/` folder.
+Keep one React/TypeScript/Vite frontend, Django 5.2/DRF modular monolith, and
+PostgreSQL/PostGIS database in this root. Customer owns private facts and
+sessions. Simulation owns Decimal calculations and frozen scenarios. Market-data
+owns release validation, publication and reads. The external pipeline acquires
+and prepares files. React displays results. Reuse existing components and services.
+Preserve unrelated changes. Record major decisions in docs/ai/decisions/.
 
-Read these before implementing anything:
-1. `README.md`
-2. `docs/implementation/START_HERE.md`
-3. `docs/implementation/prompts/01_ROOT_FOUNDATION.md`
-4. `docs/architecture/market_data/README.md`
-5. `data_pipeline/README.md`
-6. `contracts/v1/README.md`
+The November 29 assignments cover Simulation backend integration, justified
+migrations, bounded audits, Simulation-facing market APIs, Codex tooling, quality
+gates and a limited shared UI foundation. Full onboarding/settings, acquisition,
+redesign and deployment require separate scope. Earlier phase prompts are history.
 
-**Current authorized phase:** complete the existing Simulation backend and its market-data integration under the owner's November 29, 2026 assignment. Django changes, justified migrations, bounded live database audits, and Simulation-facing market endpoints are in scope. Publication requires existing approval, validation, permitted use and reviewed geographic coverage. Preserve existing publications and database volumes. Keep additional acquisition, React development, and complete Customer onboarding and settings outside this phase.
+- Preserve retained volumes, publications, unique originals and sealed manifests.
+  No resets, volume removal or destructive migrations without explicit approval.
+  Verify backup/restore before high-risk work. Use bounded queries and small fixtures
+  within the 8 GB development budget.
+- Publication requires approval, validation, permitted use and reviewed geography.
+  Distinguish display and parcel eligibility, and metro and city/ZIP coverage.
+- Reuse completed preparation. Preserve data/raw/<actual-origin>/, data/sql_ready/v1/,
+  data/archive/ and market_import_drop/. Resolve old paths through the relocation
+  ledger. Do not commit raw/prepared data or include it in images. No provider
+  fetches in Django requests, migrations or startup.
+- Scope private queries to the authenticated owner and test cross-user denial.
+  Keep CSRF/session controls and sensitive data out of logs, source and bundles.
+- Preserve exact money/rates, units, timing and provenance. Compare equal starting
+  resources and reconcile the ledger. Simulations do not promise returns.
 
-The November 14 consolidation restrictions are historical. Use `docs/architecture/postgre/` as the canonical data design, preserve its ERDs, retain unique originals and historical releases, and reuse completed preparation. Originals belong under `data/raw/<actual-origin>/`; table-shaped exports under `data/sql_ready/v1/`; historical workspace evidence under `data/archive/`. The relocation ledger resolves sealed historical paths without rewriting historical manifests. Preserve the `market_import_drop/` compatibility bundle.
+Inspect git status and the owning code/tests first. Use only relevant references:
 
-The full verified source data exists under `data/raw/`, `data/prepared/`, and `data/reports/`. Pipeline code is in
-`data_pipeline/northstar_data/` with tests in `data_pipeline/tests/`. All successfully acquired original source bytes
-were preserved during relocation. Do **not** re-download sources or repeat completed preparation for F0.
-The old research manifest at `docs/data_pipeline/original_research_manifest.json` is NOT an importer v1 manifest.
-The complete official 2025 tax source was acquired and verified in D1; property-specific tax relationships and assessment-year alignment remain blocked. The old Morgan excerpt is partial. Geographical display approval
-must be distinct from parcel/address eligibility.
+| Change | Reference |
+| --- | --- |
+| Substantial unfamiliar work | README.md and docs/implementation/START_HERE.md |
+| Domain boundary | docs/ai/ARCHITECTURE_RULES.md |
+| Schema | docs/architecture/postgre/README.md and its canonical ERDs |
+| Calculation/API | docs/architecture/simulation/README.md |
+| Market import or use | docs/architecture/market_data/README.md and contracts/v1/README.md |
+| Visual or shared UI | docs/architecture/frontend/design-system/DESIGN_SYSTEM.md |
+| Sensitive data or auth | docs/ai/SECURITY_MODEL.md |
 
-Treat `docs/architecture/market_data/` as approved design baseline and `contracts/v1/` as import-contract baseline.
-Do not commit raw or prepared data and do not copy it into Docker images. Do not store secrets in repository files.
-Report actual tests with PASS/FAIL/NOT RUN; never claim Docker/database integration passed without execution.
+Choose matching skills and checks using docs/ai/README.md and CODE_QUALITY.md.
+Report PASS, FAIL or NOT RUN with actual evidence. Use a reviewer only for material
+risk or a requested review. Reviewers inspect without edits.
